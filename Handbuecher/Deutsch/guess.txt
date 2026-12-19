@@ -1,0 +1,54 @@
+Guess
+
+Guess - den Farbcode erraten
+
+Finden Sie eine vom Computer vorgegebene Folge farbiger Stifte innerhalb der erlaubten Anzahl Versuche.
+Nach jedem Versuch zeigt die Auswertung, wie viele Stifte die richtige Farbe am richtigen Platz haben (schwarz) und wie viele die richtige Farbe am falschen Platz haben (weiá).
+Als Brettspiel ist das Prinzip vor allem unter dem Namen Mastermind bekannt, mit sechs Farben, vier Stiften pro Reihe und zehn Versuchen. Hier lassen sich Farbzahl bis zehn, Stifte pro Reihe und Versuchszahl frei einstellen.
+James Harvey steuerte Guess zur Sammlung bei.
+
+Bedienung
+
+Sie k”nnen mit Maus oder Tastatur spielen.
+Ziehen Sie mit der Maus einen Stift aus dem Vorrat links an die gewnschte Stelle des aktuellen Versuchs. Sie k”nnen auch Stifte aus dem aktuellen oder einem frheren Versuch an eine andere Stelle kopieren. Zum Entfernen ziehen Sie einen Stift von seiner Position auf eine ungltige Stelle.
+Ein Rechtsklick im aktuellen Versuch setzt eine Haltemarkierung. So markierte Stifte werden nach der Auswertung automatisch in den n„chsten Versuch bernommen.
+Mit den Pfeiltasten Auf und Ab w„hlen Sie eine Farbe, mit Links und Rechts eine Stiftposition. Die Eingabetaste setzt die gew„hlte Farbe an die aktuelle Position. D oder die Rcktaste entfernt einen Stift, die Leertaste setzt eine Haltemarkierung.
+Auch Zifferntasten setzen Farben: 1 w„hlt die oberste Farbe, 2 die zweite usw. Dabei wandert der Positionscursor jeweils nach rechts. L blendet Nummern auf den Stiften ein oder aus.
+Mit h oder ? wird der aktuelle Versuch mit einem Vorschlag gefllt. Bei zehn oder mehr Stiften ist das langsam und daher nicht zu empfehlen.
+Sobald der Versuch vollst„ndig ist, werden die kleinen Auswertungsstifte hervorgehoben. Klicken Sie diese an oder w„hlen Sie sie mit den Pfeiltasten und drcken Leertaste oder Eingabetaste. Das wertet den Versuch aus, bernimmt gehaltene Stifte und geht zum n„chsten Versuch weiter.
+Haben Sie alle Stifte richtig platziert, erscheint die L”sung unten. Sie wird auch angezeigt, wenn keine Versuche mehr brig sind oder Sie L”sen w„hlen.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfgung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert. Die Standardwerte entsprechen dem Brettspiel Mastermind.
+
+Farben
+
+Anzahl m”glicher Farben, von 2 bis 10. Mehr Farben erh”hen die Schwierigkeit.
+
+Stifte pro Versuch
+
+Anzahl der Positionen je Versuch. Mehr Stifte erh”hen die Schwierigkeit.
+
+Versuche
+
+Anzahl erlaubter Versuche. Weniger Versuche erh”hen die Schwierigkeit.
+
+Leerstellen erlauben
+
+Erlaubt leere Positionen in einem Versuch. Das erleichtert das Spiel, weil diese sicher nicht zur L”sung geh”ren und nicht mitgez„hlt werden. Standardm„áig ausgeschaltet.
+Die L”sung selbst enth„lt weiterhin keine Leerstellen. Soll eine Leerstelle als m”gliche L”sung gelten, verwenden Sie stattdessen eine zus„tzliche Farbe.
+
+Wiederholte Farben erlauben
+
+Erlaubt, dieselbe Farbe mehrfach in der L”sung und in Versuchen zu verwenden. Das vergr”áert die Zahl der M”glichkeiten und erschwert das Spiel. Standardm„áig eingeschaltet.
+
+Einstellungen
+
+Unter Typ > Einstellungen k”nnen Sie festlegen, ob die Stifte mit Nummern beschriftet werden. Anders als das Umschalten mit L bleibt diese Einstellung fr neue Spiele erhalten.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld w„chst mit dem Fenster und passt sich der verfgbaren Fl„che an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

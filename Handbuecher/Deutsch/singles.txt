@@ -1,0 +1,40 @@
+Singles
+
+Singles
+
+Alle weiáen Felder des Rasters enthalten Zahlen. F„rben Sie einige Felder schwarz und verdecken Sie damit ihre Zahlen, sodass alle folgenden Regeln erfllt sind:
+
+In jeder Zeile und jeder Spalte darf jede Zahl h”chstens einmal vorkommen.
+
+Zwei schwarze Felder drfen weder waagerecht noch senkrecht aneinandergrenzen.
+
+Alle brigen weiáen Felder mssen ein zusammenh„ngendes Gebiet bilden. Sie mssen ber gemeinsame Kanten verbunden sein; eine Berhrung an den Ecken gengt nicht.
+Das R„tsel stammt von Nikoli und heiát dort Hitori. Singles wurde von James Harvey zu dieser Sammlung beigetragen.
+
+https://www.nikoli.co.jp/en/puzzles/hitori/
+
+Singles: Steuerung
+
+Ein Linksklick auf ein noch nicht markiertes Feld f„rbt es schwarz. Ein weiterer Linksklick stellt die Zahl wieder her. Ein Rechtsklick setzt einen Kreis als Hinweis darauf, dass dieses Feld sicher weiá bleiben soll. Durch Klicken auáerhalb des Rasters wechseln Sie zwischen vollst„ndig verdeckten Zahlen in schwarzen Feldern und einer Darstellung dieser Zahlen in Dunkelgrau.
+Mit den Pfeiltasten bewegen Sie den Cursor durch das Raster. Die Eingabetaste f„rbt ein Feld schwarz, die Leertaste setzt einen Kreis. Ein erneuter Druck auf dieselbe Taste stellt die Zahl wieder her beziehungsweise entfernt den Kreis.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfgung.
+
+Singles: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Men Typ.
+
+Breite, H”he
+
+Gr”áe des Rasters in Feldern.
+
+Schwierigkeit
+
+Bestimmt den Schwierigkeitsgrad der erzeugten Aufgabe.
+
+Singles: Einstellungen
+Auf Plattformen mit Benutzereinstellungen k”nnen Sie ber Einstellungen festlegen, ob Zahlen in schwarzen Feldern sichtbar bleiben. Anders als beim Klicken auáerhalb des Rasters bleibt diese Einstellung auch fr sp„tere Spiele erhalten. In PC/GEOS finden Sie Einstellungen im Men Typ.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim ndern der Fenstergr”áe an den verfgbaren Platz an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Ver”ffentlicht unter der MIT-Lizenz.

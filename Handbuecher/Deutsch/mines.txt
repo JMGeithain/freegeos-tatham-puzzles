@@ -1,0 +1,51 @@
+Mines
+
+Mines - das Minenfeld aufdecken
+
+Unter einigen verdeckten Feldern liegen Minen. Decken Sie alle Felder ohne Mine auf. Wer eine Mine aufdeckt, verliert. Ein aufgedecktes sicheres Feld zeigt an, wie viele seiner acht Nachbarfelder Minen enthalten.
+Diese durch Windows bekannt gewordene Variante hat eine Besonderheit: Standardm„áig werden die Minen so angeordnet, dass Sie nie raten mssen. Jede Position l„sst sich durch Schlussfolgern bestimmen; es bleibt also keine unentscheidbare Restgruppe brig.
+Wie bei Loopy k”nnen Sie verschiedene Gitterformen verwenden. Bei diesen z„hlt jedes Feld als Nachbar, das ein anderes auch nur an einer Ecke berhrt. Besonders auf Dreiecksgittern kann ein Feld daher sehr viele Nachbarn haben.
+Die einfachsten Gitterformen - Quadrate, Dreiecke und Sechsecke - bieten auáerdem einen Modus mit verbundenen R„ndern: Links grenzt an rechts, oben an unten, „hnlich der entsprechenden Option in Net.
+
+Bedienung
+
+Ein Linksklick deckt ein verdecktes Feld auf.
+Ein Rechtsklick auf ein verdecktes Feld setzt eine Fahne als vermutete Mine. Aus Sicherheitsgrnden deckt ein Linksklick ein markiertes Feld nicht auf. Ein weiterer Rechtsklick entfernt eine irrtmlich gesetzte Fahne.
+Ein Linksklick auf ein bereits offenes Feld deckt seine brigen Nachbarn auf, sofern dort genau so viele Fahnen stehen, wie die Zahl des Feldes Minen angibt. Alle noch verdeckten Nachbarn ohne Fahne werden dann ge”ffnet. Wenn Sie die umliegenden Minen sicher kennen, erspart dies viele einzelne Klicks.
+Wird ein Feld ohne benachbarte Minen ge”ffnet, sind auch alle seine Nachbarn sicher. Das Spiel ”ffnet sie automatisch und setzt dies bei weiteren solchen Feldern fort. Deshalb kann ein einzelner Klick gleich ein gr”áeres Gebiet freilegen.
+Auf dem quadratischen Standardgitter k”nnen Sie auch die Pfeiltasten verwenden. Die Eingabetaste wirkt wie ein Linksklick: Sie ”ffnet ein verdecktes Feld oder r„umt die Nachbarschaft eines offenen Feldes auf. Die Leertaste setzt oder entfernt eine Fahne wie ein Rechtsklick.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfgung, auch Rckg„ngig. Nach einem Minentreffer wird nur die getroffene Mine aufgedeckt. Sie k”nnen den t”dlichen Zug zurcknehmen und weiterspielen. Das Spiel z„hlt die Minentreffer; Rckg„ngig verringert diesen Z„hler nicht. So sehen Sie am Ende, ob Sie ohne Fehler gewonnen haben.
+Mit L”sen k”nnen Sie jederzeit die gesamte Minenanordnung aufdecken.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Breite, H”he
+
+Gr”áe des Gitters, gemessen in der Anzahl der Fl„chen waagerecht und senkrecht. Beim Quadratgitter ist die Z„hlweise offensichtlich, bei anderen Formen weniger unmittelbar.
+
+Minen
+
+Anzahl der Minen. Sie k”nnen eine feste Anzahl oder eine Zahl mit abschlieáendem % eingeben. Im zweiten Fall wird der entsprechende Anteil der Felder mit Minen belegt.
+
+L”sbarkeit sicherstellen
+
+Standardm„áig eingeschaltet. Das Spiel stellt sicher, dass sich das ganze Gitter ausgehend vom ersten ge”ffneten Feld logisch erschlieáen l„sst. Schalten Sie die Option aus, wenn Sie riskantere Minenfelder wie in anderen Umsetzungen bevorzugen.
+
+Gittertyp
+
+W„hlt die Gitterform. Einige Formen sind regelm„áiger als andere.
+
+Einstellungen
+Unter Typ > Einstellungen k”nnen Sie Folgendes festlegen:
+
+Benachbarte Fahnen beim Anklicken einer Zahl hervorheben
+
+Standardm„áig ausgeschaltet. Ein Linksklick auf ein aufgedecktes Zahlenfeld hebt alle benachbarten Fahnen vorbergehend hervor, bis Sie die Maustaste loslassen. Das erleichtert das Z„hlen und die Bestimmung, wie viele weitere Minen unter den noch verdeckten Nachbarn liegen mssen.
+Sind noch nicht alle benachbarten Minen durch Fahnen markiert, werden beim Klick keine Felder ge”ffnet; er zeigt dann nur die Hervorhebung an.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld w„chst mit dem Fenster und passt sich der verfgbaren Fl„che an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

@@ -1,0 +1,23 @@
+Pattern
+
+Pattern
+
+F„rben Sie alle Felder des Rasters schwarz oder weiá. Neben jeder Zeile stehen der Reihe nach die L„ngen ihrer zusammenh„ngenden schwarzen Feldgruppen; ber jeder Spalte stehen entsprechend die L„ngen der schwarzen Gruppen in dieser Spalte. Zwischen zwei schwarzen Gruppen liegt mindestens ein weiáes Feld.
+Diese R„tselart ist auch als Nonogramm bekannt. Bei handgefertigten R„tseln entsteht oft ein erkennbares Bild. Die automatisch erzeugten Aufgaben dieser Version zeigen dagegen zuf„llige Muster. So k”nnen Sie keine Farben aus einem vermuteten Bild erraten, sondern mssen logisch vorgehen. Dafr gibt es unbegrenzt viele Aufgaben.
+
+Pattern: Steuerung
+Sie k”nnen mit der Maus oder der Tastatur spielen.
+Ein Linksklick f„rbt ein Feld schwarz, ein Rechtsklick weiá. Mit der mittleren Maustaste oder einem Klick bei gedrckter Umschalttaste setzen Sie ein Feld auf das ursprngliche Grau zurck. Grau bedeutet unentschieden.
+Ziehen Sie bei gedrckter linker oder rechter Maustaste, um eine waagerechte oder senkrechte Reihe von Feldern schwarz beziehungsweise weiá zu f„rben. Mit der mittleren Maustaste oder bei gedrckter Umschalttaste k”nnen Sie ein ganzes Rechteck grau f„rben.
+Die Pfeiltasten bewegen den Cursor durch das Raster. Die Eingabetaste schaltet das aktuelle Feld von leer zu schwarz, dann zu weiá und wieder zu leer. Die Leertaste durchl„uft diese Folge rckw„rts.
+Bewegen Sie den Cursor bei gedrckter Strg-Taste, werden die berquerten Felder schwarz. Mit Umschalt werden sie weiá; mit Strg und Umschalt werden sie grau.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfgung.
+
+Pattern: Parameter
+Unter Benutzerdefiniert im Men Typ k”nnen Sie Breite und H”he des Rasters in Feldern einstellen.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim ndern der Fenstergr”áe an den verfgbaren Platz an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Ver”ffentlicht unter der MIT-Lizenz.

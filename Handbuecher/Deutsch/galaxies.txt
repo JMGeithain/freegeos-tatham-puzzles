@@ -1,0 +1,32 @@
+Galaxies
+
+Galaxies - symmetrische Galaxien
+
+Ein rechteckiges Gitter enth„lt mehrere Punkte. Teilen Sie es in zusammenh„ngende Gebiete aus ganzen Feldern auf. Jedes Gebiet muss bei einer Drehung um 180 Grad unver„ndert bleiben und genau einen Punkt enthalten, der im Symmetriezentrum liegt.
+Zeichnen Sie dazu Linien auf den Gitterkanten. Das R„tsel ist gel”st, wenn genau diejenigen Kanten markiert sind, die Felder verschiedener Gebiete voneinander trennen.
+Nikoli erfand dieses R„tsel unter dem Namen Tentai Show; es ist auch als Spiral Galaxies bekannt. James Harvey steuerte diese Umsetzung zur Sammlung bei.
+https://www.nikoli.co.jp/en/puzzles/tentai_show/
+
+Bedienung
+
+Ein Linksklick auf eine Gitterkante zeichnet eine Grenze oder entfernt eine vorhandene. Ein gltiges Gebiet wird automatisch hervorgehoben: Es muss geschlossen sein, genau einen Punkt enthalten, um diesen Punkt bei einer Drehung um 180 Grad symmetrisch sein und darf keine berflssigen Grenzen zwischen seinen eigenen Feldern enthalten. Ziel ist, dass schlieálich das ganze Gitter so hervorgehoben ist.
+Vielleicht wissen Sie bereits, zu welchem Punkt ein Feld geh”rt, kennen aber die genauen Grenzen und Verbindungen noch nicht. Ziehen Sie dann mit der rechten Maustaste von diesem Punkt aus einen Pfeil auf das betreffende Feld. Er zeigt weiterhin auf seinen Ursprungspunkt und dient als Notiz. Vorhandene Pfeile k”nnen Sie mit rechts aufnehmen und verschieben. Ablegen auáerhalb des Gitters l”scht sie. Falls die Zuordnung unklar ist, hilft es, den Pfeil aufzunehmen und zu bewegen: Beim Ziehen richtet er sich stets auf seinen Punkt aus.
+Die Pfeiltasten bewegen den Cursor ber Felder und Gitterkanten. Auf einer Kante setzt oder entfernt die Eingabetaste eine Grenze. Auf einem Punkt nimmt sie einen Pfeil auf; der n„chste Druck legt ihn ab. So k”nnen Sie auch vorhandene Pfeile verschieben und durch Ablegen auf einem Punkt oder einem anderen Pfeil entfernen.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfgung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Breite, H”he
+
+Gr”áe des Gitters in Feldern.
+
+Schwierigkeit
+
+Schwerere R„tsel erfordern komplexere Schlussfolgerungen. Auf der h”chsten Stufe "Unvernnftig" kann es n”tig sein, Annahmen auszuprobieren und zurckzugehen.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld w„chst mit dem Fenster und passt sich der verfgbaren Fl„che an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

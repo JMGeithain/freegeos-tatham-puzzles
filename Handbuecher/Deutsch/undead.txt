@@ -1,0 +1,43 @@
+Undead
+
+Undead
+
+Einige Felder des Rasters enthalten diagonale Spiegel. In jedes Feld ohne Spiegel muss eines von drei untoten Monstern gesetzt werden: ein Geist, ein Vampir oder ein Zombie.
+Vampire sind direkt sichtbar, erscheinen aber nicht in Spiegeln. Bei Geistern ist es umgekehrt: Sie erscheinen im Spiegel, sind aber beim direkten Hinsehen unsichtbar. Zombies sind immer sichtbar.
+Die Gesamtzahl jeder Monsterart ist vorgegeben. Zahlen am Rasterrand geben auáerdem an, wie viele Monster Sie sehen, wenn Sie von dort entlang einer Zeile oder Spalte ins Raster blicken. Die diagonalen Spiegel reflektieren auf beiden Seiten. Fhrt die gespiegelte Blicklinie mehrmals ber dasselbe Monster, wird es jedes Mal gez„hlt, sofern es dabei sichtbar ist.
+Diese R„tselart wurde von David Millar unter dem Namen Haunted Mirror Maze erfunden. Undead wurde von Steffen Bauer zu dieser Sammlung beigetragen.
+
+http://www.janko.at/Raetsel/Spukschloss/index.htm
+
+Undead: Steuerung
+Die Bedienung „hnelt Solo, Unequal und Keen.
+Klicken Sie mit der linken Maustaste in ein leeres Feld und geben Sie den Buchstaben oder die Zahl der gewnschten Monsterart ein: G oder 1 fr einen Geist, V oder 2 fr einen Vampir, Z oder 3 fr einen Zombie. Sie k”nnen auch in der Z„hlanzeige oben auf ein Monster klicken, um es ins markierte Feld zu setzen. Um einen Fehler zu l”schen, klicken Sie das Feld an und drcken Sie die Leertaste. Sie k”nnen auch Rckg„ngig verwenden.
+Nach einem Rechtsklick setzt die Eingabe eines Buchstabens oder einer Zahl das entsprechende Monster verkleinert als Bleistiftnotiz ins Feld. Ein Feld kann Notizen fr mehrere Monsterarten enthalten. Ein Feld mit einem groáen, fest eingetragenen Monster kann keine Notizen enthalten.
+Das Spiel wertet die Notizen nicht aus. Sie k”nnen damit m”gliche Monster auflisten oder sich merken, welche Felder Sie sp„ter nochmals prfen m”chten.
+Um eine einzelne Notiz zu entfernen, klicken Sie das Feld rechts an und geben denselben Buchstaben oder dieselbe Zahl erneut ein.
+Ein Linksklick mit anschlieáender Monstereingabe oder Leertaste l”scht alle Notizen des Feldes. Auch ein Rechtsklick mit anschlieáender Leertaste entfernt alle Notizen.
+Wie in Solo k”nnen Sie die Markierung mit den Pfeiltasten bewegen und Monster ber die Buchstaben- oder Zifferntasten eingeben. Die Eingabetaste wechselt zu einem Modus, in dem Sie Bleistiftnotizen setzen oder entfernen.
+A schaltet zwischen Monsterbildern und einfachen Buchstaben um.
+C oder ein Rechtsklick auf eine Monsteranzahl oben wechselt zwischen drei Z„hlweisen: der Gesamtzahl der einzusetzenden Monster jeder Art, der noch fehlenden Anzahl (zur Unterscheidung als negative Zahl angezeigt) und der bereits gesetzten Anzahl mit Schr„gstrich und Gesamtzahl.
+Ein Linksklick auf einen Randhinweis markiert ihn als erledigt und stellt ihn grau dar. Ein weiterer Linksklick hebt die Markierung auf. Die Monsterzahlen oben werden automatisch grau, sobald die richtige Anzahl der jeweiligen Art gesetzt ist.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfgung.
+
+Undead: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Men Typ.
+
+Breite, H”he
+
+Gr”áe des Rasters in Feldern.
+
+Schwierigkeit
+
+Bestimmt den Schwierigkeitsgrad der erzeugten Aufgabe.
+
+Undead: Einstellungen
+Auf Plattformen mit Benutzereinstellungen k”nnen Sie ber Einstellungen w„hlen, ob Monster als Buchstaben oder Bilder dargestellt werden und wie die Z„hlanzeige oben aussieht. Anders als die mit A und C gew„hlten Darstellungen bleiben diese Einstellungen auch fr sp„tere Spiele erhalten. In PC/GEOS finden Sie Einstellungen im Men Typ.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim ndern der Fenstergr”áe an den verfgbaren Platz an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Ver”ffentlicht unter der MIT-Lizenz.

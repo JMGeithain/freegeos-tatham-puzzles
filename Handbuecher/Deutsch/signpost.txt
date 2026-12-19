@@ -1,0 +1,38 @@
+Signpost
+
+Signpost
+
+Jedes Feld des Rasters auáer dem letzten enth„lt einen Pfeil. In einigen Feldern stehen auáerdem Zahlen. Verbinden Sie alle Felder zu einer durchgehenden Zahlenfolge ab 1. Jeder Pfeil muss zum n„chsten Feld der Folge zeigen: Der Pfeil bei 1 zeigt auf 2, der bei 2 auf 3 und so weiter. Zwischen zwei aufeinanderfolgenden Feldern darf ein beliebiger Abstand liegen, solange das n„chste Feld in Pfeilrichtung liegt.
+Die erste und die letzte Zahl werden immer vorgegeben; auch einige Zahlen dazwischen k”nnen bereits eingetragen sein.
+Das R„tsel stammt von Janko und heiát dort Pfeilpfad. Signpost wurde von James Harvey zu dieser Sammlung beigetragen.
+
+http://janko.at/Raetsel/Pfeilpfad/index.htm
+
+Signpost: Steuerung
+Verbinden Sie zwei aufeinanderfolgende Felder durch Ziehen mit der Maus. Ziehen Sie mit der linken Maustaste von einem Feld zu seinem Nachfolger oder mit der rechten Maustaste von einem Feld zu seinem Vorg„nger.
+Hat eines der verbundenen Felder bereits eine Zahl, wird die passende Zahl im anderen Feld eingetragen. Verbinden Sie zwei Felder ohne Zahlen, erhalten sie vorl„ufige algebraische Bezeichnungen: zun„chst a und a+1, dann b und b+1 und so weiter. Verl„ngern Sie eine solche Kette, verwenden alle ihre Felder denselben Buchstaben.
+Beim Links- oder Rechtsklick auf ein Feld werden die Felder angezeigt, zu denen eine Verbindung erlaubt ist.
+Ein Pfeil ist zun„chst schwarz und wird grau, sobald das Feld mit seinem Nachfolger verbunden ist. Jedes Feld, das noch einen Vorg„nger braucht, hat unten links einen kleinen Punkt. Sobald ein anderes Feld mit ihm verbunden wird, verschwindet dieser Punkt. Verbinden Sie also jeweils ein Feld mit schwarzem Pfeil mit einem Feld, das einen Punkt hat.
+Um beide Verbindungen eines Feldes, die eingehende und die ausgehende, zu entfernen, ziehen Sie dieses Feld mit der linken Maustaste aus dem Raster heraus. Ziehen Sie ein beliebiges Feld einer Kette mit der rechten Maustaste aus dem Raster heraus, um die gesamte Kette aufzul”sen.
+Mit den Pfeiltasten bewegen Sie den Cursor durch Felder und Linien des Rasters. Die Eingabetaste beginnt auf einem Feld eine Verbindung; ein weiterer Druck auf einem erlaubten Zielfeld schlieát sie ab. Die Leertaste zeigt auf einem Feld alle anderen Felder an, deren Pfeile auf dieses Feld weisen, und erm”glicht eine Verbindung zum Vorg„nger. Ein erneuter Druck auf die Leertaste bricht diesen Vorgang ab.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfgung.
+
+Signpost: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Men Typ.
+
+Breite, H”he
+
+Gr”áe des Rasters in Feldern.
+
+Anfang und Ende in den Ecken
+
+Ist diese Option aktiviert, liegt der Anfang immer oben links und das Ende unten rechts. Andernfalls werden beide zuf„llig platziert, aber weiterhin immer angezeigt.
+
+Signpost: Einstellungen
+Auf Plattformen mit Benutzereinstellungen k”nnen Sie ber Einstellungen den Effekt beim Gewinnen ausw„hlen. In PC/GEOS finden Sie Einstellungen im Men Typ.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim ndern der Fenstergr”áe an den verfgbaren Platz an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Ver”ffentlicht unter der MIT-Lizenz.

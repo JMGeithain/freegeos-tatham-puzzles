@@ -1,0 +1,38 @@
+Range
+
+Range
+
+Einige Felder eines Rasters enthalten Zahlen. F„rben Sie einen Teil der Felder schwarz und erfllen Sie dabei alle folgenden Regeln:
+
+Zahlenfelder drfen nicht schwarz werden.
+
+Zwei schwarze Felder drfen weder waagerecht noch senkrecht aneinandergrenzen.
+
+Alle weiáen Felder mssen ber waagerecht oder senkrecht benachbarte weiáe Felder miteinander verbunden sein.
+
+Jede Zahl gibt an, wie viele weiáe Felder vom Zahlenfeld aus insgesamt sichtbar sind. Gez„hlt wird in gerader Linie nach links, rechts, oben und unten bis zum Rand oder zum ersten schwarzen Feld. Das Zahlenfeld selbst wird genau einmal mitgez„hlt.
+Eine Eins wrde beispielsweise schwarze Felder auf allen vier Nachbarpl„tzen verlangen. Dann w„re das Zahlenfeld aber von allen anderen weiáen Feldern abgeschnitten. Deshalb kommt die Zahl Eins nicht vor.
+Das R„tsel stammt von Nikoli und ist dort als Kurodoko, Kuromasu oder Where is Black Cells bekannt. Range wurde von Jonas Koelker zu dieser Sammlung beigetragen.
+
+https://www.nikoli.co.jp/en/puzzles/kurodoko/
+
+Range: Steuerung
+Ein Linksklick f„rbt ein Feld schwarz. Ein Rechtsklick setzt einen Punkt als Hinweis darauf, dass dieses Feld sicher weiá bleiben soll. Wiederholtes Klicken durchl„uft die drei Zust„nde schwarz, gepunktet und leer; die beiden Maustasten durchlaufen sie in entgegengesetzten Richtungen.
+Mit den Pfeiltasten bewegen Sie den Cursor durch das Raster. Die Eingabetaste entspricht einem Linksklick, die Leertaste einem Rechtsklick. Wenn Sie beim Bewegen mit den Pfeiltasten Umschalt gedrckt halten, werden alle berquerten Felder mit Punkten markiert.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfgung.
+
+Range: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Men Typ.
+
+Breite, H”he
+
+Gr”áe des Rasters in Feldern.
+
+Range: Einstellungen
+Auf Plattformen mit Benutzereinstellungen k”nnen Sie ber Einstellungen die Funktionen der beiden Maustasten vertauschen. In PC/GEOS finden Sie Einstellungen im Men Typ.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim ndern der Fenstergr”áe an den verfgbaren Platz an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Ver”ffentlicht unter der MIT-Lizenz.

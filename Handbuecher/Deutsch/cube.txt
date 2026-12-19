@@ -1,0 +1,32 @@
+Cube
+
+Cube - Farben auf einem rollenden K”rper
+
+Auf einem Gitter aus 16 Feldern sind sechs Felder blau. Auf einem Feld liegt ein Wrfel. Rollen Sie ihn jeweils um 90 Grad auf ein benachbartes Feld. Dabei tauschen die beiden Fl„chen, die sich berhren, ihre Farben: Rollt eine ungef„rbte Wrfelfl„che auf ein blaues Feld, nimmt sie dessen Farbe auf. Rollt eine blaue Wrfelfl„che auf ein ungef„rbtes Feld, gibt sie ihre Farbe dort ab. Ziel ist, alle sechs blauen Fl„chen gleichzeitig auf den sechs Seiten des Wrfels zu sammeln. Versuchen Sie, dafr m”glichst wenige Zge zu ben”tigen.
+Neben dem Wrfel auf einem quadratischen Gitter k”nnen Sie auch einen Tetraeder, Oktaeder oder Ikosaeder auf einem Dreiecksgitter rollen lassen.
+Vorbild war ein Java-Spiel von Paul Scott.
+http://www3.sympatico.ca/paulscott/cube/cube.htm
+
+Bedienung
+
+Sie k”nnen mit Maus oder Tastatur spielen.
+Ein Linksklick im Fenster rollt den K”rper in Richtung des Mauszeigers.
+Auf dem quadratischen Gitter rollen die Pfeiltasten den Wrfel in die vier Hauptrichtungen. Auf Dreiecksgittern entsprechen die Pfeiltasten den m”glichen Richtungen nur n„herungsweise; senkrechte Bewegung ist dort gesperrt, wo sie nicht sinnvoll m”glich ist. Fr diagonale Bewegungen k”nnen Sie die Tasten 7, 9, 1 und 3 des Ziffernblocks verwenden.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfgung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+K”rper
+
+W„hlt den rollenden K”rper und damit die Gitterform: Tetraeder, Wrfel, Oktaeder oder Ikosaeder.
+
+Breite / oben, H”he / unten
+
+Beim quadratischen Gitter sind dies Breite und H”he. Beim Dreiecksgitter geben die Werte die Anzahl der Dreiecke in der obersten beziehungsweise untersten Reihe an.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld w„chst mit dem Fenster und passt sich der verfgbaren Fl„che an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

@@ -1,0 +1,35 @@
+Flood
+
+Flood - das Gitter einf„rben
+
+Das Gitter ist zuf„llig mit mehreren Farben gefllt. Bei jedem Zug f„rben Sie das Feld links oben mit einer gew„hlten Farbe um. Gleichzeitig werden alle gleichfarbigen Felder umgef„rbt, die ber waagerechte oder senkrechte Nachbarn mit ihm verbunden sind. Dadurch w„chst das zusammenh„ngende Gebiet links oben nach und nach.
+Ziel ist, das ganze Gitter mit m”glichst wenigen Zgen einfarbig zu machen. Das Spiel berechnet mit einem eingebauten L”sungsverfahren eine Zuggrenze. Sie gewinnen, wenn Sie diese Grenze einhalten oder unterbieten.
+Ein Vorbild war das inzwischen nicht mehr erreichbare Spiel auf http://floodit.appspot.com.
+
+Bedienung
+
+Klicken Sie auf ein Feld der gewnschten Farbe. Das zusammenh„ngende Gebiet links oben wird in dieser Farbe gefllt. Ein Klick auf die bereits vorhandene Farbe hat keine Wirkung und z„hlt nicht als Zug.
+Mit den Pfeiltasten bewegen Sie einen schwarz umrandeten Cursor ber das Gitter. Die Eingabetaste verwendet die Farbe des Feldes unter dem Cursor.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfgung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Breite, H”he
+
+Gr”áe des Gitters in Feldern.
+
+Farben
+
+Anzahl der verwendeten Farben: mindestens 3 und h”chstens 10. Bei nur zwei Farben g„be es in jedem Zustand nur eine sinnvolle Wahl und damit keine Entscheidungen.
+
+Zus„tzlich erlaubte Zge
+
+Dieser Wert erh”ht die Zuggrenze und bestimmt damit die Schwierigkeit. Fr jedes neue Gitter berechnet Flood eine eigene L”sung. Zu deren Zugzahl wird dieser Wert addiert. Bei 0 mssen Sie mindestens so sparsam spielen wie das eingebaute L”sungsverfahren; h”here Werte machen es leichter.
+Das L”sungsverfahren findet nicht unbedingt die krzeste L”sung, kommt ihr aber meist nahe. Eine besondere Herausforderung ist, bei 0 zus„tzlichen Zgen die vorgegebene Grenze noch zu unterbieten.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld w„chst mit dem Fenster und passt sich der verfgbaren Fl„che an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

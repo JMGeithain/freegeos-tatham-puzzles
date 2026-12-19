@@ -1,0 +1,38 @@
+Tents
+
+Tents
+
+Einige Felder des Rasters enthalten B„ume. Stellen Sie auf einen Teil der brigen Felder Zelte und erfllen Sie dabei alle folgenden Regeln:
+
+Es gibt genau so viele Zelte wie B„ume.
+
+Zelte und B„ume mssen sich paarweise zuordnen lassen. Jedes Zelt grenzt waagerecht oder senkrecht, aber nicht diagonal, an seinen eigenen Baum. Es darf zus„tzlich auch an andere B„ume grenzen.
+
+Zwei Zelte drfen sich weder waagerecht noch senkrecht noch diagonal berhren.
+
+Die Anzahl der Zelte in jeder Zeile und Spalte muss der Zahl am entsprechenden Rasterrand entsprechen.
+Diese R„tselart findet sich an verschiedenen Stellen im Internet; ihr Erfinder ist hier nicht bekannt.
+
+Tents: Steuerung
+
+Ein Linksklick in ein leeres Feld setzt ein Zelt. Ein Rechtsklick f„rbt ein leeres Feld grn und markiert damit, dass dort sicher kein Zelt steht. Ein Klick mit einer beliebigen der beiden Maustasten auf ein bereits belegtes Feld leert es wieder.
+Ziehen Sie mit der rechten Maustaste entlang einer Zeile oder Spalte, werden alle berquerten leeren Felder grn. Andere Felder bleiben unver„ndert. So k”nnen Sie den Rest einer Zeile markieren, sobald alle ihre Zelte stehen.
+Mit den Pfeiltasten bewegen Sie den Cursor durch das Raster. Die Eingabetaste setzt in einem leeren Feld ein Zelt; die Leertaste f„rbt ein leeres Feld grn. Auf einem bereits belegten Feld leert jede dieser Tasten das Feld. Umschalt und die Pfeiltasten f„rben berquerte leere Felder grn. Strg und die Pfeiltasten f„rben sowohl leere Felder als auch Felder mit Zelten grn.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfgung.
+
+Tents: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Men Typ.
+
+Breite, H”he
+
+Gr”áe des Rasters in Feldern.
+
+Schwierigkeit
+
+Bestimmt den Schwierigkeitsgrad der erzeugten Aufgabe. Schwierigere Aufgaben erfordern komplexere Schlussfolgerungen. Auf keiner der verfgbaren Stufen sind derzeit Raten oder das Zurckverfolgen falscher Annahmen n”tig.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim ndern der Fenstergr”áe an den verfgbaren Platz an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Ver”ffentlicht unter der MIT-Lizenz.

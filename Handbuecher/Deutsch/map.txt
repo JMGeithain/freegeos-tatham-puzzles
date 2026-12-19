@@ -1,0 +1,42 @@
+Map
+
+Map - eine Karte mit vier Farben
+
+F„rben Sie jedes Gebiet einer Karte mit einer von vier Farben so ein, dass Gebiete mit gemeinsamer Grenze verschiedene Farben haben. Einige Gebiete sind bereits fest eingef„rbt und k”nnen nicht ver„ndert werden. Diese Vorgaben reichen aus, um die brige L”sung eindeutig zu bestimmen.
+Nur Gebiete mit einem gemeinsamen Grenzabschnitt mssen verschiedenfarbig sein. Treffen zwei Gebiete lediglich in einem Punkt aufeinander, drfen sie dieselbe Farbe tragen.
+Die Idee eines Vierfarbenr„tsels wurde von Alexandra Lanes angeregt; Simon Tatham entwickelte daraus dieses Spiel.
+
+Bedienung
+
+Ziehen Sie mit gedrckter linker Maustaste von einem bereits gef„rbten Gebiet in ein anderes, um die Farbe zu bertragen. Jede Anfangskarte enth„lt mindestens ein Gebiet jeder Farbe.
+Zum L”schen ziehen Sie von einem leeren Gebiet aus. Ist kein Gebiet mehr leer, k”nnen Sie auch vom „uáeren Kartenrand aus ziehen.
+Mit der rechten Maustaste bertragen Sie eine Farbe als gepunktete Notiz. Damit k”nnen Sie m”gliche Farben festhalten. Ein Gebiet kann mehrere solche Farbnotizen gleichzeitig enthalten, was besonders bei schwierigen R„tseln ntzlich ist.
+Mit den Pfeiltasten bewegen Sie den Cursor ber die Karte. Seine Farbe zeigt, welche Farbe Sie von der aktuellen Position aus aufnehmen wrden. Auf einer Gebietsgrenze h„ngt dies von der Richtung ab, aus der Sie gekommen sind. Die Eingabetaste beginnt das Ziehen der Farbe; bewegen Sie den Cursor und drcken Sie erneut die Eingabetaste zum Ablegen. Entsprechend beginnt und beendet die Leertaste das Ziehen einer gepunkteten Farbnotiz. Zweimaliges Drcken der Eingabetaste ohne Bewegung leert das Gebiet wie das Ziehen aus einem leeren Gebiet. Das ist hilfreich, wenn bereits die ganze Karte gefllt ist und Sie etwas korrigieren m”chten.
+L blendet Nummern in den Gebieten ein oder aus. So k”nnen Sie beim Besprechen einer bestimmten Karte die Gebiete eindeutig benennen.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfgung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Breite, H”he
+
+Gr”áe des Gitters in Feldern.
+
+Gebiete
+
+Anzahl der Gebiete der erzeugten Karte.
+
+Schwierigkeit
+
+Auf "Einfach" sollte stets mindestens ein Gebiet vorhanden sein, dessen Farbe sich unmittelbar bestimmen l„sst. "Mittel" und "Schwer" verlangen zunehmend aufwendige Schlussfolgerungen, bleiben aber ohne Raten oder Zurckgehen l”sbar.
+Auf "Unvernnftig" darf der Generator beliebig schwierige R„tsel erzeugen, solange sie eindeutig l”sbar sind. Hier k”nnen Annahmen und anschlieáendes Zurckgehen n”tig sein.
+
+Einstellungen
+
+Unter Typ > Einstellungen k”nnen Sie die Art des Aufblinkens beim Gewinnen w„hlen und festlegen, ob die Gebiete von Anfang an mit Nummern beschriftet werden.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld w„chst mit dem Fenster und passt sich der verfgbaren Fl„che an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

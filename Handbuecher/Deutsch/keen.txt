@@ -1,0 +1,54 @@
+Keen
+
+Keen - Rechnen im Zahlengitter
+
+Fllen Sie ein quadratisches Gitter mit den Ziffern von 1 bis zur Seitenl„nge des Gitters. Das Gitter ist in verschieden groáe und unterschiedlich geformte Bl”cke unterteilt. Jeder Block tr„gt eine Rechenvorgabe. Es gelten folgende Regeln:
+
+In jeder Zeile kommt jede Ziffer genau einmal vor.
+
+In jeder Spalte kommt jede Ziffer genau einmal vor.
+
+Die Zahlen jedes Blocks mssen mit der angegebenen Rechenart den angegebenen Wert ergeben:
+
+Bei Addition ist die Summe aller Zahlen im Block vorgegeben. Beispielsweise bedeutet 15+, dass sie zusammen fnfzehn ergeben.
+
+Bei Multiplikation ist das Produkt aller Zahlen vorgegeben, beispielsweise 60x.
+
+Eine Subtraktionsvorgabe steht immer in einem Block aus zwei Feldern. Die gr”áere Zahl minus die kleinere muss den angegebenen Wert ergeben. Bei 2- unterscheiden sich die beiden Zahlen also um zwei; ihre Reihenfolge ist beliebig.
+
+Auch eine Divisionsvorgabe steht immer in einem Zweierblock. Die gr”áere Zahl geteilt durch die kleinere muss den angegebenen Wert ergeben, beispielsweise bei 3/ den Wert drei.
+Innerhalb eines Blocks darf eine Ziffer mehrfach vorkommen, solange die gleichen Ziffern weder in derselben Zeile noch in derselben Spalte stehen. Dies unterscheidet sich von der Regel im Killer-Modus von Solo.
+Das R„tsel erscheint in der Times unter dem Namen KenKen.
+
+Bedienung
+
+Die Bedienung „hnelt Solo und Unequal.
+Klicken Sie ein leeres Feld an und geben Sie eine Ziffer ein. Zum L”schen klicken Sie das betreffende Feld an und drcken die Leertaste, oder verwenden Sie Rckg„ngig.
+Nach einem Rechtsklick tr„gt eine Ziffer eine kleine Bleistiftnotiz ein. Ein Feld kann mehrere solcher Kandidaten enthalten. Ein Feld mit einer groáen, eingetragenen Zahl kann keine Bleistiftnotizen enthalten.
+Das Spiel wertet diese Notizen nicht aus. Sie k”nnen damit m”gliche Zahlen auflisten, sich an eine sp„tere Prfung erinnern oder andere eigene Hinweise festhalten.
+Um eine einzelne Notiz zu entfernen, klicken Sie mit rechts auf das Feld und geben dieselbe Ziffer erneut ein.
+Ein Linksklick mit anschlieáender Zifferneingabe oder Leertaste entfernt alle Notizen des Feldes. Auch Rechtsklick und Leertaste l”scht die Notizen.
+Mit den Pfeiltasten bewegen Sie die Markierung ber das Gitter; Zifferntasten tragen Zahlen in das markierte Feld ein. Die Eingabetaste schaltet zwischen normaler Zahleneingabe und dem Eintragen beziehungsweise Entfernen von Bleistiftnotizen um.
+M tr„gt in alle Felder ohne groáe Zahl s„mtliche m”glichen Bleistiftnotizen ein.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfgung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Gittergr”áe
+
+Seitenl„nge des Gitters, mindestens 3 und h”chstens 9. Gr”áere Zahlen als 9 wrden die Bedienung erschweren.
+
+Schwierigkeit
+
+Auf der h”chsten Stufe "Unvernnftig" mssen Sie m”glicherweise Annahmen ausprobieren und zurckgehen; die L”sung soll dennoch eindeutig sein. Auf den brigen Stufen gengt logisches Schlieáen, das mit steigender Schwierigkeit anspruchsvoller wird.
+
+Nur Multiplikation
+
+Verwendet ausschlieálich Multiplikationsbl”cke. Diese Variante ist als Inshi No Heya bekannt.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld w„chst mit dem Fenster und passt sich der verfgbaren Fl„che an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

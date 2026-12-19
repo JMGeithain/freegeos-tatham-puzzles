@@ -1,0 +1,31 @@
+Dominosa
+
+Dominosa - die verborgenen Dominosteine
+
+Ein vollst„ndiger Dominosteinsatz enth„lt jede ungeordnete Zahlenpaarung von 0 bis 6 genau einmal. Diese Steine wurden zu einem Rechteck ausgelegt, ihre Zahlen in ein Gitter bertragen und die Steine anschlieáend entfernt. Rekonstruieren Sie die Anordnung, indem Sie alle Dominosteine passend ber das Zahlengitter legen.
+Das R„tsel wird allgemein O. S. Adler zugeschrieben; sein Name enth„lt dessen Initialen.
+
+Bedienung
+
+Ein Linksklick zwischen zwei benachbarten Zahlen legt einen Dominostein ber beide. Liegt dort bereits einer, wird er entfernt. Ein neuer Stein entfernt vorhandene Steine, mit denen er sich berschneiden wrde.
+Ein Rechtsklick zwischen zwei benachbarten Zahlen zieht eine Trennlinie. Damit k”nnen Sie festhalten, dass diese Zahlen nicht zum selben Dominostein geh”ren. Ein weiterer Rechtsklick entfernt die Linie.
+Mit den Pfeiltasten bewegen Sie den Cursor ber das Gitter. Steht er zwischen zwei benachbarten Zahlen, legt die Eingabetaste einen Dominostein ber beide; die Leertaste setzt eine Trennlinie. Wiederholen entfernt den Stein beziehungsweise die Linie.
+Eine Zifferntaste oder ein Rechtsklick auf eine Zahl hebt alle Vorkommen dieser Zahl hervor. Erneutes Drcken derselben Ziffer oder Rechtsklicken derselben Zahl entfernt die Hervorhebung. Es k”nnen gleichzeitig h”chstens zwei verschiedene Zahlen hervorgehoben sein.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfgung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Gr”áte Zahl auf den Dominosteinen
+
+Bestimmt ber den Umfang des Dominosteinsatzes die Gr”áe des R„tsels. Bei Zahlen bis N entsteht ein Rechteck mit (N+2) x (N+1) Feldern. Der Standardwert 6 ergibt daher ein Gitter von 8 x 7 Feldern.
+
+Eindeutige L”sung sicherstellen
+
+Normalerweise erzeugt Dominosa nur R„tsel mit genau einer L”sung. Mehrdeutige Abschnitte k”nnen schwieriger und subtiler sein; auf Wunsch k”nnen Sie diese Prfung ausschalten. Alle m”glichen L”sungen zu finden, ist eine zus„tzliche Herausforderung. Ohne die Prfung kann auch die R„tselerzeugung schneller werden.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld w„chst mit dem Fenster und passt sich der verfgbaren Fl„che an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

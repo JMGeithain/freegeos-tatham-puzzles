@@ -1,0 +1,30 @@
+Flip
+
+Flip - alle Felder einschalten
+
+Das Gitter enth„lt helle und dunkle Felder. Ziel ist, alle Felder gleichzeitig hell zu machen. Sie k”nnen ein beliebiges Feld zwischen hell und dunkel umschalten; dabei „ndern jedoch auch bestimmte andere Felder ihren Zustand.
+Ein kleines Schema in jedem Feld zeigt, welche Felder beim Umschalten mitver„ndert werden.
+
+Bedienung
+
+Sie k”nnen mit Maus oder Tastatur spielen.
+Ein Linksklick schaltet das gew„hlte Feld und die zugeh”rigen Felder um. Alternativ w„hlen Sie ein Feld mit den Pfeiltasten und drcken die Leertaste oder Eingabetaste.
+L”sen markiert einige Felder rot. Wenn Sie jedes rot markierte Feld genau einmal anklicken, sollte das R„tsel gel”st sein. Klicken Sie ein unmarkiertes Feld an, erscheint dort eine rote Markierung: Dieser Zug muss zum Erreichen der L”sung wieder rckg„ngig gemacht werden.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfgung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Breite, H”he
+
+Gr”áe des Gitters in Feldern.
+
+Formtyp
+
+Bestimmt, welche Felder mit dem angeklickten Feld umgeschaltet werden. Die Standardeinstellung "Kreuze" schaltet das Feld selbst sowie seine vier direkten Nachbarn um; am Rand sind es drei Nachbarn, in einer Ecke zwei. Bei "Zuf„llig" wird fr jedes Feld eine zuf„llige Form gew„hlt, sodass jedes neue Spiel andere Umschaltmuster hat.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld w„chst mit dem Fenster und passt sich der verfgbaren Fl„che an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

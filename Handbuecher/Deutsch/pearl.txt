@@ -1,0 +1,45 @@
+Pearl
+
+Pearl
+
+Verbinden Sie die Mittelpunkte waagerecht oder senkrecht benachbarter Felder so, dass eine einzige geschlossene Schleife entsteht. In einem Feld kann die Schleife gerade verlaufen oder abbiegen. Sie muss nicht jedes Feld durchlaufen.
+Einige Felder enthalten schwarze oder weiáe Kreise als Hinweise. Durch alle diese Felder muss die Schleife fhren.
+In einem Feld mit schwarzem Kreis muss die Schleife abbiegen. In den beiden auf der Schleife unmittelbar benachbarten Feldern muss sie dagegen gerade weiterlaufen.
+In einem Feld mit weiáem Kreis muss die Schleife gerade verlaufen. Mindestens eines der beiden auf der Schleife unmittelbar benachbarten Felder muss eine Kurve enthalten.
+Diese Bedingungen gelten nur fr die beiden Felder, die die Schleife nach dem Verlassen des Hinweisfeldes erreicht. Andere im Raster angrenzende Felder werden dadurch nicht eingeschr„nkt.
+Das R„tsel stammt von Nikoli und heiát dort Masyu. James Harvey half bei der Umsetzung.
+
+https://www.nikoli.co.jp/en/puzzles/masyu/
+
+Pearl: Steuerung
+Klicken Sie mit der linken Maustaste auf die Grenze zwischen zwei Feldern, um dort einen Abschnitt der Schleife einzuzeichnen oder einen vorhandenen Abschnitt zu entfernen.
+Ziehen Sie mit der linken Maustaste durch mehrere Felder, um mehrere Abschnitte auf einmal zu zeichnen. Ziehen Sie ber einen vorhandenen Schleifenteil, um ihn zu entfernen. Sie k”nnen dabei auch einen Teil entfernen und anschlieáend in einer anderen Richtung weiterzeichnen.
+Ein Rechtsklick auf eine Feldgrenze setzt ein Kreuz: Dort soll die Schleife nicht verlaufen. Das ist beispielsweise ntzlich, wenn Sie bei einem weiáen Hinweis bereits wissen, welches Nachbarfeld eine Kurve enth„lt, aber deren Richtung noch offen ist.
+Alternativ bewegen Sie den Cursor mit den Pfeiltasten. Die Eingabetaste beginnt und beendet einen Ziehvorgang mit der Tastatur. Leertaste, Esc oder Rcktaste brechen ihn ab. Halten Sie beim Bewegen mit den Pfeiltasten Strg gedrckt, um die Abschnitte zwischen den Feldern umzuschalten.
+Strg-Umschalt und eine Pfeiltaste entsprechen einem Linksklick auf die Feldgrenze in dieser Richtung; Umschalt und eine Pfeiltaste entsprechen einem Rechtsklick.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfgung.
+
+Pearl: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Men Typ.
+
+Breite, H”he
+
+Gr”áe des Rasters in Feldern.
+
+Schwierigkeit
+
+Bestimmt den Schwierigkeitsgrad der erzeugten Aufgabe.
+
+Nicht eindeutig l”sbare Aufgaben zulassen
+
+Ist diese Option aktiviert, erzeugt das Spiel Aufgaben auf die einfachste Weise: Alle m”glichen Hinweisfelder werden angezeigt, und der Generator prft nicht, ob die L”sung eindeutig ist.
+Das beschleunigt die Erzeugung und erm”glicht wesentlich gr”áere Raster. Es gibt weiterhin immer mindestens eine L”sung. Sie muss jedoch weder eindeutig noch Schritt fr Schritt logisch herleitbar sein.
+
+Pearl: Einstellungen
+Auf Plattformen mit Benutzereinstellungen k”nnen Sie ber Einstellungen den Darstellungsstil w„hlen. Im Standardstil Traditionell verl„uft die Schleife zwischen den Feldmittelpunkten, und jeder Hinweis belegt ein Feld. Im Loopy-Stil verl„uft die Schleife wie in Loopy zwischen den Rasterpunkten; auch die Hinweise liegen auf diesen Punkten. In PC/GEOS finden Sie Einstellungen im Men Typ.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim ndern der Fenstergr”áe an den verfgbaren Platz an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Ver”ffentlicht unter der MIT-Lizenz.

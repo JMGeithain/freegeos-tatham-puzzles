@@ -1,0 +1,30 @@
+Pegs
+
+Pegs
+
+Auf einem Brett stecken Spielsteine in L”chern. Ein Stein kann waagerecht oder senkrecht ber einen benachbarten Stein in ein freies Loch direkt dahinter springen. Der bersprungene Stein wird entfernt. Ziel ist, alle Steine bis auf einen zu entfernen.
+Dieses Spiel ist vor allem als Solit„r oder Peg Solitaire bekannt und geh”rt m”glicherweise zu den „ltesten noch verbreiteten Geduldspielen.
+
+Pegs: Steuerung
+
+Ziehen Sie einen Stein mit der Maus von seinem bisherigen Loch zum Zielloch. Der Zug ist erlaubt, wenn das Ziel genau zwei L”cher entfernt und frei ist und sich im dazwischenliegenden Loch ein Stein befindet. Dieser Stein wird entfernt.
+Freie, als Ziel verwendbare Pl„tze sind als L”cher dargestellt. Ein Platz ohne Stein und ohne Loch geh”rt nicht zur bespielbaren Fl„che und ist ein Hindernis.
+Mit den Pfeiltasten k”nnen Sie auch eine Positionsmarkierung ber das Brett bewegen. Drcken Sie ber einem Stein die Eingabetaste und anschlieáend eine Pfeiltaste, um ihn in diese Richtung springen zu lassen, sofern der Zug erlaubt ist.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfgung.
+
+Pegs: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Men Typ.
+
+Breite, H”he
+
+Gr”áe des Rasters in L”chern.
+
+Brettform
+
+W„hlt eine Standardform oder eine zuf„llig erzeugte Form. Als Standardformen stehen Kreuz in verschiedenen Gr”áen und Achteck zur Verfgung. Das Kreuz mit 7x7 Feldern entspricht dem traditionellen englischen Brett, das Achteck dem franz”sischen. Zuf„llig erzeugt bei jeder neuen Aufgabe eine andere Brettform, fr die aber immer eine L”sung bekannt ist.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim ndern der Fenstergr”áe an den verfgbaren Platz an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Ver”ffentlicht unter der MIT-Lizenz.

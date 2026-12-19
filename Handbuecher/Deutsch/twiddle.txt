@@ -1,0 +1,33 @@
+Twiddle
+
+Twiddle
+
+Twiddle ist ein Sortierpuzzle mit nummerierten Spielsteinen und „hnelt optisch Sixteen. Bringen Sie die Zahlen im Raster in aufsteigende Reihenfolge.
+In der Grundvariante drehen Sie bei jedem Zug einen quadratischen Block aus vier Steinen um dessen Mittelpunkt. Die Ausrichtung der einzelnen Steine spielt dabei zun„chst keine Rolle, kann aber als Zusatzregel eingeschaltet werden. Bei anspruchsvolleren Einstellungen k”nnen auch gr”áere quadratische Bl”cke gedreht werden.
+Simon Tatham entwickelte dieses Spiel als Verallgemeinerung eines R„tsels aus der Hauptgyrokammer des GameCube-Spiels Metroid Prime 2.
+
+Twiddle: Steuerung
+Klicken Sie auf den Mittelpunkt des quadratischen Blocks, den Sie drehen m”chten. In der Grundvariante ist der Block 2x2 Felder groá; klicken Sie also auf den gemeinsamen Eckpunkt von vier Steinen.
+Bei gr”áeren Varianten drehen Sie Bl”cke mit 3x3 Feldern oder mehr. Ist die Seitenl„nge ungerade, klicken Sie auf den mittleren Stein des gewnschten Blocks.
+Ein Linksklick dreht den Block gegen den Uhrzeigersinn, ein Rechtsklick im Uhrzeigersinn.
+Mit den Pfeiltasten bewegen Sie alternativ einen quadratischen Auswahlrahmen durch das Raster. Er ist standardm„áig 2x2 Felder groá oder entsprechend Ihrer Einstellung gr”áer. Die Eingabetaste dreht den markierten Block gegen den Uhrzeigersinn, die Leertaste im Uhrzeigersinn.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfgung.
+
+Twiddle: Parameter
+Unter Benutzerdefiniert im Men Typ stehen folgende M”glichkeiten zur Verfgung:
+
+Sie k”nnen Breite und H”he des Rasters einstellen.
+
+Sie k”nnen die Seitenl„nge des quadratischen Blocks w„hlen, der bei einem Zug gedreht wird.
+
+Standardm„áig sind alle Steine verschieden. Alternativ k”nnen Sie eine vereinfachte Aufgabe mit Gruppen gleicher Zahlen w„hlen. Dann mssen alle Einsen in die erste Zeile, alle Zweien in die zweite Zeile und so weiter gebracht werden.
+
+Sie k”nnen festlegen, ob auch die Ausrichtung der Steine z„hlt. In diesem Fall tr„gt jeder Stein ein Dreieck. Zur L”sung mssen alle Dreiecke nach oben zeigen.
+
+Sie k”nnen die Anzahl der Mischzge begrenzen. Standardm„áig mischt Twiddle so grndlich, dass ungef„hr jede Anordnung gleich wahrscheinlich ist. Stattdessen k”nnen Sie eine genaue Anzahl von Mischzgen vorgeben. Die Herausforderung besteht dann meist darin, diese Zge zu ermitteln und genau umzukehren, also beispielsweise eine mit vier Zgen gemischte Stellung in vier Zgen zu l”sen. Je mehr Mischzge Sie vorgeben, desto wahrscheinlicher ist allerdings eine krzere L”sung.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim ndern der Fenstergr”áe an den verfgbaren Platz an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Ver”ffentlicht unter der MIT-Lizenz.

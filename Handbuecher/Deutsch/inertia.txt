@@ -1,0 +1,28 @@
+Inertia
+
+Inertia - sammeln mit Schwung
+
+Sie steuern eine kleine grne Kugel durch ein Gitter voller Hindernisse. Sammeln Sie alle Edelsteine, ohne eine Mine zu berhren.
+Die Kugel kann sich in alle acht Richtungen bewegen, also auch diagonal. Einmal angestoáen, rollt sie weiter, bis sie aufgehalten wird. Eine Wand direkt im Weg stoppt sie. Beim diagonalen Rollen kann sie jedoch durch die diagonale Lcke zwischen zwei W„nden hindurch. Manche Felder sind Stopper: Auf ihnen h„lt die Kugel unabh„ngig von ihrer Bewegungsrichtung an. Edelsteine werden im Vorbeifahren eingesammelt und bremsen nicht.
+Eine Mine ist t”dlich. Auch wenn Sie im selben Zug zun„chst den letzten Edelstein einsammeln und danach eine Mine treffen, z„hlt das als Niederlage.
+Das ursprngliche Windows-Spiel stammt von Ben Olmstead.
+http://xn13.com/
+
+Bedienung
+
+Mit dem Ziffernblock bewegen Sie die Kugel in eine der acht Richtungen. Alternativ startet ein Linksklick auf dem Gitter eine Bewegung ungef„hr in Richtung der angeklickten Stelle.
+L”sen berechnet einen Weg, der alle verbliebenen Edelsteine einsammelt und zur aktuellen Position zurckkehrt. Ein Pfeil auf der Kugel zeigt die erste Richtung an. Nach jedem passenden Zug weist der Pfeil die n„chste Richtung. Mit der Leertaste k”nnen Sie den angezeigten Zug direkt ausfhren. W„hlen Sie eine andere Richtung, werden nur dann weitere Pfeile angezeigt, wenn das R„tsel noch l”sbar ist.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfgung. Treffen Sie eine Mine, k”nnen Sie insbesondere mit Rckg„ngig zum Zustand vor dem t”dlichen Zug zurckkehren und weiterspielen. Das Spiel z„hlt mit, wie oft Sie dies tun.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Breite, H”he
+
+Gr”áe des Gitters in Feldern.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld w„chst mit dem Fenster und passt sich der verfgbaren Fl„che an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

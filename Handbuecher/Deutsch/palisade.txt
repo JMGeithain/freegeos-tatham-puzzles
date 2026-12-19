@@ -1,0 +1,33 @@
+Palisade
+
+Palisade
+
+Einige Felder eines quadratischen Rasters enthalten Zahlen. Teilen Sie das Raster in zusammenh„ngende Gebiete auf, die alle die vorgegebene Gr”áe haben. Jedes Zahlenfeld muss dabei an genau so viele Gebietsgrenzen stoáen, wie seine Zahl angibt. Auch der „uáere Rand des Rasters z„hlt als Grenze.
+Dieses R„tsel stammt von Nikoli und heiát dort Five Cells. Palisade wurde von Jonas Koelker zu dieser Sammlung beigetragen.
+
+https://www.nikoli.co.jp/en/puzzles/five_cells/
+
+Palisade: Steuerung
+Ein Linksklick setzt eine Grenze. Ein Rechtsklick markiert, dass dort keine Grenze verl„uft.
+Mit den Pfeiltasten bewegen Sie alternativ den Tastaturcursor. Je nach Einstellung des Cursormodus bewegt er sich von Feld zu Feld oder entlang der Feldr„nder. Im Modus Ganzes Raster setzen Sie mit Strg und einer Pfeiltaste eine Grenze; mit Umschalt und einer Pfeiltaste markieren Sie eine freie Grenze. Im Modus Halbes Raster setzt die Eingabetaste eine Grenze, die Leertaste markiert eine freie Grenze. In beiden Modi macht die Wiederholung einer Aktion diese rckg„ngig.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfgung.
+
+Palisade: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Men Typ.
+
+Breite, H”he
+
+Gr”áe des Rasters in Feldern.
+
+Gebietsgr”áe
+
+Anzahl der Felder in jedem Gebiet, in das das Raster aufgeteilt werden soll.
+
+Palisade: Einstellungen
+Auf Plattformen mit Benutzereinstellungen k”nnen Sie ber Einstellungen festlegen, ob die Pfeiltasten den Cursor zwischen ganzen Feldern oder entlang ihrer R„nder bewegen. In PC/GEOS finden Sie Einstellungen im Men Typ.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim ndern der Fenstergr”áe an den verfgbaren Platz an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Ver”ffentlicht unter der MIT-Lizenz.

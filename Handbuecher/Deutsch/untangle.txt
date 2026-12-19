@@ -1,0 +1,27 @@
+Untangle
+
+Untangle
+
+Einige der vorgegebenen Punkte sind durch Linien miteinander verbunden. Verschieben Sie die Punkte so, dass sich keine zwei Linien mehr kreuzen. Die Punkte lassen sich frei auf dem Spielfeld bewegen.
+Simon Tatham lernte dieses Spiel durch das Flash-Spiel Planarity von John Tantalo kennen.
+
+http://planarity.net
+
+Untangle: Steuerung
+
+Klicken Sie einen Punkt mit der linken Maustaste an und ziehen Sie ihn an eine neue Position.
+Mit den Pfeiltasten k”nnen Sie auch zwischen den Punkten navigieren. Die Eingabetaste schaltet das Verschieben des gerade markierten Punktes ein oder aus. Tab oder die Leertaste wechseln der Reihe nach durch alle Punkte.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfgung.
+
+Untangle: Parameter
+Unter Benutzerdefiniert im Men Typ steht nur ein Parameter zur Verfgung:
+
+Anzahl der Punkte
+
+Bestimmt die Gr”áe des R„tsels durch die Anzahl der Punkte im erzeugten Graphen.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim ndern der Fenstergr”áe an den verfgbaren Platz an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Ver”ffentlicht unter der MIT-Lizenz.

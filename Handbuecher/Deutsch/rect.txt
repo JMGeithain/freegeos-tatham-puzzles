@@ -1,0 +1,39 @@
+Rectangles
+
+Rectangles
+
+Einige Felder eines Rasters enthalten Zahlen. Teilen Sie das gesamte Raster in Rechtecke auf. Jedes Rechteck muss genau ein Zahlenfeld enthalten, und seine Fl„che in Feldern muss der Zahl in diesem Feld entsprechen.
+Das Spiel stammt vom japanischen R„tselverlag Nikoli und ist als Shikaku bekannt. Diese Version erzeugt automatisch zuf„llige Aufgaben in frei w„hlbaren Gr”áen. Handgefertigte Aufgaben m”gen sorgf„ltiger gestaltet sein; dafr bietet der Generator einen unbegrenzten Vorrat nach Ihren Vorgaben.
+
+https://www.nikoli.co.jp/en/puzzles/shikaku/
+https://web.archive.org/web/20041024001459/http://www.puzzle.gr.jp/puzzle/sikaku/palm/index.html.en
+
+Rectangles: Steuerung
+Sie k”nnen mit der Maus oder den Pfeiltasten spielen.
+Ein Linksklick auf eine Feldgrenze schaltet sie ein oder aus. Mit gedrckter linker Maustaste k”nnen Sie ein ganzes Rechteck oder eine Linie auf einmal zeichnen. Bereits vorhandene Grenzen im Inneren dieses Rechtecks werden dabei entfernt. Durch Ziehen mit der rechten Maustaste l”schen Sie die Grenzen im Inneren eines Rechtecks, ohne dessen Auáenrand zu ver„ndern.
+Alternativ bewegen Sie die Positionsmarkierung mit den Pfeiltasten. Drcken Sie die Eingabetaste, um von dort aus mit den Pfeiltasten ein Rechteck aufzuziehen. Ein weiterer Druck auf die Eingabetaste schlieát das Rechteck ab. Verwenden Sie stattdessen die Leertaste, werden wie oben nur die inneren Grenzen entfernt, ohne den Auáenrand zu ver„ndern. Esc bricht einen Ziehvorgang ab.
+Ein abgeschlossenes Rechteck mit der richtigen Gr”áe wird schattiert.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfgung.
+
+Rectangles: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Men Typ.
+
+Breite, H”he
+
+Gr”áe des Rasters in Feldern.
+
+Erweiterungsfaktor
+
+Dieser Wert ver„ndert die Art der erzeugten Aufgaben. Wenn Sie wenige groáe Rechtecke vielen kleinen vorziehen, kann Rectangles zun„chst ein kleineres Raster erzeugen und es anschlieáend durch zus„tzliche Zeilen und Spalten auf die gewnschte Gr”áe erweitern.
+Beim Standardwert Null wird unmittelbar ein Raster der gewnschten Gr”áe erzeugt. Bei einem Erweiterungsfaktor von beispielsweise 0.5 wird jede Abmessung nach der Erzeugung um die H„lfte vergr”áert. Das anf„ngliche Raster hat also in beiden Richtungen zwei Drittel der endgltigen Gr”áe und wird ohne zus„tzliche Rechtecke auf die volle Gr”áe erweitert.
+Ein Faktor um 0.5 macht das Spiel meist schwieriger und begnstigt eher intuitives als streng schrittweises Vorgehen. Bei zu hohen Werten bleiben jedoch nur wenige Rechtecke fr das gesamte Raster brig, und die Aufgabe wird sehr einfach.
+
+Eindeutige L”sung sicherstellen
+
+Normalerweise erzeugt Rectangles nur Aufgaben mit genau einer L”sung. Mehrdeutige Bereiche k”nnen schwieriger und kniffliger sein. Wenn Sie das m”chten, deaktivieren Sie diese Option. Fortgeschrittene k”nnen sich zus„tzlich vornehmen, alle m”glichen L”sungen zu finden. Das Abschalten kann auch die Erzeugung beschleunigen.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim ndern der Fenstergr”áe an den verfgbaren Platz an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Ver”ffentlicht unter der MIT-Lizenz.

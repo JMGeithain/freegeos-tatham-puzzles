@@ -1,0 +1,38 @@
+Magnets
+
+Magnets - die richtigen Pole
+
+Ein rechteckiges Gitter ist in Dominofelder aufgeteilt. Jedes enth„lt entweder einen Magneten mit einem Pluspol und einem Minuspol oder einen neutralen Stein mit zwei neutralen H„lften. Anfangs sehen Sie nur die Umrisse. Zahlen am Rand geben an, wie viele Plus- und Minuspole bestimmte Zeilen und Spalten enthalten.
+Setzen Sie Magnete und neutrale Steine so ein, dass s„mtliche Randvorgaben erfllt sind. Auáerdem drfen gleiche Magnetpole nicht waagerecht oder senkrecht aneinandergrenzen, da sie sich abstoáen. Neutrale H„lften drfen an beliebige Pole grenzen.
+Die R„tselidee stammt von Janko. James Harvey steuerte Magnets zur Sammlung bei.
+http://www.janko.at/Raetsel/Magnete/index.htm
+
+Bedienung
+
+Ein Linksklick auf ein leeres Feld setzt einen Magneten mit Pluspol auf dem angeklickten Feld und Minuspol auf der anderen H„lfte. Der n„chste Linksklick kehrt die Pole um, der dritte entfernt den Magneten.
+Ein Rechtsklick auf ein leeres Feld setzt einen neutralen Stein. Ein weiterer Rechtsklick zeigt zwei Fragezeichen: Sie halten damit fest, dass dieser Stein nicht neutral sein kann. Der n„chste Rechtsklick leert den Stein wieder.
+Ein Linksklick auf eine Randvorgabe markiert sie grau als erledigt. Ein weiterer Klick hebt diese Markierung auf.
+Mit den Pfeiltasten bewegen Sie den Cursor. Die Eingabetaste setzt einen Magneten mit Pluspol an der aktuellen Position; weitere Tastendrcke kehren die Pole um und entfernen ihn anschlieáend, wie beim Linksklick. Die Leertaste setzt einen neutralen Stein oder eine "nicht neutral"-Notiz und leert den Stein wieder, wie beim Rechtsklick.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfgung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Breite, H”he
+
+Gr”áe des Gitters in Feldern. Je zwei Felder bilden einen Dominostein. Ist die Gesamtzahl der Felder ungerade, bleibt ein einzelnes Feld frei.
+Gitter mit mindestens einer ungeraden Seitenl„nge sind meist leichter zu l”sen.
+
+Schwierigkeit
+
+Auf der Stufe "Knifflig" sind mehr Schlussfolgerungen ber neutrale Steine und die Anzahlen in Zeilen und Spalten n”tig.
+
+Vorgaben entfernen
+
+Entfernt bei der Erzeugung einige Randvorgaben und erschwert dadurch das R„tsel.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld w„chst mit dem Fenster und passt sich der verfgbaren Fl„che an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

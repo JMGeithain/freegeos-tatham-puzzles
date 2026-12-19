@@ -1,0 +1,23 @@
+Sixteen
+
+Sixteen
+
+Dieses Schiebepuzzle „hnelt optisch Fifteen, hat aber andere Zge. Es gibt kein freies Feld: Alle 16 Pl„tze enthalten nummerierte Spielsteine. Bei einem Zug verschieben Sie eine ganze Zeile nach links oder rechts oder eine ganze Spalte nach oben oder unten. Der Stein, der dabei aus dem Raster geschoben wird, erscheint am anderen Ende derselben Zeile oder Spalte wieder.
+Bringen Sie die Steine in aufsteigende Reihenfolge: oben 1, 2, 3, 4, unten 13, 14, 15, 16. Danach k”nnen Sie andere Rastergr”áen ausprobieren.
+Simon Tatham entwickelte dieses Spiel nach der Erinnerung an einen Bildschirmschoner; m”glicherweise beruhte dieser allerdings auf Fifteen und verwendete eine andere Zugart.
+
+Sixteen: Steuerung
+Ein Linksklick auf einen Pfeil verschiebt die zugeh”rige Zeile oder Spalte in Pfeilrichtung. Ein Rechtsklick verschiebt sie in die Gegenrichtung.
+Alternativ bewegen Sie mit den Pfeiltasten eine Positionsmarkierung um den Rand des Rasters. Die Eingabetaste verschiebt die ausgew„hlte Zeile oder Spalte in Pfeilrichtung.
+Sie k”nnen die Steine auch direkt bewegen. Setzen Sie den Cursor auf einen Stein, halten Sie Strg gedrckt und drcken Sie eine Pfeiltaste. Der Stein unter dem Cursor wird verschoben, und der Cursor folgt ihm. Mit Umschalt wird nur der Stein verschoben; der Cursor bleibt an seinem Platz. Ein Druck auf die Eingabetaste schaltet den Strg-Modus ein, ein weiterer wieder aus. Die Leertaste schaltet entsprechend den Umschalt-Modus um.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfgung.
+
+Sixteen: Parameter
+Unter Benutzerdefiniert im Men Typ k”nnen Sie Breite und H”he des Rasters einstellen.
+Auáerdem k”nnen Sie die Anzahl der Mischzge begrenzen. Standardm„áig mischt Sixteen so grndlich, dass ungef„hr jede Anordnung gleich wahrscheinlich ist. Stattdessen k”nnen Sie eine genaue Anzahl von Mischzgen vorgeben. Die Herausforderung besteht dann meist darin, diese Zge zu ermitteln und genau umzukehren, also beispielsweise eine mit vier Zgen gemischte Stellung in vier Zgen zu l”sen. Je mehr Mischzge Sie vorgeben, desto wahrscheinlicher ist allerdings eine krzere L”sung.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim ndern der Fenstergr”áe an den verfgbaren Platz an. Datei enth„lt Neu, ™ffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enth„lt Rckg„ngig, Wiederholen und L”sen. Typ enth„lt Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enth„lt Vollbild: F11 schaltet zwischen Normalgr”áe und Vollbild um, ESC verl„sst das Vollbild und schlieát Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 ”ffnet diese Anleitung. Sehr groáe eigene R„tsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Ver”ffentlicht unter der MIT-Lizenz.
