@@ -1,0 +1,248 @@
+PC/GEOS Portable Puzzles 0.3 - verification record
+17 November 2026
+
+RELEASE CONTENTS AND BUILD
+
+The release contains English and German editions of all 40 released games
+from upstream version 20260923.616da16: 80 native PC/GEOS application geodes.
+Both editions compile and link with the recorded GOC/Open Watcom/Glue
+toolchain. Final build logs are build-en-0.3-final.log and
+build-de-0.3-final.log. Earlier build logs retain their historical scope.
+resource-sizes.tsv records each edition's measured link sizes and checks
+the 65535-byte DGROUP plus stack limit. Build details and dependency
+versions/digests are in Source/docs/BUILD.txt.
+
+Each game retains its distinct native icon family, including transparent
+large artwork, 15x15 ISUI artwork and colour/monochrome moniker variants.
+Install/English and Install/Deutsch are alternative editions with the same
+application/document tokens and save format. Install only the desired
+edition of each game at a time. Standard operating-system dialogs use the
+language of the installed PC/GEOS system.
+
+GERMAN LOCALIZATION
+
+The localization audit passes with 748 reviewed translations, 1869
+inventoried literals classified and 60 current modules covered. It checks
+the GEOS character encoding, format placeholders, protocol literals,
+macros and UI mnemonics. See localization-results.log. Translation happens
+at build time; generated copies leave game identifiers, moves, parameter
+encodings and save formats unchanged. All 40 German manuals are included.
+This structural audit does not establish that native menu actions work.
+
+NATIVE MENU REGRESSIONS - 80/80 PASS
+
+The final post-formatter run, 20261117T053324Z-5688, freshly executed all
+40 English and 40 German applications in separate native GEOS boots.
+Strict isolated validation reports PASS=80, FAIL=0, MISSING=0 and
+INCOMPLETE=0. No historical passes were reused. English MC00.TXT..MC39.TXT
+and German MD00.TXT..MD39.TXT are retained under menu-check/matrix-isolated,
+with menu-results.tsv, menu-results-summary.txt and FINAL-SCOPE.txt.
+
+Every report records actual native Exit detach. The external workers
+completed and released their owned emulators. Configurations, exact tested
+geodes, compiled checker sources, immutable runner/validator provenance and
+all 80 matching production release fingerprints are included. Mines had
+a 600-second deadline; other cases had 300 seconds. Earlier experiments,
+failures and reused partial qualifications are not this final result.
+
+Production fixes attach the dialogs, use the native Exit interaction
+command, correct dynamic-list query arguments and reset Help to its first
+line. New/Open closes the current document through the native document
+controller before opening its chooser, preserves cancellation/parameters,
+and gates queued repeated New requests. Native Custom/type/count checks
+exercise that replacement path in every applicable game and language.
+
+The full native harness activates real GenTrigger objects and native
+interaction commands. It checks document New/Open/Close/Save/Save As/
+Revert, Restart, Game ID/Random Seed, Help including nested modal Help,
+About, Exit, Undo/Redo, Solve, Presets, all Custom fields and Preferences.
+Saved identity and complete move-history effects are checked separately.
+The validator requires all 80 complete reports and rejects missing,
+incomplete or probe-only runs. Source/tests/menu-check/README.txt gives
+the commands and exact capability limits.
+
+Two additional native defects were found during this qualification.
+Inertia packed a destination/source vertex pair into a 16-bit int. The
+reproduced graph has 232 vertices and a packed value of 53822, exceeding
+32767. Stable counting/prefix indexing now uses the same int arrays without
+that product or an extra allocation. The exact original ID now produces a
+solution through native Restart/Solve. A separate ASan/UBSan host comparison
+matches the original 32-bit solver's solution and complete saved history
+byte for byte. See menu-check/inertia-overflow.
+
+Solo's former 63.5 KB code resource caused KR-16 during Save/Open in the
+instrumented native menu checker.
+Five movable code resources now range from 5.4 to 18.6 KB, preserving the
+game algorithms and save format. Full English and German native menu
+workflows pass with this layout; final matrix reports retain their exact
+compiled payloads. The native callback audit also passes after this change.
+
+The GEOS ANSI formatter does not support floating conversions: a direct
+native %g control emits X. A bounded numeric helper now handles the seven
+production uses in Net/Netslide/Rectangles parameters and configuration,
+and midend elapsed-time serialization. It keeps six significant digits,
+uses plain decimal syntax accepted by the parameter decoders, and checks
+capacity and nonfinite values. Other printf calls are unchanged.
+
+The actual helper passes ASan/UBSan checks against the host six-digit
+printf oracle for 99621 finite float32 values, including rounding, extreme
+values and guarded output capacities. Native supplements pass nine
+canonical formatting/parse cases. Net, Netslide and Rectangles each pass
+real 0.25 Custom edits followed by native saved/reopened parameter and
+history checks. A separate Mines supplement injects an explicitly synthetic
+123.375 clock and checks Save As, Save, Revert, Save As copy and Open.
+Retained time must stay above that fixture and below an independently
+recorded native wall-tick bound; legitimate timer progress is allowed.
+This tests serialization, not clock accuracy. All supplements reach actual
+native Exit. See menu-check/numeric-format and number-format-results.log.
+
+MAP PIXELS AND DRAGGING
+
+The final production Map check passes with the normal 386 core,
+cycles=max, 8 MB RAM and XMS, with EMS/UMB disabled. The complete report and
+configuration are map-check/cpu-max-final/MAPCHK.TXT and basebox.conf.
+It checks adjacent rectangle/clip bounds, exact multi-tile blitter
+restoration, nested pointer hiding and exact incremental-versus-full-redraw
+pixels after eight colour drags and eight cancelled drags at each size:
+400x280 normally and 796x492 maximized.
+
+Interrupted pointer capture also passes: the test sends a real view
+capture-loss message between press/motion and release, waits for the
+production queued redraw, and checks exact prepress pixels and serialized
+move history. Late pointer/release messages leave the restored references
+unchanged. All four 96-motion batches have a measured worst handler
+duration of one 60 Hz tick on this profile, excluding report/snapshot I/O.
+Sub-tick values are below measurement resolution, not zero work.
+
+The real always-show busy cursor test also passes with the production
+blitter: map-check/busy-production/BUSYCHK.TXT. Balanced native display
+driver hide/show calls exclude the busy cursor from saved board pixels,
+support nested hides, restore its visible busy state and preserve the IM
+pointer flags. The exact restored pixels match the clean baseline.
+
+The final fixed-3000-cycles/ms run under the 640 KB conventional-memory cap
+also passes: fixed3000-640kb-final/MAPCHK.TXT. XMS, EMS and UMB were disabled.
+Its four 96-motion batches took 474, 470, 589 and 577 native 60 Hz ticks,
+with worst individual handlers of 5, 5, 7 and 7 ticks. These measurements
+exclude snapshot/report I/O, but other menu workers were running during
+part of this stress check; they are not isolated frame-rate measurements.
+The earlier fixed3000-640kb record predates the final busy cursor change
+and is retained as historical evidence only. Other cpu-max
+and busy-negative records likewise retain their specific earlier build or
+negative-control scope. They are not substitutes for the final reports.
+Native bitmap snapshots can be converted losslessly by
+Source/tools/decode-ui-capture.pl. These are actual GrGetBitmap pixels.
+
+ANIMATION TIMING - MEASURED, WITH KNOWN MAXIMIZED LIMITS
+
+After the numeric formatter rebuild, Net, Netslide, Rect, Mines and
+Untangle were freshly profiled in one isolated native chain. The other
+35 reports are historical observations retained on unchanged drawing,
+frontend and timer function bodies. Common resource layout changed, so
+this is not reexecution or identical-performance proof for every new GEO.
+
+Inertia and Solo separately passed isolated checks after their prior
+solver/resource-layout changes; those two reports are among the retained
+35. The later formatter scope is stated above.
+
+The production continual timer now requests two 60 Hz ticks per update
+(about 30 updates/second), using actual elapsed time. The GEOS timer queue
+coalesces duplicate continual events. A requested interval is not a
+measured frame rate or a smoothness guarantee.
+
+The isolated native run used Basebox normal core, 386, cycles=max, 8 MB,
+XMS on, EMS/UMB off and 3500 handles, without other emulator/compiler
+workloads. Views were 400x280 normal and 796x492 maximized. Actual timer
+cadence, draw/handler cost and elapsed progress are recorded. Timing passes
+exclude report/bitmap IO; evidence passes never contribute FPS. Native
+counter resolution is 60 Hz; zero draw ticks means below resolution.
+
+The mixed-run selection contains 40 complete reports and 380 profiles.
+All 382 exact settled-pixel comparisons and all 106 visual-evidence cases
+passed. Strict validation retains ONE failure: the first maximized
+Untangle Undo had only one intermediate frame, at 10 FPS in the CURRENT
+rebuilt binary. Warm repeats were 30/30 FPS and do not waive the cold
+failure. A separate earlier instrumented paint-ack/pixel diagnostic
+excluded pending resize/expose; it still showed
+the first-draw delay. No blanket smoothness PASS or hardware guarantee is
+claimed.
+
+Normal Undo samples were 30 FPS for all ten move-animation engines. Max
+first samples were Black Box 30, Cube 20, Fifteen 30, Flip 30, Inertia 30,
+Net 30, Netslide 30, Sixteen 25.714, Twiddle 15 and Untangle 10 FPS. Black
+Box max uses fresh keyboard laser feedback. Full-board discrete flashes
+can render much slower; Map max measured about 1.18-2.79 updates/second.
+Their native update cadence is reported separately from motion smoothness.
+
+Ten engines support move animation, 29 support only conditional flashes,
+and Guess supports neither. Real legal input/Undo/Redo provides move
+evidence. The 38 flash-capable engines also have explicit test-only
+renderer passes at reviewed original durations, on production Solve or
+current boards; these do NOT verify legitimate victory/death transitions.
+Twelve evidence cases use reviewed on-phase snapshots, explicitly not
+native timer frames and never assigned FPS. An instant move receives no
+animation FPS.
+
+See animation-check/README.txt, animation-check/cadence.tsv,
+animation-check/timing-outliers.tsv, animation-check/authoritative-summary.json
+and animation-check/authoritative-reports.tsv in the Verification archive.
+The selection uses 29 first-run, four corrected-retry, two post-fix
+Inertia/Solo and five final formatter-delta reports. The retained 35
+report paths and hashes are unchanged. Raw runs, exact delta GEO inputs,
+configs/source audit and the earlier settled-Untangle diagnostic are
+retained separately. Old Net
+profiles are obsolete after the real 32-bit render-flag fix; corrected
+Net rotation, lock pixels and flashes
+qualified. Old Mines test epochs and the case-colliding first retry are
+excluded explicitly. The strict analyzer has no failure waiver.
+
+SOURCE REBUILD
+
+After the final production freeze, a new candidate archive was extracted
+into a fresh directory. Its ZIP CRC and all 1852 SHA256SUMS entries passed;
+it contains 40 geodes per language with valid native GEOS headers. All 80
+release DGROUP-plus-stack measurements pass, with a maximum of 33600 bytes.
+All 786 packaged production/input files matched the frozen working source
+both before and after the rebuild.
+
+From that fresh extracted Source, Fifteen, Map, Net, Netslide, Rectangles,
+Inertia, Solo and Mines compiled and linked in English and German using
+explicit absolute GEOS_SDK, GEOS_SOURCE, WATCOM and GEOS_TOOLS paths. All
+16 rebuilt geodes pass native-header and DGROUP-plus-stack checks. The
+final section of source-rebuild-0.3.log records the exact commands, source
+identity and outcomes; its earlier eight-build section remains historical
+and predates the Net, solver/resource and numeric-format changes.
+
+Source/tests/source-build-inputs-0.3.sha256 records all 786 build inputs:
+the native and engine sources, localization, icons, manuals and build
+helpers. Verification logs, native reports and report-only documentation
+are excluded from this input inventory. Recheck it against both working
+Source and the final extracted archive to prove that subsequent report/
+documentation updates did not change the tested build inputs. GEOS build
+metadata can change rebuilt binary hashes.
+
+Release assembly uses tools/package.pl and includes the final native
+results and rebuild log. Delivery checks cover ZIP CRC, every SHA256SUMS
+entry, both 40-game install trees, all 80 resource limits and the frozen
+786 build inputs in the final extracted Source. Candidate checks retain
+their specific archive scope. The rebuild checks the archived source and
+build path, and does not replace native functional verification.
+
+RETAINED BASELINE CHECKS
+
+baseline-0.2.txt preserves the previous release's verification record.
+Its historical claims and attempt-file references concern release 0.2;
+failed/provisional attempts are not included as current release evidence.
+The retained native engine reports include all 40 16-bit engines, and the
+640 KB conventional-memory suite includes all 40 stricter engine runners.
+Representative real Fifteen and Mines UI workflows also passed under that
+memory cap. Those runs predate the 0.3 menu/graphics changes and must not
+be described as fresh 0.3 menu or animation verification.
+
+Retained host checks cover saved/generated engine workflows under ASan/
+UBSan, the 30000-operation GEOS allocator model, VM-stream round trips and
+invalid-input rejection, callback bridging and Hat table compaction.
+Their original logs and small runnable checks are included. Host engine
+tests validate engine behavior and callback sequencing, not native pixels,
+menus, animations or user experience. New native reports above provide
+the evidence for the changed 0.3 paths.

@@ -1,0 +1,166 @@
+PC/GEOS Portable Puzzles 0.2 - verification record
+16 November 2026
+
+RELEASE CONTENTS
+
+40 native PC/GEOS application geodes, matching the 40 released games in
+upstream version 20260923.616da16. All 40 compile and link with the recorded
+GOC/Open Watcom/Glue toolchain. All have distinct tokens, native large icons,
+15x15 ISUI tool icons, and colour/monochrome moniker variants.
+
+Every linked application passes the 65535-byte DGROUP plus stack limit.
+Large read-only Hat tables are split into six fixed far resources no larger
+than 4992 bytes. Other engine code uses movable resources and typed native
+callback trampolines. See resource-sizes.tsv for measured link sizes.
+A clean copy of the packaged Source tree was used to rebuild Fifteen for
+the original baseline. Version 0.2 was separately extracted and used to
+rebuild Mines, Range, Tracks, Unruly and Signpost successfully with the
+recorded external toolchain and SDK paths.
+
+ACTUAL NATIVE ENGINE RUN
+
+40 of 40 native Watcom 16-bit engine runners completed successfully inside
+the official PC/GEOS Ensemble NC runtime in Basebox. The exact reports are
+native-results/PN00.TXT through PN39.TXT; their game mapping and draw/undo
+counts are in native-results.tsv. These reports were written by the running
+GEOS applications, not synthesized by a host script.
+
+The run covers default deterministic puzzle generation, palette/drawing API
+validation, viewport growth, keyboard input, left/right mouse and dragging,
+timers, undo/redo, restart and real GEOS VM save/load identity round trips.
+
+Configuration: 386 CPU, normal core, cycles=max, 8 MB emulated RAM with XMS,
+EMS disabled. These PN reports retain the original 0.1 baseline. The 0.2
+low-memory reports below add stricter checks for accepted moves and released
+engine allocations after a native C-library parsing defect was discovered.
+Neither run certifies all games at a fixed slow-386 speed.
+It does not exercise every preset, custom board, solution or display driver.
+
+ACTUAL NATIVE APPLICATION UI CHECK
+
+A test-only variant of the current Fifteen front end exercises the real
+production GenView, drawing code, document controller and VM save code.
+It uses the same game engine and normal UI resources. Its extra timed test
+methods invoke native window/document messages and write UICHK.TXT.
+
+On ISUI, with a normal 386 core at 3000 cycles/ms and 8 MB RAM:
+
+Initial view:    400 x 280, tile size 54
+Maximized view:  796 x 492, tile size 97
+Restored view:   400 x 280, tile size 54
+
+The check exercises a legal directional move and Undo through the production
+input/drawing path. Native Save As creates a clean, named GEOS document with
+the correct token, and its VM stream reloads into a fresh game engine with
+an unchanged game ID. The document name is checked through the native
+document API and has no visible DOS extension.
+
+The small ISUI icon was inspected in the title bar: it is centred and not
+vertically compressed. Motif and ISUI normal-window gameplay were also
+observed. The engine runners validate all 40 games; this separate graphical
+UI check is representative, rather than a claim of manual pixel inspection
+of all 40 complete applications.
+
+Screenshots/Fifteen-ISUI-Maximized.png contains actual pixels returned by
+GEOS GrGetBitmap from the maximized game view. It is not a mockup or a host
+re-rendering. Tiled native bitmap records are converted to PNG losslessly by
+Source/tools/decode-ui-capture.pl. The captured view excludes window chrome.
+
+640 KB CONVENTIONAL MEMORY CHECKS
+
+Basebox was configured with memsize=1 and XMS, EMS and UMB all disabled.
+DOS MEM reported 640 KB total conventional memory, 633 KB free, and a
+632 KB largest executable block before loading GEOS. The stock Ensemble NC
+heapspace-limit setting was retained. Configurations and DOSMEM.TXT are
+included in lowmem-results.
+
+All 40 final native engine runners completed in one chained session using
+the normal 386 core with cycles=max. Every LM00.TXT through LM39.TXT report
+passes the stricter identity, checkpoint, accepted-input and arena-cleanup
+validator. See lowmem-results.tsv and lowmem-results-summary.txt. These
+tests use validating drawing callbacks; they do not render real game pixels.
+
+The largest measured engine arena peak was Loopy: 65536 bytes in eight
+arenas. Those counters exclude code, DGROUP, stack, UI objects, graphics,
+VM buffers and the operating system. They are not total memory consumption.
+Every runner releases all engine arenas, except the bounded, documented
+Mines process-lifetime corner cache. The test runs default boards and a
+short input history; it does not certify all presets, solvers, long sessions
+or fixed-speed 386 performance. Very large custom games retain their
+normal 32 KB individual-allocation limit.
+
+Small movable-code resource cuts separate grid dispatch and Mines drawing
+from code required during grid creation, reducing its simultaneous locked
+code chain by about 66 KB. Dedicated grid and middle-layer cleanup resources
+are 558 and 1509 bytes; these reduce the inferred nested cleanup residency
+by a further 75099 bytes. The original chain-boundary Mines KR-16 failure,
+isolated diagnostic run and full-window cleanup stress failures are retained
+under attempt-1. The final checks use the corrected resource layout.
+Further function-boundary cuts separate rendering, input and geometry code.
+Mines' drawing helper, tile-rendering and redraw resources are 6113, 10245
+and 13344 bytes respectively.
+
+The real Fifteen 0.2 application UI check passed on ISUI with the normal
+386 core fixed at 3000 cycles/ms under this memory cap. In addition to the
+move, Undo, resize, Save As and fresh-engine load checks above, it closes
+the named clean document and checks that engine/file/document references
+and status/input state are cleared. Native document controls and gameplay
+buttons disable, while New remains available. A subsequent native New
+creates a playable board, restores document controls and keeps Undo/Redo
+disabled until a move is made. The report is Fifteen-UI-640KB.TXT.
+
+Fifteen-ISUI-640KB.png shows the fresh maximized board after Close/New.
+Fifteen-ISUI-Closed-640KB.png shows the cleared view with the native New/Open
+dialog. Both contain real GEOS pixels captured under the 640 KB cap.
+
+The Mines 0.2 UI check also completed on ISUI under the 640 KB cap, using
+the normal 386 core with cycles=max. It generates the mine layout through
+the first real click, undoes the move, maximizes/restores, performs native
+Save As and verifies the token, filename and clean state. It then maximizes
+again, captures the board and closes the document. After Close releases
+the original engine, it opens the saved VM file read-only, loads a fresh
+engine, checks game identity, frees that engine and closes the file before
+requesting New. This matches production ReadGame's single-engine order.
+The fresh board and native control states pass, and all three real pixel
+streams are captured. The report is Mines-UI-640KB.TXT. This is a memory
+capacity result for that workflow, not a fixed-3000-cycles/ms timing result.
+
+The native scanf probe, LMSCAN.TXT, records the supplied AnsiC library
+leaving the output character unchanged for all four %c move formats.
+The port now consumes that character explicitly and uses numeric scanning
+for the remaining coordinates. Range, Tracks, Unruly and Signpost use the
+corrected parsing path. Range/Tracks/Unruly runners require nonzero accepted
+move history, so a successful scan with ignored moves cannot pass again.
+
+HOST AND STRUCTURAL CHECKS
+
+40 saved-fixture workflows and 40 default-generation workflows passed under
+AddressSanitizer and UndefinedBehaviorSanitizer, including save round trips,
+resizing, input, undo, redo and restart. The host allocator counts retained
+blocks independently; Mines' fixed 144-node process-lifetime drawing cache
+is explicitly identified and checked for growth.
+
+The production GEOS arena allocator passed 30000 randomized allocation,
+free and resize operations against a native-handle model, including data
+preservation, coalescing and zero remaining handles.
+
+The VM stream tests passed round trips across page boundaries, staging
+failure rollback, bounded-stream limits, initialized storage and rejection
+of invalid handles, lengths, block types and cyclic chains before parsing.
+
+The native object-code audit checks all 65 engine objects for unwrapped
+indirect far calls/jumps and finds none. An independent typed compiler audit
+checks 64 production source units and likewise finds no unbridged indirect
+calls. Both checks have positive controls that detect an intentionally
+unwrapped callback.
+
+Hat table compaction checks all 17220 stored fields fit signed bytes.
+Sixty deterministic tilings match the original upstream vertex sequences
+exactly under the sanitizers.
+
+All 40 icon families pass GOC translation and 16-bit compilation. All 160
+PNG previews have the intended dimensions, nonempty artwork and real alpha.
+Large and small contact sheets were inspected separately.
+
+The complete source, small runnable checks and original logs are included.
+Build details and dependency versions/digests are in Source/docs/BUILD.txt.

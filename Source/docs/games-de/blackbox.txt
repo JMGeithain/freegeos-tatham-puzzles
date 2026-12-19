@@ -1,0 +1,73 @@
+Black Box
+
+Black Box – die verborgenen Kugeln
+
+In einem rechteckigen Spielfeld sind mehrere Kugeln versteckt. Bestimmen Sie ihre Positionen, indem Sie Laser am Rand des Feldes abfeuern und beobachten, wie deren Strahlen abgelenkt werden.
+Ein Strahl läuft vom Eintrittspunkt geradeaus bis zum gegenüberliegenden Rand und tritt dort wieder aus, sofern keine Kugel ihn beeinflusst:
+
+Trifft ein Strahl frontal auf eine Kugel, wird er verschluckt und tritt nicht wieder aus. Das gilt auch für Kugeln in der ersten Feldreihe.
+
+Liegt schräg links vor dem Strahl eine Kugel, aber keine direkt vor ihm, wird er um 90 Grad nach rechts abgelenkt.
+
+Liegt schräg rechts vor dem Strahl eine Kugel, aber keine direkt vor ihm, wird er entsprechend nach links abgelenkt.
+
+Würde ein Strahl an seinem Eintrittspunkt wieder austreten, gilt er als zurückgeworfen.
+
+Auch ein Strahl, der schon vor dem Eintritt durch eine Kugel schräg links oder rechts vor seinem Eintrittspunkt abgelenkt würde, gilt als zurückgeworfen.
+Zurückgeworfene Strahlen werden mit R angezeigt, verschluckte mit H. Andernfalls erscheint dieselbe, für diesen Schuss eindeutige Nummer am Ein- und Austrittspunkt.
+Aus diesen Ergebnissen können Sie Vermutungen über die Kugelpositionen eintragen. Sobald genügend Kugeln gesetzt sind, erscheint eine Schaltfläche, mit der Sie Ihre Vermutungen prüfen lassen können.
+Das folgende Schema zeigt die verschiedenen Strahlverläufe:
+
+ 1RHR----
+|..O.O...|
+2........3
+|........|
+|........|
+3........|
+|......O.|
+H........|
+|.....O..|
+ 12-RR---
+Ein Strahl kann vor dem Austritt mehrfach abgelenkt werden, wie Schuss 3 zeigt. Er kann auch zunächst mehrfach abgelenkt und schließlich verschluckt werden, wie beim H links im Beispiel.
+Bei mehr als vier Kugeln kann es mehrere Lösungen geben. Im folgenden Beispiel lässt sich bei insgesamt fünf Kugeln nicht feststellen, auf welchem der mit x bezeichneten Felder die fünfte liegt:
+
+ --------
+|........|
+|........|
+|..O..O..|
+|...xx...|
+|...xx...|
+|..O..O..|
+|........|
+|........|
+ --------
+Deshalb prüft das Spiel, ob Ihre Anordnung dieselben Lasergebnisse wie die verborgene Anordnung erzeugt, und verlangt nicht dieselben Kugelpositionen. Im Beispiel führt jede der vier x-Positionen zum Sieg.
+Black Box wurde von Eric Solomon entwickelt und 1977 von Waddingtons als Brettspiel veröffentlicht. James Harvey steuerte diese Umsetzung zur Sammlung bei.
+
+Bedienung
+
+Klicken Sie mit der linken Maustaste auf ein Feld am Rand, um einen Laser abzufeuern. Das Ergebnis erscheint sofort. Anklicken oder Gedrückthalten eines solchen Feldes hebt den aktuellen oder einen früheren Schuss hervor und zeigt gegebenenfalls den zugehörigen Austrittspunkt.
+Ein Linksklick im Inneren setzt einen schwarzen Kreis als vermutete Kugel. Ein weiterer Klick entfernt ihn.
+Mit einem Rechtsklick können Sie ein inneres Feld gegen Änderungen sperren. Ein Rechtsklick auf ein Laserfeld ober- oder unterhalb einer Spalte beziehungsweise links oder rechts einer Zeile sperrt die ganze Spalte oder Zeile.
+Mit den Pfeiltasten bewegen Sie den Cursor. Die Eingabetaste feuert einen Laser ab oder setzt eine vermutete Kugel. Die Leertaste sperrt ein Feld, eine Zeile oder eine Spalte.
+Sobald eine zulässige Anzahl Kugeln gesetzt ist, erscheint links oben am Spielfeld die Prüfschaltfläche. Sie können sie mit Maus oder Tastatur betätigen.
+Bei einem falschen Versuch zeigt das Spiel nur so viele Informationen, wie zum Nachweis des Fehlers nötig sind. Widersprechen Ihre Kugelpositionen einem bereits bekannten Strahlverlauf, wird ein solcher Verlauf eingekreist. Passen sie zu allen bisherigen Schüssen, wird ein neuer, widersprechender Strahlverlauf rot angezeigt. Danach können Sie weiterprobieren.
+Mit Lösen können Sie die tatsächlichen Positionen aufdecken. Richtig gesetzte Kugeln erscheinen als ausgefüllte schwarze Kreise, falsch gesetzte als schwarze Kreise mit roten Kreuzen und fehlende als ausgefüllte rote Kreise. Bereits abgefeuerte, Ihrer Anordnung widersprechende Laser erhalten einen roten Kreis. Rote Schrift kennzeichnet außerdem Laser, mit denen Sie Ihre Anordnung von der richtigen hätten unterscheiden können.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfügung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Breite, Höhe
+
+Größe des Gitters in Feldern. An jeder Zeile und jeder Spalte befinden sich je zwei Laser, also insgesamt 2 × Breite + 2 × Höhe.
+
+Anzahl Kugeln
+
+Eine feste Zahl oder ein mit Bindestrich angegebener Bereich, beispielsweise 2-6. Die Prüfschaltfläche wird nur bei einer passenden Anzahl vermuteter Kugeln freigegeben. Auch eine von der ursprünglichen Lösung abweichende Kugelanzahl ist zulässig, wenn sämtliche Ein- und Austrittsergebnisse übereinstimmen.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld wächst mit dem Fenster und passt sich der verfügbaren Fläche an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

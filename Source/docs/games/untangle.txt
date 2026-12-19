@@ -1,0 +1,26 @@
+Untangle
+
+Untangle
+
+You are given a number of points, some of which have lines drawn between them. You can move the points about arbitrarily; your aim is to position the points so that no line crosses another.
+I originally saw this in the form of a Flash game called Planarity Planarity, written by John Tantalo.
+http://planarity.net http://planarity.net
+
+Untangle controls
+
+To move a point, click on it with the left mouse button and drag it into a new position.
+The cursor keys may also be used to navigate amongst the points. Pressing the Enter key will toggle dragging the currently-highlighted point. Pressing Tab or Space will cycle through all the points.
+(All the actions described in common-actions are also available.)
+
+Untangle parameters
+There is only one parameter available from the Custom... option on the Type menu:
+
+Number of points
+
+Controls the size of the puzzle, by specifying the number of points in the generated graph.
+
+PC/GEOS controls
+
+The board grows with the window and fits its available area. File contains New, Open, Save, Save As, Restart, Game ID and Random Seed. Edit contains Undo, Redo and Solve. Type contains Presets, Custom and Preferences. View contains Full Screen: F11 switches between normal size and full screen, and Esc leaves full screen and closes dialogs. The keyboard controls described above also work in the puzzle view. F3 exits; F1 opens these instructions. Very large custom puzzles that this system cannot generate safely are refused with a message instead of ending the game.
+
+Copyright Simon Tatham and contributors. Distributed under the MIT licence.

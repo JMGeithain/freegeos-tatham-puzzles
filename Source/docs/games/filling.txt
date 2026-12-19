@@ -1,0 +1,25 @@
+Filling
+
+Filling
+
+You have a grid of squares, some of which contain digits, and the rest of which are empty. Your job is to fill in digits in the empty squares, in such a way that each connected region of squares all containing the same digit has an area equal to that digit.
+(Connected region, for the purposes of this game, does not count diagonally separated squares as adjacent.)
+For example, it follows that no square can contain a zero, and that two adjacent squares can not both contain a one. No region has an area greater than 9 (because then its area would not be a single digit).
+Credit for this puzzle goes to Nikoli nikoli-fillomino.
+Filling was contributed to this collection by Jonas Koelker.
+
+https://www.nikoli.co.jp/en/puzzles/fillomino/ https://www.nikoli.co.jp/en/puzzles/fillomino/
+
+Filling controls
+To play Filling, simply click the mouse in any empty square and then type a digit on the keyboard to fill that square. By dragging the mouse, you can select multiple squares to fill with a single keypress. If you make a mistake, click the mouse in the incorrect square and press 0, Space, Backspace or Enter to clear it again (or use the Undo feature).
+You can also move around the grid with the cursor keys; typing a digit will fill the square containing the cursor with that number; typing 0 will clear it. You can also select multiple squares for numbering or clearing with the return and arrow keys, before typing a digit to fill or clear the highlighted squares (as above). The space bar adds and removes single squares to and from the selection. Escape removes all squares from the selection.
+(All the actions described in common-actions are also available.)
+
+Filling parameters
+Filling allows you to configure the number of rows and columns of the grid, through the Type menu.
+
+PC/GEOS controls
+
+The board grows with the window and fits its available area. File contains New, Open, Save, Save As, Restart, Game ID and Random Seed. Edit contains Undo, Redo and Solve. Type contains Presets, Custom and Preferences. View contains Full Screen: F11 switches between normal size and full screen, and Esc leaves full screen and closes dialogs. The keyboard controls described above also work in the puzzle view. F3 exits; F1 opens these instructions. Very large custom puzzles that this system cannot generate safely are refused with a message instead of ending the game.
+
+Copyright Simon Tatham and contributors. Distributed under the MIT licence.

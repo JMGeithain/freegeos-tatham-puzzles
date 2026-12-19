@@ -1,0 +1,67 @@
+Net
+
+Net – das Netzwerk verbinden
+
+Der Computer erzeugt ein Netzwerk zwischen den Mittelpunkten der Felder eines Gitters und verdreht anschließend alle Kacheln zufällig. Drehen Sie sie so zurück, dass ein einziges vollständig verbundenes Netzwerk ohne geschlossene Kreise entsteht. Als Hilfe werden alle Kacheln hervorgehoben, die mit der mittleren Kachel verbunden sind.
+Vorbild war Pavils Jurjans' Flash-Spiel FreeNet; ähnliche Spiele heißen auch NetWalk.
+http://www.jurjans.lv/stuff/net/FreeNet.htm
+
+Bedienung
+
+Sie können mit Maus oder Tastatur spielen:
+
+Kachel auswählen: Mauszeiger oder Pfeiltasten.
+
+Gegen den Uhrzeigersinn drehen: linke Maustaste oder A.
+
+Im Uhrzeigersinn drehen: rechte Maustaste oder D.
+
+Um 180 Grad drehen: F.
+
+Kachel sperren oder entsperren: mittlere Maustaste, Umschalt-Klick oder S.
+
+Wenn Sie sich der Ausrichtung einer Kachel sicher sind, können Sie sie sperren. Sie lässt sich dann nicht versehentlich drehen. Entsperren ist jederzeit möglich.
+Die folgenden zusätzlichen Befehle sind zum Lösen nicht erforderlich, können aber helfen:
+
+Gitter verschieben: Umschalt zusammen mit Pfeiltasten.
+
+Bei Gittern mit verbundenen Rändern verschiebt dies den sichtbaren Ursprung. So können Sie Kacheln nebeneinander sehen, die zuvor an gegenüberliegenden Rändern lagen.
+
+Mittelpunkt verschieben: Strg zusammen mit Pfeiltasten.
+
+Wählt die Kachel, von der die Hervorhebung zusammenhängender Kacheln ausgeht. In der fertigen Lösung ist die Wahl unerheblich, da alle Kacheln verbunden sind. Während des Lösens kann ein anderer Ausgangspunkt aber nützlich sein.
+
+Kacheln mischen: J.
+
+Dreht alle nicht gesperrten Kacheln in zufällige Richtungen.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfügung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Breite, Höhe
+
+Größe des Gitters in Kacheln.
+
+Gegenüberliegende Ränder verbinden
+
+Verbindungen können vom linken zum rechten Rand sowie vom oberen zum unteren Rand verlaufen und jeweils auch umgekehrt.
+
+Wahrscheinlichkeit für Sperren
+
+Eine Zahl zwischen 0.0 und 1.0 bestimmt den Anteil unveränderlicher Sperren zwischen Kacheln. Sperren verhindern Verbindungen an diesen Stellen; höhere Werte erzeugen mehr Sperren. Da sie unverrückbar sind, schränken sie die Lösung ein und dienen als Hinweise.
+Die Sperren werden unabhängig vom übrigen Gitter erzeugt. Wenn Sie den Zufallsstartwert des aktuellen Rätsels notieren, die Sperrenwahrscheinlichkeit ändern und denselben Startwert erneut eingeben, erhalten Sie dasselbe Ausgangsgitter mit einer anderen Anzahl Sperren. Für einen Hinweis können Sie daher eine zweite Instanz von Net mit denselben Parametern, aber höherer Sperrenwahrscheinlichkeit öffnen und dort den ursprünglichen Zufallsstartwert verwenden.
+
+Eindeutige Lösung sicherstellen
+
+Normalerweise erzeugt Net nur Rätsel mit genau einer Lösung. Mehrdeutige Abschnitte können schwieriger und subtiler sein. Sie können die Prüfung ausschalten, wenn Sie solche Rätsel zulassen möchten. Alle möglichen Lösungen zu finden, kann eine zusätzliche Herausforderung sein.
+
+Einstellungen
+
+Unter Typ > Einstellungen können Sie festlegen, wann geschlossene Kreise als Fehler hervorgehoben werden. Standardmäßig geschieht dies immer. Alternativ können Kreise erst dann markiert werden, wenn alle beteiligten Kacheln gesperrt sind. Dadurch verrät die Hervorhebung keine Schlussfolgerungen zu noch nicht untersuchten Kacheln.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld wächst mit dem Fenster und passt sich der verfügbaren Fläche an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

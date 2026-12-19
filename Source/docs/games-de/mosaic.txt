@@ -1,0 +1,31 @@
+Mosaic
+
+Mosaic – ein Bild aus Zahlen
+
+Färben Sie jedes Feld des Gitters schwarz oder weiß.
+Einige Felder tragen Zahlen. Jede Zahl gibt die Anzahl schwarzer Felder im umgebenden Bereich von 3 × 3 Feldern an, einschließlich des Zahlenfeldes selbst.
+Das Rätsel ist auch unter Namen wie ArtMosaico, Count and Darken, Cuenta Y Sombrea, Fill-a-Pix, Fill-In, Komsu Karala, Magipic, Majipiku, Mosaico, Mosaik, Mozaiek, Nampre Puzzle, Nurie-Puzzle, Oekaki-Pix und Voisimage bekannt.
+Didi Kohen steuerte Mosaic zur Sammlung bei; die Farbgestaltung stammt von Michal Shomer. Die Umsetzung basiert lose auf https://github.com/mordechaim/Mosaic.
+
+Bedienung
+
+Ein Linksklick färbt ein leeres Feld schwarz, ein Rechtsklick weiß. Wiederholtes Klicken mit derselben Maustaste durchläuft die drei Zustände des Feldes.
+Halten Sie die Maustaste gedrückt und ziehen Sie über weitere Felder, um mehrere Felder mit einer Aktion zu färben.
+Mit den Pfeiltasten bewegen Sie den Cursor. Die Eingabetaste färbt ein leeres Feld schwarz, die Leertaste weiß. Wiederholtes Drücken durchläuft wie die jeweiligen Maustasten die Zustände. Die Rücktaste setzt ein Feld auf leer zurück.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Breite, Höhe
+
+Größe des Gitters in Feldern.
+
+Gründliche Erzeugung
+
+Der Generator bemüht sich stärker, überflüssige Zahlvorgaben zu entfernen. Das verlangsamt die Erzeugung und wird für Gitter deutlich über 30 × 30 Feldern nicht empfohlen.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld wächst mit dem Fenster und passt sich der verfügbaren Fläche an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

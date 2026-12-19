@@ -1,0 +1,47 @@
+Towers
+
+Towers
+
+Bauen Sie auf jedem Feld des quadratischen Rasters einen Turm. Seine Höhe liegt zwischen 1 und der Seitenlänge des Rasters. Am Rand stehen einige Zahlen als Hinweise.
+Erfüllen Sie alle folgenden Regeln:
+
+Jede mögliche Turmhöhe kommt in jeder Zeile genau einmal vor.
+
+Jede mögliche Turmhöhe kommt in jeder Spalte genau einmal vor.
+
+Jeder Hinweis am Rand gibt an, wie viele Türme von dieser Seite aus in der betreffenden Zeile oder Spalte sichtbar sind. Höhere Türme verdecken dahinterstehende niedrigere. Bei einem Raster mit 5x5 Feldern bedeutet eine 5 daher, dass die fünf Türme in aufsteigender Reihenfolge stehen müssen, damit alle sichtbar sind. Eine 1 bedeutet dagegen, dass der höchste Turm mit Höhe 5 direkt vorne steht.
+Bei größeren oder schwierigeren Aufgaben können auch einige Türme bereits vorgegeben sein. Dafür fehlen möglicherweise Hinweise am Rand.
+Diese Rätselart ist unter verschiedenen Namen bekannt, besonders als Skyscrapers. Ihr ursprünglicher Erfinder ist hier nicht bekannt.
+
+Towers: Steuerung
+
+Die Bedienung ähnelt Solo, Unequal und Keen.
+Klicken Sie mit der linken Maustaste in ein leeres Feld und geben Sie eine Ziffer ein, um einen Turm dieser Höhe zu setzen. Um einen Fehler zu löschen, klicken Sie das Feld an und drücken Sie die Leertaste. Sie können auch Rückgängig verwenden.
+Nach einem Rechtsklick wird eine eingegebene Zahl als kleine Bleistiftnotiz eingetragen. Ein Feld kann Notizen für mehrere Zahlen enthalten. Ein Feld mit einem Turm kann keine Notizen enthalten.
+Das Spiel wertet die Notizen nicht aus. Sie können damit mögliche Höhen auflisten oder sich merken, welche Felder Sie später nochmals prüfen möchten.
+Um eine einzelne Notiz zu entfernen, klicken Sie das Feld rechts an und geben dieselbe Zahl erneut ein.
+Ein Linksklick mit anschließender Zahleneingabe oder Leertaste löscht alle Notizen des Feldes. Auch ein Rechtsklick mit anschließender Leertaste entfernt alle Notizen.
+Wie in Solo können Sie die Markierung mit den Pfeiltasten bewegen und Zahlen über die Zifferntasten eingeben. Die Eingabetaste wechselt zu einem Modus, in dem Sie Bleistiftnotizen setzen oder entfernen.
+M trägt in alle Felder ohne feste Zahl sämtliche möglichen Zahlen als Bleistiftnotizen ein.
+Ein Linksklick auf einen Randhinweis markiert ihn als erledigt und stellt ihn grau dar. Ein weiterer Linksklick hebt die Markierung auf. Mit Strg oder Umschalt und einer Pfeiltaste markieren Sie entsprechend den Randhinweis in der gewählten Richtung.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfügung.
+
+Towers: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Menü Typ.
+
+Rastergröße
+
+Seitenlänge des Rasters. Der kleinste Wert ist 3, der größte 9, da größere Zahlen die Bedienung erschweren würden.
+
+Schwierigkeit
+
+Bestimmt den Schwierigkeitsgrad der erzeugten Aufgabe. Auf der Stufe Unvernünftig müssen Sie Annahmen ausprobieren und gegebenenfalls zurücknehmen; die Lösung sollte trotzdem eindeutig bleiben. Die übrigen Stufen verlangen zunehmend komplexe logische Schlüsse, ohne dieses Ausprobieren zu benötigen.
+
+Towers: Einstellungen
+Auf Plattformen mit Benutzereinstellungen können Sie über Einstellungen den Darstellungsstil wählen. Mit 2D ersetzen Sie die dreidimensionalen Türme durch eine einfachere Darstellung, die nur ihre Höhen als Zahlen zeigt. In PC/GEOS finden Sie Einstellungen im Menü Typ.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim Ändern der Fenstergröße an den verfügbaren Platz an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Veröffentlicht unter der MIT-Lizenz.

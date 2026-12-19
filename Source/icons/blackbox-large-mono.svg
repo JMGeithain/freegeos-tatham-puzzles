@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="30" viewBox="0 0 48 30" shape-rendering="crispEdges">
+<rect x="13.5" y="4.5" width="22" height="22" fill="#000000" stroke="#000000" stroke-width="1"/>
+<ellipse cx="19.5" cy="10.5" rx="3" ry="3" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<ellipse cx="29.5" cy="10.5" rx="3" ry="3" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<ellipse cx="24.5" cy="20.5" rx="3" ry="3" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<line x1="10.5" y1="17.5" x2="16.5" y2="17.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="16.5" y1="17.5" x2="16.5" y2="28.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="37.5" y1="13.5" x2="32.5" y2="13.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="32.5" y1="13.5" x2="32.5" y2="1.5" stroke="#ffffff" stroke-width="1"/>
+</svg>

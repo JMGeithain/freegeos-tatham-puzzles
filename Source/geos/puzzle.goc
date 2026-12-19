@@ -1,0 +1,1369 @@
+/* Native shared front end for Simon Tatham's Portable Puzzle Collection. */
+@include <stdapp.goh>
+@include <Objects/gDListC.goh>
+#include <timer.h>
+#include <win.h>
+#include <vm.h>
+#include <uDialog.h>
+#include <initfile.h>
+#include <thread.h>
+#include <Ansi/string.h>
+#include <Ansi/stdio.h>
+#include "puzzles.h"
+#include "draw.h"
+#include "save.h"
+#include "errors.h"
+@include "gamecfg.h"
+
+@class PuzzleProcessClass, GenProcessClass;
+@message void MSG_PZ_RESTART();
+@message void MSG_PZ_UNDO();
+@message void MSG_PZ_REDO();
+@message void MSG_PZ_SOLVE();
+@message void MSG_PZ_TICK();
+@message void MSG_PZ_ABOUT();
+@message void MSG_PZ_HELP();
+@message void MSG_PZ_TYPE();
+@message void MSG_PZ_CUSTOM();
+@message void MSG_PZ_PREFS();
+@message void MSG_PZ_ID();
+@message void MSG_PZ_SEED();
+@message void MSG_PZ_FULLSCREEN();
+@message void MSG_PZ_CFG_APPLY();
+@message void MSG_PZ_CFG_CANCEL();
+@message void MSG_PZ_ID_APPLY();
+@message void MSG_PZ_KEY(word value);
+@message void MSG_PZ_NEW();
+@message void MSG_PZ_OPEN();
+@message void MSG_PZ_OPEN_READY();
+@message void MSG_PZ_FINISH_NEW(optr closedDocument);
+@message void MSG_PZ_CANCEL_NEW();
+@message void MSG_PZ_CHECK_REPLACE(word timer = bp);
+@message void MSG_PZ_TYPE_APPLY(word selection = cx, word numSelections = bp,
+    GenItemGroupStateFlags flags = dl);
+@message void MSG_PZ_TYPE_QUERY(optr list = cx:dx, word item = bp);
+@message void MSG_PZ_CFG_QUERY(optr list = cx:dx, word item = bp);
+@message void MSG_PZ_CFG_SELECT(word selection = cx, word numSelections = bp,
+    GenItemGroupStateFlags flags = dl);
+@message void MSG_PZ_CHOICE_QUERY(optr list = cx:dx, word item = bp);
+@endc
+@classdecl PuzzleProcessClass, neverSaved;
+
+@class PuzzleApplicationClass, GenApplicationClass;
+@message void MSG_PZ_DISPATCH_OPEN();
+@endc
+@classdecl PuzzleApplicationClass;
+@class PuzzlePrimaryClass, GenPrimaryClass;
+@endc
+@classdecl PuzzlePrimaryClass;
+@class PuzzleDialogClass, GenInteractionClass;
+@endc
+@classdecl PuzzleDialogClass;
+@class PuzzleDocumentGroupClass, GenDocumentGroupClass;
+@endc
+@classdecl PuzzleDocumentGroupClass;
+
+struct frontend {
+    midend *me;
+    PuzzleDraw draw;
+    WindowHandle window;
+    word width, height;
+    TimerHandle timerH;
+    word timerID;
+    dword lastTick;
+};
+static frontend fe;
+static optr currentDoc;
+static FileHandle currentFile;
+static config_item *config;
+static int configKind, configIndex, configCount, idKind;
+static struct preset_menu *pzPresets;
+static int presetIDs[160], presetCount;
+static char *presetNames[160];
+static char editBuffer[4097];
+static word dragButton;
+static Boolean engineReady;
+static PuzzleSaveResult saveResult;
+static game_params *pendingParams;
+static char *pendingID;
+static Boolean newRequested;
+static Boolean newOpening;
+static optr newClosingDoc;
+static TimerHandle newTimerH;
+static word newTimerID;
+static Boolean updateActive;
+static Boolean controlsKnown, lastUndo, lastRedo;
+static char lastStatus[256];
+static void _pascal LoadPrefs(void);
+static void _pascal SavePrefs(void);
+
+@start AppResource;
+@object PuzzleApplicationClass PuzzleApp = {
+    GI_visMoniker = list { @PuzzleLargeIcon, @PuzzleSmallIcon,
+        @PuzzleLargeMonoIcon, @PuzzleSmallMonoIcon, @PuzzleTextMoniker };
+    GI_comp = @PuzzlePrimary;
+    gcnList(MANUFACTURER_ID_GEOWORKS, GAGCNLT_WINDOWS) = @PuzzlePrimary;
+    gcnList(MANUFACTURER_ID_GEOWORKS, MGCNLT_ACTIVE_LIST) = @PuzzleDocuments;
+    gcnList(MANUFACTURER_ID_GEOWORKS, MGCNLT_APP_STARTUP) = @PuzzleDocuments;
+    gcnList(MANUFACTURER_ID_GEOWORKS, GAGCNLT_SELF_LOAD_OPTIONS) = @PuzzleDocuments;
+    ATTR_GEN_INIT_FILE_CATEGORY = PUZZLE_CATEGORY;
+}
+@include "gametext.goh"
+@end AppResource;
+@include "gameicon.goh"
+
+@start Interface;
+@object PuzzlePrimaryClass PuzzlePrimary = {
+    GI_comp = @FileMenu, @EditMenu, @TypeMenu, @ViewMenu, @HelpMenu, @Body, @HiddenDialogs;
+    HINT_SIZE_WINDOW_AS_DESIRED;
+}
+@object GenInteractionClass FileMenu = {
+    GI_visMoniker = 'F', "File";
+    GII_visibility = GIV_POPUP;
+    ATTR_GEN_INTERACTION_GROUP_TYPE = (GIGT_FILE_MENU);
+    GI_comp = @PuzzleDocuments, @Restart, @GameID, @RandomSeed, @About, @ExitGroup;
+}
+@object GenDocumentControlClass PuzzleDocuments = {
+    GDCI_documentToken = { PUZZLE_TOKEN, 0 };
+    GDCI_noNameText = "No Game";
+    GDCI_documentGroup = PuzzleDocumentGroup;
+    GDCI_enableDisableList = PuzzleUIEnableList;
+    GDCI_features = GDCF_NAME_ON_PRIMARY | GDCF_SINGLE_DOCUMENT |
+        GDCF_SINGLE_FILE_CLEAN_CAN_NEW_OPEN;
+    ATTR_GEN_CONTROL_REQUIRE_UI = (GDCF_NEW | GDCF_OPEN_CLOSE | GDCF_SAVE | GDCF_SAVE_AS);
+    ATTR_GEN_CONTROL_PROHIBIT_UI = (GDCF_QUICK_BACKUP | GDCF_COPY | GDCF_EXPORT |
+        GDCF_RENAME | GDCF_EDIT_USER_NOTES | GDCF_SET_TYPE | GDCF_SET_PASSWORD |
+        GDCF_SAVE_AS_TEMPLATE | GDCF_SET_EMPTY_DOCUMENT | GDCF_SET_DEFAULT_DOCUMENT);
+}
+@chunk optr PuzzleUIEnableList[] = {
+    @PuzzleView, @Restart, @GameID, @RandomSeed, @EditMenu, @TypeMenu, @GameButtons
+};
+@object GenTriggerClass Restart = {
+    GI_states = @default & ~GS_ENABLED;
+    GI_visMoniker = 'R', "Restart Game";
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_RESTART;
+}
+@object GenTriggerClass GameID = {
+    GI_states = @default & ~GS_ENABLED;
+    GI_visMoniker = 'I', "Game ID...";
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_ID;
+}
+@object GenTriggerClass RandomSeed = {
+    GI_states = @default & ~GS_ENABLED;
+    GI_visMoniker = 'S', "Random Seed...";
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_SEED;
+}
+@object GenTriggerClass About = {
+    GI_visMoniker = 'A', "About...";
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_ABOUT;
+}
+@object GenInteractionClass ExitGroup = {
+    GI_comp = @Exit;
+}
+@object GenTriggerClass Exit = {
+    GI_visMoniker = 'x', "Exit";
+    GI_kbdAccelerator = @specificUI F3;
+    ATTR_GEN_TRIGGER_INTERACTION_COMMAND = {IC_EXIT};
+    HINT_SEEK_REPLY_BAR;
+}
+@object GenInteractionClass EditMenu = {
+    GI_states = @default & ~GS_ENABLED;
+    GI_visMoniker = 'E', "Edit"; GII_visibility = GIV_POPUP;
+    GI_comp = @Undo, @Redo, @SolveGroup;
+}
+@object GenTriggerClass Undo = {
+    GI_visMoniker = 'U', "Undo"; GI_kbdAccelerator = @specificUI ctrl 'z';
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_UNDO;
+}
+@object GenTriggerClass Redo = {
+    GI_visMoniker = 'R', "Redo"; GI_kbdAccelerator = @specificUI ctrl 'y';
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_REDO;
+}
+@object GenInteractionClass SolveGroup = {
+    GI_comp = @Solve;
+}
+@object GenTriggerClass Solve = {
+    GI_visMoniker = 'S', "Solve";
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_SOLVE;
+}
+@object GenInteractionClass TypeMenu = {
+    GI_states = @default & ~GS_ENABLED;
+    GI_visMoniker = 'T', "Type"; GII_visibility = GIV_POPUP;
+    GI_comp = @ChooseType, @Custom, @Preferences;
+}
+@object GenTriggerClass ChooseType = {
+    GI_visMoniker = 'P', "Presets...";
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_TYPE;
+}
+@object GenTriggerClass Custom = {
+    GI_visMoniker = 'C', "Custom...";
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_CUSTOM;
+}
+@object GenTriggerClass Preferences = {
+    GI_visMoniker = 'r', "Preferences...";
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_PREFS;
+}
+/* Ansicht-Menue (0.4): Vollbild ist wie bei Johannes' anderen
+ * FreeGEOS-Programmen das maximierte Hauptfenster; F11 und der
+ * Menuepunkt schalten zwischen Normalgroesse und Vollbild um,
+ * ESC verlaesst das Vollbild wieder. Das Spielfeld waechst
+ * dabei ueber FitPuzzle() mit dem Fenster mit. */
+@object GenInteractionClass ViewMenu = {
+    GI_visMoniker = 'i', "View"; GII_visibility = GIV_POPUP;
+    GI_comp = @FullScreen;
+}
+@object GenTriggerClass FullScreen = {
+    GI_visMoniker = 'F', "Full Screen (F11)";
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_FULLSCREEN;
+}
+@object GenInteractionClass HelpMenu = {
+    GI_visMoniker = 'H', "Help"; GII_visibility = GIV_POPUP;
+    GI_comp = @Instructions;
+}
+@object GenTriggerClass Instructions = {
+    GI_visMoniker = 'H', "How to Play..."; GI_kbdAccelerator = @specificUI F1;
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_HELP;
+}
+@object GenInteractionClass Body = {
+    GI_comp = @Toolbar, @PuzzleView, @Status;
+    HINT_ORIENT_CHILDREN_VERTICALLY;
+    HINT_EXPAND_WIDTH_TO_FIT_PARENT; HINT_EXPAND_HEIGHT_TO_FIT_PARENT;
+}
+@object GenInteractionClass Toolbar = {
+    GI_comp = @NewButton, @GameButtons;
+    HINT_ORIENT_CHILDREN_HORIZONTALLY;
+}
+@object GenTriggerClass NewButton = {
+    GI_visMoniker = "New";
+    GTI_destination = process;
+    GTI_actionMsg = MSG_PZ_NEW;
+}
+@object GenInteractionClass GameButtons = {
+    GI_states = @default & ~GS_ENABLED;
+    GI_comp = @UndoButton, @RedoButton, @RestartButton, @SolveButton;
+    HINT_ORIENT_CHILDREN_HORIZONTALLY;
+}
+@object GenTriggerClass UndoButton = {
+    GI_visMoniker = "Undo"; GTI_destination = process; GTI_actionMsg = MSG_PZ_UNDO;
+}
+@object GenTriggerClass RedoButton = {
+    GI_visMoniker = "Redo"; GTI_destination = process; GTI_actionMsg = MSG_PZ_REDO;
+}
+@object GenTriggerClass RestartButton = {
+    GI_visMoniker = "Restart"; GTI_destination = process; GTI_actionMsg = MSG_PZ_RESTART;
+}
+@object GenTriggerClass SolveButton = {
+    GI_visMoniker = "Solve"; GTI_destination = process; GTI_actionMsg = MSG_PZ_SOLVE;
+}
+@object GenViewClass PuzzleView = {
+    GI_states = @default & ~GS_ENABLED;
+    GVI_content = process;
+    GVI_docBounds = {0, 0, 400, 300};
+    GVI_attrs = @default | GVA_SEND_ALL_KBD_CHARS | GVA_WINDOW_COORDINATE_MOUSE_EVENTS;
+    GVI_horizAttrs = 0; GVI_vertAttrs = 0;
+    HINT_DEFAULT_FOCUS;
+    HINT_EXPAND_WIDTH_TO_FIT_PARENT; HINT_EXPAND_HEIGHT_TO_FIT_PARENT;
+    HINT_INITIAL_SIZE = {400, 280, 0};
+}
+@object GenGlyphClass Status = {
+    GI_visMoniker = "Choose New to start a puzzle.";
+    HINT_EXPAND_WIDTH_TO_FIT_PARENT;
+}
+@end Interface;
+
+@start DocumentUI;
+@object PuzzleDocumentGroupClass PuzzleDocumentGroup = {
+    GDGI_untitledName = "Unsaved Game";
+    GDGI_protocolMajor = 1; GDGI_protocolMinor = 0;
+    GDGI_output = process;
+    GDGI_documentControl = PuzzleDocuments;
+}
+@end DocumentUI;
+
+@start Dialogs;
+@object GenInteractionClass HiddenDialogs = {
+    GI_comp = @TypeDialog, @ConfigDialog, @IDDialog, @HelpDialog, @AboutDialog;
+    GII_type = GIT_ORGANIZATIONAL;
+    GII_visibility = GIV_DIALOG;
+    GII_attrs = @default | GIA_NOT_USER_INITIATABLE;
+}
+@object PuzzleDialogClass TypeDialog = {
+    GI_visMoniker = "Puzzle type"; GII_visibility = GIV_DIALOG; GII_type = GIT_PROPERTIES;
+    GI_comp = @TypeList;
+    HINT_INTERACTION_MODAL;
+}
+@object GenDynamicListClass TypeList = {
+    GIGI_destination = process; GIGI_applyMsg = MSG_PZ_TYPE_APPLY;
+    GDLI_queryMsg = MSG_PZ_TYPE_QUERY;
+    GIGI_numSelections = 1;
+    HINT_ITEM_GROUP_SCROLLABLE;
+    HINT_INITIAL_SIZE = {240, 150, 0};
+}
+@object PuzzleDialogClass ConfigDialog = {
+    GI_visMoniker = "Custom puzzle"; GII_visibility = GIV_DIALOG;
+    GII_type = GIT_COMMAND;
+    HINT_INTERACTION_MODAL;
+    GI_comp = @ConfigList, @ConfigValue, @ConfigChoices, @ConfigApply, @ConfigCancel;
+}
+@object GenDynamicListClass ConfigList = {
+    GIGI_destination = process;
+    ATTR_GEN_ITEM_GROUP_STATUS_MSG = MSG_PZ_CFG_SELECT;
+    GDLI_queryMsg = MSG_PZ_CFG_QUERY;
+    HINT_ITEM_GROUP_SCROLLABLE; HINT_INITIAL_SIZE = {240, 90, 0};
+    HINT_ITEM_GROUP_MINIMIZE_SIZE;
+}
+@object GenTextClass ConfigValue = {
+    GTXI_maxLength = 4096;
+    GTXI_attrs = @default | GTA_SINGLE_LINE_TEXT;
+    HINT_EXPAND_WIDTH_TO_FIT_PARENT;
+}
+@object GenDynamicListClass ConfigChoices = {
+    GDLI_queryMsg = MSG_PZ_CHOICE_QUERY; GIGI_destination = process;
+    HINT_ITEM_GROUP_SCROLLABLE; HINT_INITIAL_SIZE = {240, 90, 0};
+}
+@object GenTriggerClass ConfigApply = {
+    GI_visMoniker = "Apply"; GTI_destination = process; GTI_actionMsg = MSG_PZ_CFG_APPLY;
+    HINT_DEFAULT_DEFAULT_ACTION;
+}
+@object GenTriggerClass ConfigCancel = {
+    GI_visMoniker = "Cancel"; GTI_destination = process; GTI_actionMsg = MSG_PZ_CFG_CANCEL;
+    ATTR_GEN_TRIGGER_INTERACTION_COMMAND = {IC_DISMISS};
+}
+@object PuzzleDialogClass IDDialog = {
+    GI_visMoniker = "Game ID"; GII_visibility = GIV_DIALOG; GII_type = GIT_COMMAND;
+    HINT_INTERACTION_MODAL;
+    GI_comp = @IDValue, @IDApply, @IDCancel;
+}
+@object GenTextClass IDValue = {
+    GTXI_maxLength = 4096; GTXI_attrs = @default | GTA_SINGLE_LINE_TEXT;
+    HINT_EXPAND_WIDTH_TO_FIT_PARENT;
+}
+@object GenTriggerClass IDApply = {
+    GI_visMoniker = "Play"; GTI_destination = process; GTI_actionMsg = MSG_PZ_ID_APPLY;
+    HINT_DEFAULT_DEFAULT_ACTION;
+}
+@object GenTriggerClass IDCancel = {
+    GI_visMoniker = "Cancel";
+    ATTR_GEN_TRIGGER_INTERACTION_COMMAND = {IC_DISMISS};
+}
+@object PuzzleDialogClass HelpDialog = {
+    GI_visMoniker = "How to Play";
+    GII_visibility = GIV_DIALOG; GII_type = GIT_NOTIFICATION;
+    /* Help must accept input above an existing modal ID/options dialog. */
+    GII_attrs = @default | GIA_MODAL;
+    GI_comp = @HelpText;
+    HINT_INTERACTION_MAKE_RESIZABLE;
+}
+@object GenTextClass HelpText = {
+    GI_attrs = @default | GA_READ_ONLY;
+    GTXI_attrs = @default | GTA_INIT_SCROLLING;
+    HINT_INITIAL_SIZE = {360, 230, 0};
+    HINT_EXPAND_WIDTH_TO_FIT_PARENT;
+    HINT_EXPAND_HEIGHT_TO_FIT_PARENT;
+}
+@object PuzzleDialogClass AboutDialog = {
+    GI_visMoniker = "About";
+    GII_visibility = GIV_DIALOG; GII_type = GIT_NOTIFICATION;
+    GI_comp = @AboutText;
+    HINT_INTERACTION_MAKE_RESIZABLE;
+}
+@object GenTextClass AboutText = {
+    GI_attrs = @default | GA_READ_ONLY;
+    GTXI_attrs = @default | GTA_INIT_SCROLLING;
+    HINT_INITIAL_SIZE = {360, 150, 0};
+    HINT_EXPAND_WIDTH_TO_FIT_PARENT;
+    HINT_EXPAND_HEIGHT_TO_FIT_PARENT;
+}
+@end Dialogs;
+
+static void _pascal Notice(const char *message)
+{
+    UserStandardDialog((char *)0, (char *)0, (char *)0, (char *)0,
+        (char *)message, (CDT_NOTIFICATION << CDBF_DIALOG_TYPE_OFFSET) |
+        (GIT_NOTIFICATION << CDBF_INTERACTION_TYPE_OFFSET));
+}
+
+/* ------------------------------------------------------------------
+ * Groessenwache gegen Abstuerze (0.4).
+ *
+ * Hintergrund: Die Engines erlauben in "Benutzerdefiniert" und
+ * ueber Spiel-IDs fast beliebig grosse Spielfelder (die Pruefung
+ * der Engines begrenzt meist nur Breite*Hoehe auf 32767). Auf
+ * dem 16-Bit-System ist aber jede einzelne Speicheranforderung
+ * auf knapp 32 KB begrenzt (siehe geos/alloc.c); wird sie
+ * ueberschritten oder ist der Speicher voll, beendet fatal()
+ * das Programm und ungespeicherte Zuege gehen verloren. Genau
+ * das ist in 0.3 z. B. mit Galaxies 200x15 reproduzierbar.
+ *
+ * Darum prueft die Oberflaeche vor jedem neuen Spiel die
+ * kodierten Parameter (encode_params liefert z. B. "15x15",
+ * "w12h10...", "c6p4..." oder eine einzelne Zahl) und lehnt
+ * Felder oberhalb der fuer dieses Spiel gemessenen Grenze
+ * freundlich ab, statt das laufende Spiel zu zerstoeren.
+ * Die Grenzen stehen je Spiel in gamecfg.h (vom Bauskript
+ * gesetzt, Host-Messung der Presets plus Reserve); ohne
+ * Angabe gelten die sicheren Vorgabewerte hier.
+ * ------------------------------------------------------------------ */
+#ifndef PUZZLE_MAX_CELLS
+#define PUZZLE_MAX_CELLS 1600
+#endif
+#ifndef PUZZLE_MAX_DIM
+#define PUZZLE_MAX_DIM 64
+#endif
+
+/* Eine Dezimalzahl aus dem Parametertext lesen; FALSE, wenn
+ * an dieser Stelle keine Ziffer steht. Sehr lange Zahlen
+ * werden auf einen grossen Wert gekappt, damit die Rechnung
+ * unten nicht ueberlaeuft. */
+static Boolean _pascal ParseDim(const char **pp, long *out)
+{
+    long value;
+    if (**pp < '0' || **pp > '9') return FALSE;
+    value = 0;
+    while (**pp >= '0' && **pp <= '9') {
+        if (value < 100000L) value = value * 10 + (**pp - '0');
+        (*pp)++;
+    }
+    *out = value;
+    return TRUE;
+}
+
+/* TRUE, wenn die kodierten Parameter ein Feld beschreiben,
+ * das auf diesem System nicht sicher erzeugt werden kann.
+ * Neben Breite/Hoehe wird auch jede weitere Zahl geprueft
+ * (z. B. Gebietszahl bei Map, Minenzahl bei Mines), weil
+ * auch sie grosse Felder anfordern kann. */
+static Boolean _pascal EncodedParamsTooLarge(const char *enc)
+{
+    const char *p;
+    long a, b, cells;
+    if (!enc) return TRUE;
+    p = enc;
+    /* Erste Zahl suchen (fuehrende Buchstaben wie w/c uebergehen). */
+    while (*p && (*p < '0' || *p > '9')) p++;
+    if (!ParseDim(&p, &a)) return FALSE;
+    b = a;
+    /* Solo-Jigsaw kodiert die Ordnung als "9j...": Die Zahl ist
+     * dann schon die Brettgroesse, nicht zu quadrieren. Ohne
+     * diese Ausnahme wuerde "9x9" (81x81-Brett!) durchrutschen
+     * oder die Jigsaw-Vorgabe abgelehnt. */
+    if (*p == 'j') b = 1;
+    /* Zweite Dimension folgt nach x, h oder p (z. B. 15x15,
+     * w12h10, c6p4); sonst gilt die Zahl als quadratisch
+     * beziehungsweise als Punktzahl (Untangle). */
+    else if ((*p == 'x' || *p == 'h' || *p == 'p') && p[1] >= '0' && p[1] <= '9') {
+        p++;
+        ParseDim(&p, &b);
+    }
+    if (a > PUZZLE_MAX_DIM || b > PUZZLE_MAX_DIM) return TRUE;
+    cells = a * b;
+    if (cells > PUZZLE_MAX_CELLS) return TRUE;
+    /* Restliche Zahlen duerfen ebenfalls nicht riesig sein.
+     * Bei einer Spiel-ID endet der Parameterteil an ':' oder
+     * '#'; die Beschreibung danach enthaelt lange Ziffernfolgen
+     * und darf nicht mitgeprueft werden. */
+    while (*p && *p != ':' && *p != '#') {
+        long extra;
+        if (*p >= '0' && *p <= '9') {
+            ParseDim(&p, &extra);
+            if (extra > 10000L) return TRUE;
+        } else p++;
+    }
+    return FALSE;
+}
+
+/* Parameter-Objekt pruefen; bei Ablehnung Meldung zeigen und
+ * FALSE liefern, damit der Aufrufer das laufende Spiel
+ * unveraendert weiterlaufen lassen kann. */
+static Boolean _pascal ParamsAcceptable(game_params *params)
+{
+    char *enc;
+    Boolean tooLarge;
+    enc = GAMECALL_encode_params(&thegame, params, true);
+    tooLarge = EncodedParamsTooLarge(enc);
+    if (enc) sfree(enc);
+    if (tooLarge) {
+        Notice("This puzzle is too large for this system. "
+               "Please choose a smaller size.");
+        return FALSE;
+    }
+    return TRUE;
+}
+
+/* Vollbild umschalten: Hauptfenster maximieren oder wieder
+ * auf Normalgroesse, je nach aktuellem Zustand. Die neue
+ * Fenstergroesse meldet GEOS danach ueber
+ * MSG_META_CONTENT_VIEW_SIZE_CHANGED, worauf FitPuzzle()
+ * das Spielfeld neu einpasst und vollstaendig neu zeichnet. */
+static void _pascal ToggleFullscreen(void)
+{
+    if (@call PuzzlePrimary::MSG_GEN_DISPLAY_GET_MAXIMIZED())
+        @call PuzzlePrimary::MSG_GEN_DISPLAY_SET_NOT_MAXIMIZED();
+    else
+        @call PuzzlePrimary::MSG_GEN_DISPLAY_SET_MAXIMIZED();
+}
+
+@method PuzzleProcessClass, MSG_PZ_FULLSCREEN
+{
+    ToggleFullscreen();
+}
+
+/* ESC schliesst jeden unserer Dialoge (Infobox, Hilfe,
+ * Vorgaben, Einstellungen, Spiel-ID), statt wirkungslos zu
+ * bleiben. Andere Tasten gehen unveraendert an die
+ * Oberflaeche weiter. */
+@method PuzzleDialogClass, MSG_META_KBD_CHAR
+{
+    if (!(flags & CF_RELEASE) && (character >> 8) == CS_CONTROL &&
+        (byte)character == VC_ESCAPE) {
+        @send self::MSG_GEN_GUP_INTERACTION_COMMAND(IC_DISMISS);
+        return;
+    }
+    @callsuper();
+}
+
+static void _pascal MarkChanged(void)
+{
+    if (currentDoc) {
+        @send currentDoc::MSG_GEN_DOCUMENT_MARK_DIRTY();
+    }
+}
+
+static void _pascal RefreshControls(void)
+{
+    Boolean canUndo, canRedo;
+    if (!fe.me || !engineReady) return;
+    canUndo = midend_can_undo(fe.me); canRedo = midend_can_redo(fe.me);
+    if (!controlsKnown) {
+        if (thegame.can_solve) {
+            @send Solve::MSG_GEN_SET_ENABLED(VUM_NOW);
+            @send SolveButton::MSG_GEN_SET_ENABLED(VUM_NOW);
+        } else {
+            @send Solve::MSG_GEN_SET_NOT_ENABLED(VUM_NOW);
+            @send SolveButton::MSG_GEN_SET_NOT_ENABLED(VUM_NOW);
+        }
+        if (!thegame.can_configure)
+            @send Custom::MSG_GEN_SET_NOT_ENABLED(VUM_NOW);
+    }
+    if (!controlsKnown || canUndo != lastUndo) {
+        if (canUndo) {
+            @send Undo::MSG_GEN_SET_ENABLED(VUM_NOW);
+            @send UndoButton::MSG_GEN_SET_ENABLED(VUM_NOW);
+        } else {
+            @send Undo::MSG_GEN_SET_NOT_ENABLED(VUM_NOW);
+            @send UndoButton::MSG_GEN_SET_NOT_ENABLED(VUM_NOW);
+        }
+    }
+    if (!controlsKnown || canRedo != lastRedo) {
+        if (canRedo) {
+            @send Redo::MSG_GEN_SET_ENABLED(VUM_NOW);
+            @send RedoButton::MSG_GEN_SET_ENABLED(VUM_NOW);
+        } else {
+            @send Redo::MSG_GEN_SET_NOT_ENABLED(VUM_NOW);
+            @send RedoButton::MSG_GEN_SET_NOT_ENABLED(VUM_NOW);
+        }
+    }
+    if (!controlsKnown || strcmp(lastStatus, fe.draw.status)) {
+        @call Status::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(fe.draw.status, VUM_NOW);
+        strcpy(lastStatus, fe.draw.status);
+    }
+    controlsKnown = TRUE; lastUndo = canUndo; lastRedo = canRedo;
+}
+
+static void _pascal Repaint(Boolean force)
+{
+    if (!fe.me || !engineReady || !fe.window) return;
+    fe.draw.gs = GrCreateState(fe.window);
+    PuzzleDrawReset(&fe.draw, fe.draw.gs);
+    if (force) {
+        GrSetAreaColor(fe.draw.gs, CF_INDEX, C_LIGHT_GRAY, 0, 0);
+        GrFillRect(fe.draw.gs, 0, 0, fe.width, fe.height);
+        midend_force_redraw(fe.me);
+    } else {
+        midend_redraw(fe.me);
+    }
+    GrDestroyState(fe.draw.gs);
+    fe.draw.gs = 0;
+    RefreshControls();
+}
+
+static void _pascal FitPuzzle(void)
+{
+    int w, h;
+    if (!fe.me || !engineReady || !fe.width || !fe.height) return;
+    w = fe.width > 8 ? fe.width - 8 : 1;
+    h = fe.height > 8 ? fe.height - 8 : 1;
+    midend_size(fe.me, &w, &h, true, 1.0);
+    fe.draw.width = w; fe.draw.height = h;
+    fe.draw.ox = ((int)fe.width - w) / 2;
+    fe.draw.oy = ((int)fe.height - h) / 2;
+    if (fe.draw.colours) sfree(fe.draw.colours);
+    fe.draw.colours = midend_colours(fe.me, &fe.draw.ncolours);
+    PuzzleDrawPrepareColours(&fe.draw);
+    Repaint(TRUE);
+}
+
+void frontend_default_colour(frontend *unused, float *out)
+{
+    out[0] = out[1] = out[2] = 0.75F;
+}
+void activate_timer(frontend *f)
+{
+    if (!f->timerH) {
+        f->lastTick = TimerGetCount();
+        /* Native continual timer events replace pending duplicates. */
+        f->timerH = TimerStart(TIMER_EVENT_CONTINUAL,
+            ConstructOptr(GeodeGetProcessHandle(), 0), 2, MSG_PZ_TICK, 2, &f->timerID);
+    }
+}
+void deactivate_timer(frontend *f)
+{
+    if (f->timerH) TimerStop(f->timerH, f->timerID);
+    f->timerH = 0;
+}
+void get_random_seed(void **seed, int *size)
+{
+    static dword counter;
+    dword *p;
+    p = snewn(2, dword);
+    p[0] = TimerGetCount(); p[1] = ++counter;
+    *seed = p; *size = sizeof(dword) * 2;
+}
+
+static void _pascal StartEngine(void)
+{
+    deactivate_timer(&fe);
+    engineReady = FALSE;
+    controlsKnown = FALSE;
+    presetCount = 0; pzPresets = (struct preset_menu *)0;
+    if (fe.me) midend_free(fe.me);
+    if (fe.draw.colours) sfree(fe.draw.colours);
+    fe.draw.colours = (float *)0;
+    fe.draw.status[0] = 0;
+    fe.me = midend_new(&fe, &thegame, &geosDrawing, &fe.draw);
+    LoadPrefs();
+}
+
+static void _pascal Key(int x, int y, int button)
+{
+    int effect;
+    if (!fe.me || !engineReady || !currentFile || !fe.window) return;
+    fe.draw.gs = GrCreateState(fe.window);
+    PuzzleDrawReset(&fe.draw, fe.draw.gs);
+    effect = midend_process_key(fe.me, x-fe.draw.ox, y-fe.draw.oy, button);
+    GrDestroyState(fe.draw.gs); fe.draw.gs = 0;
+    if (effect == PKR_SOME_EFFECT) MarkChanged();
+    RefreshControls();
+}
+
+static void _pascal CancelDrag(void)
+{
+    word button;
+    GStateHandle savedState;
+
+    button = dragButton; dragButton = 0;
+    if (!button || !fe.me || !engineReady) return;
+    /* A lost-grab notification may refer to an already closed window. */
+    savedState = fe.draw.gs; fe.draw.gs = 0;
+    midend_process_key(fe.me, -8192, -8192,
+        button == LEFT_BUTTON ? LEFT_RELEASE : RIGHT_RELEASE);
+    fe.draw.gs = savedState;
+    @send PuzzleView::MSG_GEN_VIEW_REDRAW_CONTENT();
+}
+
+@method PuzzleProcessClass, MSG_META_CONTENT_VIEW_WIN_OPENED
+{
+    fe.window = viewWindow; fe.width = viewWidth; fe.height = viewHeight;
+    FitPuzzle();
+}
+@method PuzzleProcessClass, MSG_META_CONTENT_VIEW_SIZE_CHANGED
+{
+    fe.window = viewWindow; fe.width = viewWidth; fe.height = viewHeight;
+    FitPuzzle();
+}
+@method PuzzleProcessClass, MSG_META_CONTENT_VIEW_WIN_CLOSED
+{
+    fe.window = 0;
+    CancelDrag();
+}
+@method PuzzleProcessClass, MSG_META_CONTENT_VIEW_LOST_GADGET_EXCL
+{
+    if (viewWindow == fe.window) CancelDrag();
+}
+@method PuzzleProcessClass, MSG_META_EXPOSED
+{
+    GStateHandle gs;
+    gs = GrCreateState(win); GrBeginUpdate(gs); updateActive = TRUE;
+    GrSetAreaColor(gs, CF_INDEX, C_LIGHT_GRAY, 0, 0);
+    GrFillRect(gs, 0, 0, fe.width, fe.height);
+    if (fe.me && engineReady) {
+        fe.draw.gs = gs; PuzzleDrawReset(&fe.draw, gs);
+        midend_force_redraw(fe.me); fe.draw.gs = 0;
+    }
+    GrEndUpdate(gs); updateActive = FALSE; GrDestroyState(gs); RefreshControls();
+}
+@method PuzzleProcessClass, MSG_PZ_TICK
+{
+    dword now;
+    float elapsed;
+    if (!fe.me || !engineReady || !fe.window) return;
+    now = TimerGetCount(); elapsed = (float)(now-fe.lastTick) / 60.0F;
+    fe.lastTick = now;
+    fe.draw.gs = GrCreateState(fe.window); PuzzleDrawReset(&fe.draw, fe.draw.gs);
+    midend_timer(fe.me, elapsed);
+    GrDestroyState(fe.draw.gs); fe.draw.gs = 0;
+    RefreshControls();
+}
+@method PuzzleProcessClass, MSG_META_START_SELECT
+{
+    dragButton = LEFT_BUTTON; Key(xPosition, yPosition, LEFT_BUTTON);
+    retVal->flags = MRF_PROCESSED;
+}
+@method PuzzleProcessClass, MSG_META_END_SELECT
+{
+    Key(xPosition, yPosition, LEFT_RELEASE); dragButton = 0;
+    retVal->flags = MRF_PROCESSED;
+}
+@method PuzzleProcessClass, MSG_META_START_MOVE_COPY, MSG_META_START_FEATURES
+{
+    dragButton = RIGHT_BUTTON; Key(xPosition, yPosition, RIGHT_BUTTON);
+    retVal->flags = MRF_PROCESSED;
+}
+@method PuzzleProcessClass, MSG_META_END_MOVE_COPY, MSG_META_END_FEATURES
+{
+    Key(xPosition, yPosition, RIGHT_RELEASE); dragButton = 0;
+    retVal->flags = MRF_PROCESSED;
+}
+@method PuzzleProcessClass, MSG_META_PTR
+{
+    if (dragButton) Key(xPosition, yPosition,
+        dragButton == LEFT_BUTTON ? LEFT_DRAG : RIGHT_DRAG);
+    retVal->flags = MRF_PROCESSED;
+}
+static void _pascal CancelNewRequest(void)
+{
+    if (newTimerH) TimerStop(newTimerH, newTimerID);
+    newTimerH = 0;
+    newRequested = newOpening = FALSE; newClosingDoc = (optr)0;
+    if (pendingID) sfree(pendingID);
+    pendingID = (char *)0;
+    if (pendingParams) GAMECALL_free_params(&thegame, pendingParams);
+    pendingParams = (game_params *)0;
+}
+@method PuzzleProcessClass, MSG_PZ_CANCEL_NEW
+{
+    CancelNewRequest();
+}
+@method PuzzleApplicationClass, MSG_META_QUIT
+{
+    @send process::MSG_PZ_CANCEL_NEW();
+    @callsuper();
+}
+@method PuzzleDocumentGroupClass, MSG_GEN_DOCUMENT_GROUP_SAVE_AS_CANCELLED
+{
+    if (newRequested && currentDoc == newClosingDoc) CancelNewRequest();
+    @callsuper();
+}
+@method PuzzleDocumentGroupClass, MSG_GEN_DOCUMENT_GROUP_NEW_DOC
+{
+    optr created;
+    if (currentDoc) {
+        @send process::MSG_PZ_NEW();
+        return (optr)0;
+    }
+    created = @callsuper();
+    if (!created) CancelNewRequest();
+    return created;
+}
+@method PuzzleApplicationClass, MSG_PZ_DISPATCH_OPEN
+{
+    @call PuzzleDocuments::MSG_GEN_DOCUMENT_CONTROL_INITIATE_OPEN_DOC();
+    @send process::MSG_PZ_OPEN_READY();
+}
+@method PuzzleProcessClass, MSG_PZ_OPEN_READY
+{
+    if (newRequested && newOpening && !newClosingDoc && !currentDoc)
+        newRequested = newOpening = FALSE;
+}
+static void _pascal DispatchDocumentRequest(void)
+{
+    Boolean opening;
+    if (newTimerH) TimerStop(newTimerH, newTimerID);
+    newTimerH = 0;
+    opening = newOpening;
+    newClosingDoc = (optr)0;
+    if (opening) @send PuzzleApp::MSG_PZ_DISPATCH_OPEN();
+    else @send PuzzleDocuments::MSG_GEN_DOCUMENT_CONTROL_INITIATE_NEW_DOC();
+}
+static void _pascal WatchDelayedClose(void)
+{
+    newTimerH = TimerStart(TIMER_EVENT_ONE_SHOT,
+        ConstructOptr(GeodeGetProcessHandle(), 0), 10,
+        MSG_PZ_CHECK_REPLACE, 0, &newTimerID);
+}
+static void _pascal RequestDocument(Boolean opening)
+{
+    word result;
+    ApplicationStates state;
+    if (newRequested || PuzzleHasFailed()) return;
+    state = @call PuzzleApp::MSG_GEN_APPLICATION_GET_STATE();
+    if (state & (AS_QUITTING | AS_QUIT_DETACHING)) {
+        CancelNewRequest(); return;
+    }
+    if (!opening && !pendingParams && !pendingID && fe.me && engineReady)
+        pendingParams = midend_get_params(fe.me);
+    newRequested = TRUE; newOpening = opening;
+    newClosingDoc = currentDoc;
+    if (!newClosingDoc) {
+        DispatchDocumentRequest();
+        return;
+    }
+    /* Native Close owns save/discard/cancel, including delayed Save As. */
+    result = @call newClosingDoc::MSG_GEN_DOCUMENT_CLOSE(0);
+    if (result == DQS_CANCEL || result == DQS_SAVE_ERROR) CancelNewRequest();
+    else if (result == DQS_DELAYED && newRequested && newClosingDoc)
+        WatchDelayedClose();
+}
+@method PuzzleProcessClass, MSG_PZ_NEW
+{
+    RequestDocument(FALSE);
+}
+@method PuzzleProcessClass, MSG_PZ_OPEN
+{
+    RequestDocument(TRUE);
+}
+@method PuzzleProcessClass, MSG_PZ_CHECK_REPLACE
+{
+    word attrs;
+    if (!newTimerH || timer != newTimerID) return;
+    newTimerH = 0;
+    if (!newRequested || !newClosingDoc || newClosingDoc != currentDoc) return;
+    attrs = @call newClosingDoc::MSG_GEN_DOCUMENT_GET_ATTRS();
+    if (!(attrs & GDA_CLOSING)) CancelNewRequest();
+    else WatchDelayedClose();
+}
+@method PuzzleProcessClass, MSG_PZ_FINISH_NEW
+{
+    ApplicationStates state;
+    if (!newRequested || newClosingDoc != closedDocument || currentDoc) return;
+    state = @call PuzzleApp::MSG_GEN_APPLICATION_GET_STATE();
+    if (state & (AS_QUITTING | AS_QUIT_DETACHING)) {
+        CancelNewRequest(); return;
+    }
+    DispatchDocumentRequest();
+}
+@method PuzzleProcessClass, MSG_META_KBD_CHAR
+{
+    int key;
+    if (flags & CF_RELEASE) return;
+    key = (byte)character;
+    if ((character >> 8) == CS_CONTROL) {
+        switch (key) {
+        case VC_UP: key = CURSOR_UP; break;
+        case VC_DOWN: key = CURSOR_DOWN; break;
+        case VC_LEFT: key = CURSOR_LEFT; break;
+        case VC_RIGHT: key = CURSOR_RIGHT; break;
+        case VC_ENTER: key = CURSOR_SELECT; break;
+        case VC_BACKSPACE: key = '\b'; break;
+        case VC_F1: @send process::MSG_PZ_HELP(); return;
+        case VC_F3: @send PuzzleApp::MSG_META_QUIT(); return;
+        /* F11: Vollbild ein/aus wie in Johannes' anderen
+         * FreeGEOS-Programmen; ESC verlaesst das Vollbild,
+         * sonst geht ESC unveraendert an die Oberflaeche. */
+        case VC_F11: ToggleFullscreen(); return;
+        case VC_ESCAPE:
+            if (@call PuzzlePrimary::MSG_GEN_DISPLAY_GET_MAXIMIZED()) {
+                @call PuzzlePrimary::MSG_GEN_DISPLAY_SET_NOT_MAXIMIZED();
+                return;
+            }
+            @callsuper(); return;
+        default: @callsuper(); return;
+        }
+    }
+    if ((flags >> 8) & (SS_LCTRL | SS_RCTRL)) {
+        switch (key & 31) {
+        case 14:
+            @send process::MSG_PZ_NEW(); return;
+        case 15:
+            @send process::MSG_PZ_OPEN(); return;
+        case 19:
+            if ((flags >> 8) & (SS_LSHIFT | SS_RSHIFT))
+                @send PuzzleDocuments::MSG_GEN_DOCUMENT_CONTROL_INITIATE_SAVE_AS_DOC();
+            else @send PuzzleDocuments::MSG_GEN_DOCUMENT_CONTROL_INITIATE_SAVE_DOC();
+            return;
+        case 17:
+            @send PuzzleApp::MSG_META_QUIT(); return;
+        case 26: Key(0, 0, UI_UNDO); return;
+        case 25: Key(0, 0, UI_REDO); return;
+        }
+    }
+    if ((flags >> 8) & (SS_LCTRL | SS_RCTRL)) key |= MOD_CTRL;
+    if ((flags >> 8) & (SS_LSHIFT | SS_RSHIFT)) key |= MOD_SHFT;
+    Key(0, 0, key);
+}
+
+void frontend_request_newgame(frontend *unused)
+{
+    @send process::MSG_PZ_NEW();
+}
+void frontend_request_quit(frontend *unused)
+{
+    @send PuzzleApp::MSG_META_QUIT();
+}
+@method PuzzleProcessClass, MSG_PZ_UNDO { Key(0, 0, UI_UNDO); }
+@method PuzzleProcessClass, MSG_PZ_REDO { Key(0, 0, UI_REDO); }
+@method PuzzleProcessClass, MSG_PZ_RESTART
+{
+    if (!fe.me || !engineReady || !currentFile) return;
+    midend_restart_game(fe.me); MarkChanged(); Repaint(TRUE);
+}
+@method PuzzleProcessClass, MSG_PZ_SOLVE
+{
+    const char *error;
+    game_params *params;
+    if (!fe.me || !engineReady || !currentFile) return;
+    /* Der Loeser kann bei sehr grossen Feldern mehr Speicher
+     * anfordern als die Erzeugung; dieselbe Groessenwache
+     * schuetzt auch ihn, damit Loesen nicht abstuerzt. */
+    params = midend_get_params(fe.me);
+    if (params) {
+        Boolean ok = ParamsAcceptable(params);
+        GAMECALL_free_params(&thegame, params);
+        if (!ok) return;
+    }
+    error = midend_solve(fe.me);
+    if (error) Notice(error); else MarkChanged();
+    Repaint(TRUE);
+}
+@method PuzzleProcessClass, MSG_PZ_ABOUT
+{
+    @call AboutText::MSG_VIS_TEXT_REPLACE_ALL_PTR(
+        PUZZLE_TITLE "\nSimon Tatham's Portable Puzzle Collection\n"
+        "Native PC/GEOS edition, 0.4\nUpstream 20260923.616da16\n"
+        "Original puzzles by Simon Tatham and contributors.\n"
+        "PC/GEOS edition 0.3 by Daniel Nesbitt; 0.4 adds full\n"
+        "screen (F11) and protection against oversized puzzles.\n"
+        "MIT licence. Use Type to choose a preset or customise\n"
+        "the puzzle, View for full screen.", 0);
+    @send AboutDialog::MSG_GEN_INTERACTION_INITIATE();
+}
+@method PuzzleProcessClass, MSG_PZ_HELP
+{
+    @call HelpText::MSG_VIS_TEXT_REPLACE_ALL_PTR(PUZZLE_HELP, 0);
+    @call HelpText::MSG_VIS_TEXT_SELECT_START();
+    @send HelpDialog::MSG_GEN_INTERACTION_INITIATE();
+}
+@method PuzzleApplicationClass, MSG_GEN_APPLICATION_BRING_UP_HELP,
+    MSG_META_BRING_UP_HELP
+{
+    @send process::MSG_PZ_HELP();
+}
+@method PuzzlePrimaryClass, MSG_META_BRING_UP_HELP
+{
+    @send process::MSG_PZ_HELP();
+}
+@method PuzzleDialogClass, MSG_META_BRING_UP_HELP
+{
+    @send process::MSG_PZ_HELP();
+}
+
+static void _pascal AddPresets(struct preset_menu *menu)
+{
+    int i;
+    for (i=0; i<menu->n_entries && presetCount<160; i++) {
+        if (menu->entries[i].submenu) AddPresets(menu->entries[i].submenu);
+        else {
+            presetIDs[presetCount] = menu->entries[i].id;
+            presetNames[presetCount++] = menu->entries[i].title;
+        }
+    }
+}
+@method PuzzleProcessClass, MSG_PZ_TYPE
+{
+    int i, selected, current;
+    if (!fe.me || !engineReady || !currentFile) return;
+    presetCount = 0; pzPresets = midend_get_presets(fe.me, (int *)0);
+    AddPresets(pzPresets);
+    @call TypeList::MSG_GEN_DYNAMIC_LIST_INITIALIZE(presetCount);
+    current = midend_which_preset(fe.me); selected = 0;
+    for (i = 0; i < presetCount; i++)
+        if (presetIDs[i] == current) selected = i;
+    @call TypeList::MSG_GEN_ITEM_GROUP_SET_SINGLE_SELECTION(selected, FALSE);
+    @call TypeList::MSG_GEN_ITEM_GROUP_SET_MODIFIED_STATE(TRUE);
+    @send TypeDialog::MSG_GEN_INTERACTION_INITIATE();
+}
+@method PuzzleProcessClass, MSG_PZ_TYPE_QUERY
+{
+    if (item < presetCount)
+        @call list::MSG_GEN_DYNAMIC_LIST_REPLACE_ITEM_TEXT(item, presetNames[item]);
+}
+@method PuzzleProcessClass, MSG_PZ_TYPE_APPLY
+{
+    game_params *p;
+    if (selection >= presetCount || !fe.me || !engineReady) return;
+    p = preset_menu_lookup_by_id(pzPresets, presetIDs[selection]);
+    /* Auch Vorgaben laufen durch die Groessenwache; sie sind
+     * gemessen und muessen alle durchkommen. */
+    if (p && ParamsAcceptable(p)) {
+        if (pendingID) { sfree(pendingID); pendingID = (char *)0; }
+        if (pendingParams) GAMECALL_free_params(&thegame, pendingParams);
+        pendingParams = GAMECALL_dup_params(&thegame, p);
+        @send TypeDialog::MSG_GEN_GUP_INTERACTION_COMMAND(IC_DISMISS);
+        @send process::MSG_PZ_NEW();
+    }
+}
+
+static int _pascal ChoiceCount(const char *s)
+{
+    int n;
+    char sep;
+    sep = *s++; n = 1;
+    while (*s) if (*s++ == sep) n++;
+    return n;
+}
+static void _pascal SaveConfigField(void)
+{
+    int selected;
+    config_item *c;
+    if (!config || configIndex < 0) return;
+    c = config + configIndex;
+    if (c->type == C_STRING) {
+        @call ConfigValue::MSG_VIS_TEXT_GET_ALL_PTR(editBuffer);
+        sfree(c->u.string.sval); c->u.string.sval = dupstr(editBuffer);
+    } else {
+        selected = @call ConfigChoices::MSG_GEN_ITEM_GROUP_GET_SELECTION();
+        if (selected < 0) selected = 0;
+        if (c->type == C_BOOLEAN) c->u.boolean.bval = selected != 0;
+        else c->u.choices.selected = selected;
+    }
+}
+static void _pascal ShowConfigField(int index)
+{
+    config_item *c;
+    configIndex = index; c = config + index;
+    if (c->type == C_STRING) {
+        @call ConfigChoices::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+        @call ConfigValue::MSG_GEN_SET_USABLE(VUM_NOW);
+        @call ConfigValue::MSG_VIS_TEXT_REPLACE_ALL_PTR(c->u.string.sval, 0);
+    } else {
+        @call ConfigValue::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+        @call ConfigChoices::MSG_GEN_SET_USABLE(VUM_NOW);
+        @call ConfigChoices::MSG_GEN_DYNAMIC_LIST_INITIALIZE(c->type == C_BOOLEAN ?
+            2 : ChoiceCount(c->u.choices.choicenames));
+        @call ConfigChoices::MSG_GEN_ITEM_GROUP_SET_SINGLE_SELECTION(
+            c->type == C_BOOLEAN ? c->u.boolean.bval : c->u.choices.selected, FALSE);
+    }
+}
+static void _pascal OpenConfig(int kind)
+{
+    char *title;
+    if (!fe.me || !engineReady || !currentFile) return;
+    if (kind == CFG_SETTINGS && !thegame.can_configure) return;
+    if (config) free_cfg(config);
+    configKind = kind; configIndex = -1; configCount = 0;
+    config = midend_get_config(fe.me, kind, &title);
+    if (!config) { Notice("This game has no options of this kind."); return; }
+    @call ConfigDialog::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(title, VUM_NOW);
+    sfree(title);
+    while (config[configCount].type != C_END) configCount++;
+    if (!configCount) { free_cfg(config); config=(config_item *)0;
+        Notice("This game has no additional preferences."); return; }
+    @call ConfigList::MSG_GEN_DYNAMIC_LIST_INITIALIZE(configCount);
+    @call ConfigList::MSG_GEN_ITEM_GROUP_SET_SINGLE_SELECTION(0, FALSE);
+    ShowConfigField(0);
+    @send ConfigDialog::MSG_GEN_INTERACTION_INITIATE();
+}
+@method PuzzleProcessClass, MSG_PZ_CUSTOM { OpenConfig(CFG_SETTINGS); }
+@method PuzzleProcessClass, MSG_PZ_PREFS { OpenConfig(CFG_PREFS); }
+@method PuzzleProcessClass, MSG_PZ_CFG_QUERY
+{
+    if (config && item < configCount)
+        @call list::MSG_GEN_DYNAMIC_LIST_REPLACE_ITEM_TEXT(item, (char *)config[item].name);
+}
+@method PuzzleProcessClass, MSG_PZ_CFG_SELECT
+{
+    if (!config || selection >= configCount) return;
+    SaveConfigField(); ShowConfigField(selection);
+}
+@method PuzzleProcessClass, MSG_PZ_CHOICE_QUERY
+{
+    char *p;
+    char sep;
+    int i, n;
+    if (!config) return;
+    if (config[configIndex].type == C_BOOLEAN) {
+        @call list::MSG_GEN_DYNAMIC_LIST_REPLACE_ITEM_TEXT(item, item ? "Yes" : "No");
+    } else {
+        p = (char *)config[configIndex].u.choices.choicenames;
+        sep = *p++;
+        for (i=0; i<item && *p; p++) if (*p == sep) i++;
+        n=0; while (*p && *p != sep && n<255) editBuffer[n++]=*p++;
+        editBuffer[n]=0;
+        @call list::MSG_GEN_DYNAMIC_LIST_REPLACE_ITEM_TEXT(item, editBuffer);
+    }
+}
+@method PuzzleProcessClass, MSG_PZ_CFG_APPLY
+{
+    const char *error;
+    game_params *params;
+    if (!config || !fe.me || !engineReady) return;
+    SaveConfigField();
+    if (configKind == CFG_SETTINGS) {
+        params = GAMECALL_custom_params(&thegame, config);
+        error = GAMECALL_validate_params(&thegame, params, true);
+        if (error) { GAMECALL_free_params(&thegame, params); Notice(error); return; }
+        /* Groessenwache: zu grosse Felder hier ablehnen, solange
+         * das laufende Spiel noch unveraendert weiterlaeuft,
+         * statt spaeter in fatal() zu enden (siehe oben). */
+        if (!ParamsAcceptable(params)) {
+            GAMECALL_free_params(&thegame, params);
+            return;
+        }
+        if (pendingID) { sfree(pendingID); pendingID = (char *)0; }
+        if (pendingParams) GAMECALL_free_params(&thegame, pendingParams);
+        pendingParams = params;
+    } else {
+        error = midend_set_config(fe.me, configKind, config);
+        if (error) { Notice(error); return; }
+        SavePrefs(); FitPuzzle();
+    }
+    @send ConfigDialog::MSG_GEN_GUP_INTERACTION_COMMAND(IC_DISMISS);
+    free_cfg(config); config=(config_item *)0;
+    if (configKind == CFG_SETTINGS)
+        @send process::MSG_PZ_NEW();
+}
+@method PuzzleProcessClass, MSG_PZ_CFG_CANCEL
+{
+    @send ConfigDialog::MSG_GEN_GUP_INTERACTION_COMMAND(IC_DISMISS);
+    if (config) free_cfg(config);
+    config = (config_item *)0;
+}
+static void _pascal OpenID(int kind)
+{
+    char *s;
+    if (!fe.me || !engineReady || !currentFile) return;
+    idKind = kind;
+    s = kind == CFG_SEED ? midend_get_random_seed(fe.me) : midend_get_game_id(fe.me);
+    if (kind == CFG_SEED && !s) {
+        Notice("No random seed is available for this game. Use Game ID to share it.");
+        return;
+    }
+    @call IDDialog::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(
+        kind == CFG_SEED ? "Random Seed" : "Game ID", VUM_NOW);
+    @call IDValue::MSG_VIS_TEXT_REPLACE_ALL_PTR(s ? s : "", 0);
+    sfree(s); @send IDDialog::MSG_GEN_INTERACTION_INITIATE();
+}
+@method PuzzleProcessClass, MSG_PZ_ID { OpenID(CFG_DESC); }
+@method PuzzleProcessClass, MSG_PZ_SEED { OpenID(CFG_SEED); }
+@method PuzzleProcessClass, MSG_PZ_ID_APPLY
+{
+    const char *error;
+    midend *check;
+    game_params *params;
+    char *encoded, *id;
+    word length;
+    if (!fe.me || !engineReady) return;
+    @call IDValue::MSG_VIS_TEXT_GET_ALL_PTR(editBuffer);
+    if (strchr(editBuffer, ':') || strchr(editBuffer, '#')) {
+        id = dupstr(editBuffer);
+    } else {
+        params = midend_get_params(fe.me);
+        encoded = GAMECALL_encode_params(&thegame, params, true);
+        GAMECALL_free_params(&thegame, params);
+        length = strlen(encoded) + strlen(editBuffer) + 2;
+        id = smalloc(length);
+        strcpy(id, encoded); strcat(id, idKind == CFG_SEED ? "#" : ":");
+        strcat(id, editBuffer); sfree(encoded);
+    }
+    /* Groessenwache auch fuer Spiel-IDs: Der Parameterteil vor
+     * ':' beziehungsweise '#' beschreibt die Feldgroesse.
+     * Eine ID mit riesigem Feld wird abgelehnt, bevor sie das
+     * laufende Spiel ersetzt und in fatal() endet. */
+    if (EncodedParamsTooLarge(id)) {
+        Notice("This puzzle is too large for this system. "
+               "Please choose a smaller size.");
+        sfree(id);
+        return;
+    }
+    check = midend_new(&fe, &thegame, (const drawing_api *)0, (void *)0);
+    error = midend_game_id(check, id);
+    if (error) {
+        Notice(error); midend_free(check); sfree(id); return;
+    }
+    midend_free(check);
+    if (pendingID) sfree(pendingID);
+    pendingID = id;
+    if (pendingParams) GAMECALL_free_params(&thegame, pendingParams);
+    pendingParams = (game_params *)0;
+    @send IDDialog::MSG_GEN_GUP_INTERACTION_COMMAND(IC_DISMISS);
+    @send process::MSG_PZ_NEW();
+}
+
+/* Native document callbacks: the controller owns filenames and save prompts. */
+static void _pascal ReadGame(FileHandle file)
+{
+    const char *error;
+    StartEngine();
+    error = (const char *)0;
+    saveResult = PuzzleLoadGame(file, fe.me, &error);
+    if (saveResult != PUZZLE_SAVE_OK) {
+        Notice(error ? error : PuzzleSaveMessage(saveResult));
+        @call Status::MSG_GEN_REPLACE_VIS_MONIKER_TEXT("Unable to open game. Choose File > New or Open.", VUM_NOW);
+        return;
+    }
+    engineReady = TRUE;
+    FitPuzzle();
+}
+@method PuzzleProcessClass, MSG_META_DOC_OUTPUT_INITIALIZE_DOCUMENT_FILE
+{
+    const char *error;
+    if (PuzzleHasFailed()) return TRUE;
+    StartEngine();
+    if (pendingParams) {
+        midend_set_params(fe.me, pendingParams);
+        GAMECALL_free_params(&thegame, pendingParams);
+        pendingParams = (game_params *)0;
+    }
+    if (pendingID) {
+        error = midend_game_id(fe.me, pendingID);
+        sfree(pendingID); pendingID = (char *)0;
+        if (error) { CancelNewRequest(); Notice(error); return TRUE; }
+    }
+    midend_new_game(fe.me); engineReady = TRUE;
+    saveResult = PuzzleSaveGame(file, fe.me);
+    if (saveResult != PUZZLE_SAVE_OK) {
+        CancelNewRequest(); Notice(PuzzleSaveMessage(saveResult));
+    }
+    return saveResult != PUZZLE_SAVE_OK;
+}
+@method PuzzleProcessClass, MSG_META_DOC_OUTPUT_ATTACH_UI_TO_DOCUMENT
+{
+    if (PuzzleHasFailed()) return;
+    currentDoc = document; currentFile = file;
+    if (newTimerH) TimerStop(newTimerH, newTimerID);
+    newTimerH = 0;
+    newRequested = FALSE; newClosingDoc = (optr)0;
+    ReadGame(file);
+}
+@method PuzzleProcessClass, MSG_META_DOC_OUTPUT_WRITE_CACHED_DATA_TO_FILE
+{
+    if (PuzzleHasFailed()) return;
+    if (engineReady && fe.me && !PuzzleHasFailed())
+        saveResult = PuzzleSaveGame(file, fe.me);
+    else saveResult = PUZZLE_SAVE_READ_ERROR;
+}
+@method PuzzleProcessClass, MSG_META_DOC_OUTPUT_PHYSICAL_SAVE
+{
+    if (PuzzleHasFailed()) return FALSE;
+    if (saveResult != PUZZLE_SAVE_OK) {
+        *error = PuzzleSaveFileError(saveResult); return TRUE;
+    }
+    if (VMSave(file)) { *error = ThreadGetError(); return TRUE; }
+    return FALSE;
+}
+@method PuzzleProcessClass, MSG_META_DOC_OUTPUT_PHYSICAL_UPDATE,
+    MSG_META_DOC_OUTPUT_PHYSICAL_SAVE_AS_FILE_HANDLE
+{
+    word status;
+    if (PuzzleHasFailed()) return FALSE;
+    if (saveResult != PUZZLE_SAVE_OK) {
+        *error = PuzzleSaveFileError(saveResult); return TRUE;
+    }
+    status = VMUpdate(file);
+    if (status && status != VM_UPDATE_NOTHING_DIRTY) { *error = status; return TRUE; }
+    return FALSE;
+}
+@method PuzzleProcessClass, MSG_META_DOC_OUTPUT_READ_CACHED_DATA_FROM_FILE
+{
+    if (!PuzzleHasFailed()) ReadGame(file);
+}
+@method PuzzleProcessClass, MSG_META_DOC_OUTPUT_SAVE_AS_COMPLETED
+{
+    currentFile = file; currentDoc = document;
+}
+@method PuzzleProcessClass, MSG_META_DOC_OUTPUT_DETACH_UI_FROM_DOCUMENT
+{
+    if (document != currentDoc) return;
+    currentFile = 0; currentDoc = 0; engineReady = FALSE; deactivate_timer(&fe);
+    if (fe.me) midend_free(fe.me);
+    fe.me = (midend *)0;
+    if (fe.draw.colours) sfree(fe.draw.colours);
+    fe.draw.colours = (float *)0;
+    if (config) free_cfg(config);
+    config = (config_item *)0;
+    presetCount = 0; pzPresets = (struct preset_menu *)0;
+    controlsKnown = FALSE; dragButton = 0;
+    fe.draw.status[0] = 0; lastStatus[0] = 0;
+    @call Status::MSG_GEN_REPLACE_VIS_MONIKER_TEXT("Choose New to start a puzzle.", VUM_NOW);
+    @send PuzzleView::MSG_GEN_VIEW_REDRAW_CONTENT();
+    if (newRequested && newClosingDoc == document)
+        @send process::MSG_PZ_FINISH_NEW(document);
+}
+
+/* Preferences use each game's own INI category and upstream's stable format. */
+typedef struct { word length, offset; Boolean failed; } PrefStream;
+static void PrefWrite(void *ctx, const void *data, int length)
+{
+    PrefStream *s;
+    s = ctx;
+    if (length < 0 || (word)length > 4096 - s->length) { s->failed=TRUE; return; }
+    memcpy(editBuffer+s->length, data, length); s->length+=length;
+}
+static bool PrefRead(void *ctx, void *data, int length)
+{
+    PrefStream *s;
+    s = ctx;
+    if (length < 0 || (word)length > s->length-s->offset) return false;
+    memcpy(data, editBuffer+s->offset, length); s->offset+=length;
+    return true;
+}
+static void _pascal LoadPrefs(void)
+{
+    PrefStream s;
+    memset(&s, 0, sizeof(s));
+    if (!InitFileReadDataBuffer(PUZZLE_CATEGORY, "preferences", editBuffer, 4096, &s.length))
+        midend_load_prefs(fe.me, PrefRead, &s);
+}
+static void _pascal SavePrefs(void)
+{
+    PrefStream s;
+    memset(&s, 0, sizeof(s)); midend_save_prefs(fe.me, PrefWrite, &s);
+    if (s.failed) { Notice("The preferences are too large to save."); return; }
+    InitFileWriteData(PUZZLE_CATEGORY, "preferences", editBuffer, s.length);
+    InitFileCommit();
+}
+
+/* A fatal engine error never unwinds across a movable-code call frame.
+ * errors.c dispatches normal detach messages until the process terminates. */
+void _pascal PuzzleFatalPrepare(void)
+{
+    @call PuzzleApp::MSG_GEN_APPLICATION_IGNORE_INPUT();
+    engineReady=FALSE; deactivate_timer(&fe);
+    if (newTimerH) TimerStop(newTimerH, newTimerID);
+    newTimerH = 0; newRequested = newOpening = FALSE; newClosingDoc = (optr)0;
+    fe.me=(midend *)0; config=(config_item *)0; presetCount=0;
+    pendingID=(char *)0; pendingParams=(game_params *)0;
+    fe.draw.colours=(float *)0;
+    if (fe.draw.gs) {
+        if (updateActive) GrEndUpdate(fe.draw.gs);
+        updateActive=FALSE; GrDestroyState(fe.draw.gs); fe.draw.gs=0;
+    }
+    @call PuzzleApp::MSG_GEN_APPLICATION_SET_STATE(AS_QUITTING | AS_QUIT_DETACHING, 0);
+    @send process::MSG_META_DETACH(0, (optr)0);
+}
+
+@method PuzzleProcessClass, MSG_GEN_PROCESS_CLOSE_APPLICATION
+{
+    deactivate_timer(&fe);
+    if (newTimerH) TimerStop(newTimerH, newTimerID);
+    newTimerH = 0; newRequested = newOpening = FALSE; newClosingDoc = (optr)0;
+    if (!PuzzleHasFailed()) {
+        if (fe.me) midend_free(fe.me);
+        if (fe.draw.colours) sfree(fe.draw.colours);
+        if (pendingID) sfree(pendingID);
+        if (pendingParams) GAMECALL_free_params(&thegame, pendingParams);
+        if (config) free_cfg(config);
+    }
+    fe.me=(midend *)0; fe.draw.colours=(float *)0; config=(config_item *)0;
+    return 0;
+}

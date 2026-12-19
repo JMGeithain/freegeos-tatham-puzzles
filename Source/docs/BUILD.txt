@@ -1,0 +1,172 @@
+PC/GEOS Portable Puzzle Collection - building the native applications
+
+Run the commands below in the extracted Source directory: the directory
+containing tools/, geos/, upstream/, icons/ and tests/. All application and
+build scripts use Perl, C or GOC. Python is not required.
+
+Toolchain used for this release
+
+Portable Puzzles: 20260923.616da16, with the PC/GEOS changes in upstream/.
+PC/GEOS source and host tools: 01c7a0172688aa72cc29898eb832dd5915d49cf7.
+PC/GEOS SDK: CI-latest release published 2026-11-15 09:13 UTC, same commit.
+Open Watcom: 2.0 beta, 2020-12-01 snapshot; native binl64/wcc and wcc386.
+QEMU user emulator: qemu-i386-static from multiarch v7.2.0-1, used only to
+run the 32-bit Linux GOC and Glue host tools on this 64-bit-only build host.
+QEMU and the compiler are build-machine dependencies, not GEOS dependencies.
+
+Official PC/GEOS source:
+https://github.com/bluewaysw/pcgeos
+SDK release page:
+https://github.com/bluewaysw/pcgeos/releases/tag/CI-latest
+Open Watcom snapshot:
+https://github.com/open-watcom/open-watcom-v2/releases/download/2020-12-01-Build/ow-snapshot.tar.gz
+Original puzzle source:
+https://www.chiark.greenend.org.uk/~sgtatham/puzzles/
+
+The CI-latest tag is mutable. Verify the exact SDK archive against the digest
+below; a future SDK may have different protocols, headers or host tools.
+The SDK asset ID for the tested archive is 750449866.
+
+SHA-256 of dependencies actually used:
+
+ow-snapshot.tar.gz
+25ce668825a6e145e18d4347675912b98cb0f202d100bdc1a436f6fe69515f40
+pcgeos-sdk.zip
+2d61017de47e4a0a7c1268a417d80fc0c235a1a36c8538284ac5b66f59576b5f
+qemu-i386-static (optional host runner)
+34f4268e06b87af48f434282caf9a03b162d98f10a1bd7125f92729cd82b41ca
+
+Prepare dependencies on Linux
+
+Required normal host commands: perl, git, unzip, tar and a POSIX shell.
+Use dependency directories without whitespace; Open Watcom's response-file
+parser does not handle the same quoting conventions as the shell.
+
+Example layout and environment (adapt the absolute paths):
+
+    export WATCOM=/absolute/dependencies/ow
+    export GEOS_SDK=/absolute/dependencies/sdk
+    export GEOS_SOURCE=/absolute/dependencies/pcgeos
+    export GEOS_HOST_OUT=/absolute/dependencies/geos-host
+
+Unpack ow-snapshot.tar.gz into WATCOM, retaining binl64/, h/, lh/, lib286/
+and lib386/. Unpack pcgeos-sdk.zip into GEOS_SDK, retaining CInclude/ and
+Installed/Include/. Obtain the matching source checkout:
+
+    git clone --filter=blob:none --no-checkout https://github.com/bluewaysw/pcgeos.git "$GEOS_SOURCE"
+    git -C "$GEOS_SOURCE" fetch --depth 1 origin 01c7a0172688aa72cc29898eb832dd5915d49cf7
+    git -C "$GEOS_SOURCE" checkout --detach 01c7a0172688aa72cc29898eb832dd5915d49cf7
+
+GEOS_SOURCE supplies Internal headers absent from the downloadable SDK and
+the source of the SDK's host tools. Do not substitute unrelated old headers.
+
+If compatible native Linux goc and glue are already installed, set GEOS_TOOLS
+to their containing directory and skip the bootstrap. The tested downloadable
+SDK contains Windows PE host executables, so those .exe files cannot be used
+directly by this Linux build script.
+
+To build the Linux host tools from the pinned PC/GEOS source:
+
+    export GEOS_I386_RUNNER=/absolute/dependencies/qemu-i386-static
+    perl tools/bootstrap-host-tools.pl
+    export GEOS_TOOLS="$GEOS_HOST_OUT/bin"
+
+GEOS_I386_RUNNER is optional on hosts that can execute 32-bit Linux ELF files
+directly. The optional runner used here was downloaded from:
+https://github.com/multiarch/qemu-user-static/releases/download/v7.2.0-1/qemu-i386-static
+Make it executable with chmod +x before bootstrapping. It is not bundled here.
+
+The bootstrap uses the native 64-bit wcc386, wlib and wlink programs to build
+32-bit Linux GOC/Glue, then writes small executable launchers. The -j compiler
+flag is essential: GOC's scanner requires signed char for its EOF sentinel.
+Omitting it made GOC read EOF forever. The helper compiles the SDK compatibility
+queue routines and links the utility archive selectively, avoiding duplicate
+string-table implementations. No changes to the pinned SDK source are needed.
+
+Build all forty native games
+
+    perl tools/build.pl
+
+Build selected games instead:
+
+    perl tools/build.pl fifteen solo net
+
+Build the German edition:
+
+    perl tools/build.pl --lang de
+
+The English default is equivalent to --lang en. German applications and
+intermediate files are written to bin-de/ and build-de/. Exact literal
+translations are applied to generated source copies at build time; game
+identifiers, save formats and parameter encodings retain their canonical
+values. Check the reviewed catalogs and native character encoding with:
+
+    perl tests/check-localization.pl
+
+The script compiles all portable engine objects, generates each game's literal
+GOC title, full help text, token and icon include, compiles the shared GOC UI,
+computes the transitive object dependency closure, and links a separate .geo.
+Native executables and Swat symbols are written to bin/. Intermediate compiler,
+GOC and linker diagnostics are in build/. The script rejects linker errors even
+when an old SDK tool returns exit status zero. It also rejects an application
+whose initialized DGROUP plus uninitialized data and stack exceeds 65535 bytes.
+
+The supplied native makefile-independent driver invokes GOC, wcc and Glue
+explicitly. It does not overwrite SDK-generated Makefile/dependencies.mk files.
+For integration into an existing full SDK tree, use its normal mkmf/pmake rules
+and retain the compiler flags, callbacks and resource declarations generated
+by this driver.
+
+Important native build details
+
+GOC uses -cw (Watcom output), -w and -l. Target C uses the SDK's large-model,
+separate-stack-segment configuration: -ml -zu -zp1 -ei -zdp -ecc -fpc, with
+normal stack frames and -s (no DOS C stack checker). The existing upstream C99
+syntax uses -za99. Floating-point operations use GEOS's software Watcom support;
+a hardware FPU is not required.
+
+Keep -d2 -hc debug information. This tested Glue mishandled -d1/-d0 objects.
+Private/opaque C struct names are given translation-unit-specific macro aliases
+by both build scripts, because unrelated incomplete and complete private tags
+otherwise collide in Glue's global debug-type namespace. These aliases change
+symbolic debug names, not the binary layout or exported function names.
+
+Code resources are movable. Every indirect engine callback must use the GEOS
+ProcCallFixedOrMovable_cdecl bridge in geos/calls.h. A raw far function call
+through a callback pointer can jump to a resource handle and crash GEOS.
+
+Use distinct code_seg names for nonempty code segments within each Watcom
+object. Switching away from MIDENDCODE and later reusing that name emitted
+two separate OMF contributions. This linked successfully but failed with
+KR-05 during native execution. The later core now uses MIDENDCORECODE.
+The build driver rejects duplicate nonempty CODE segment names before
+linking; native execution must still verify changes to resource boundaries.
+
+Hat tiling tables are compact signed-byte records in six small FAR_DATA
+resources, declared fixed/read-only/shared. They must remain outside DGROUP;
+putting them back in near CONST2 can overflow the Mines application's segment.
+
+The generated applications import geos 654.0, ui 743.1, ansic 1.8 and
+watcomc 1.1 with the tested SDK. Use a compatible Ensemble system.
+
+Checks
+
+    perl tests/check-hat-tables.pl
+    perl tools/check-native-callbacks.pl
+    sh tests/run-engine-checks.sh
+    sh tests/run-allocator-check.sh
+    sh tests/run-hat-check.sh
+
+The callback check requires the just-built native objects and binl64/wdis.
+Host checks additionally require GCC. See tests/README.md and tests/NATIVE-TESTS.md
+for the test scope and native Basebox harness instructions. Native checks use
+real .geo programs and real GEOS VM-file round trips; host tests alone cannot
+validate movable-resource callbacks.
+
+Reproducibility
+
+Source, tool versions, compile flags and dependency digests are recorded above.
+GEOS file headers contain generated file metadata, so a later rebuild need not
+be byte-for-byte identical. The source/ABI and functional checks are the
+reproducibility criteria; do not claim a deterministic binary hash without
+normalizing and independently checking that metadata.

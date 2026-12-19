@@ -1,0 +1,30 @@
+Mosaic
+
+Mosaic
+
+You are given a grid of squares, which you must colour either black or white.
+Some squares contain clue numbers. Each clue tells you the number of black squares in the 3x3 region surrounding the clue - including the clue square itself.
+This game is variously known in other locations as: ArtMosaico, Count and Darken, Cuenta Y Sombrea, Fill-a-Pix, Fill-In, Komsu Karala, Magipic, Majipiku, Mosaico, Mosaik, Mozaiek, Nampre Puzzle, Nurie-Puzzle, Oekaki-Pix, Voisimage.
+Mosaic was contributed to this collection by Didi Kohen. Colour design by Michal Shomer. The implementation is loosely based on https://github.com/mordechaim/Mosaic github.com/mordechaim/Mosaic.
+
+Mosaic controls
+To play Mosaic, click the mouse in a square to change its colour. Left-clicking an empty square will turn it black, and right-clicking will turn it white. Keep clicking the same button to cycle through the three possible states for the square.
+If you hold down the mouse button and drag, you can colour multiple cells in a single action.
+You can also use the cursor keys to move around the grid. Pressing the return or space keys will turn an empty square black or white respectively (and then cycle the colours in the same way as the mouse buttons), and pressing Backspace will reset a square to empty.
+
+Mosaic parameters
+These parameters are available from the Custom... option on the Type menu.
+
+Width, Height
+
+Size of grid in squares.
+
+Aggressive generation
+
+With this option set, the game generator will try harder to eliminate unnecessary clues on the board. This slows down generation, so it's not recommended for boards larger than, say, 30x30.
+
+PC/GEOS controls
+
+The board grows with the window and fits its available area. File contains New, Open, Save, Save As, Restart, Game ID and Random Seed. Edit contains Undo, Redo and Solve. Type contains Presets, Custom and Preferences. View contains Full Screen: F11 switches between normal size and full screen, and Esc leaves full screen and closes dialogs. The keyboard controls described above also work in the puzzle view. F3 exits; F1 opens these instructions. Very large custom puzzles that this system cannot generate safely are refused with a message instead of ending the game.
+
+Copyright Simon Tatham and contributors. Distributed under the MIT licence.

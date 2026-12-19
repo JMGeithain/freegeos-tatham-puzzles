@@ -1,0 +1,43 @@
+Same Game
+
+Same Game
+
+Leeren Sie ein Raster aus farbigen Feldern, indem Sie zusammenhängende Gruppen aus mindestens zwei gleichfarbigen Feldern auswählen und entfernen. Je größer eine Gruppe ist, desto mehr Punkte erhalten Sie und desto schneller wird das Spielfeld leer.
+Sie gewinnen, wenn Sie das gesamte Raster leeren. Bleiben nur noch einzelne Felder übrig, sodass sich keine Gruppe mehr anklicken lässt, verlieren Sie.
+Nach dem Entfernen einer Gruppe fallen zuerst die darüberliegenden Felder nach unten. Danach werden leere Spalten aufgefüllt, indem die Spalten rechts davon nach links rücken.
+Same Game wurde von James Harvey zu dieser Sammlung beigetragen.
+
+Same Game: Steuerung
+
+Sie können mit der Maus oder der Tastatur spielen.
+Ein Linksklick auf eine noch nicht ausgewählte Gruppe wählt sie aus und hebt gegebenenfalls die bisherige Auswahl auf.
+Ein Linksklick auf die ausgewählte Gruppe entfernt sie. Die übrigen Felder rücken sofort nach.
+Ein Rechtsklick auf die ausgewählte Gruppe hebt ihre Auswahl auf.
+Die Pfeiltasten bewegen den Cursor durch das Raster. Mit der Leertaste oder der Eingabetaste wählen Sie die Gruppe unter dem Cursor aus. Ein erneuter Druck auf eine dieser Tasten entfernt die ausgewählte Gruppe.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfügung.
+
+Same Game: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Menü Typ.
+
+Breite, Höhe
+
+Größe des Rasters in Feldern.
+
+Anzahl der Farben
+
+Anzahl unterschiedlicher Farben im Raster. Je mehr Farben es gibt, desto seltener sind große gleichfarbige Gruppen und desto schwieriger lässt sich das Spielfeld vollständig leeren.
+
+Punktesystem
+
+Legt die genaue Punkteberechnung fest. Beim Standardsystem (n-2)^2 gibt es erst für Gruppen mit mindestens drei Feldern Punkte. Beim alternativen System (n-1)^2 bringt schon eine Zweiergruppe einen Punkt; größere Gruppen bringen im Verhältnis mehr Punkte. Dabei ist n die Anzahl der entfernten Felder.
+
+Lösbarkeit sicherstellen
+
+Diese Option ist standardmäßig aktiviert. Dann hat jedes erzeugte Raster garantiert mindestens eine Lösung.
+Wenn Sie die Option deaktivieren, garantiert der Generator keine Lösbarkeit mehr. Er sorgt aber weiterhin dafür, dass jede Farbe zu Beginn mindestens zweimal vorkommt, denn ein einzelnes Feld einer Farbe würde die Aufgabe sicher unlösbar machen. Ohne diese Option können größere zusammenhängende Farbflächen entstehen, die höhere Punktzahlen ermöglichen. Außerdem kann die Erzeugung schneller sein.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim Ändern der Fenstergröße an den verfügbaren Platz an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Veröffentlicht unter der MIT-Lizenz.

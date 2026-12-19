@@ -1,0 +1,30 @@
+Flip
+
+Flip
+
+You have a grid of squares, some light and some dark. Your aim is to light all the squares up at the same time. You can choose any square and flip its state from light to dark or dark to light, but when you do so, other squares around it change state as well.
+Each square contains a small diagram showing which other squares change when you flip it.
+
+Flip controls
+
+This game can be played with either the keyboard or the mouse.
+Left-click in a square to flip it and its associated squares, or use the cursor keys to choose a square and the space bar or Enter key to flip.
+If you use the Solve function on this game, it will mark some of the squares in red. If you click once in every square with a red mark, the game should be solved. (If you click in a square without a red mark, a red mark will appear in it to indicate that you will need to reverse that operation to reach the solution.)
+(All the actions described in common-actions are also available.)
+
+Flip parameters
+These parameters are available from the Custom... option on the Type menu.
+
+Width, Height
+
+Size of grid in squares.
+
+Shape type
+
+This control determines the shape of the region which is flipped by clicking in any given square. The default setting, Crosses, causes every square to flip itself and its four immediate neighbours (or three or two if it's at an edge or corner). The other setting, Random, causes a random shape to be chosen for every square, so the game is different every time.
+
+PC/GEOS controls
+
+The board grows with the window and fits its available area. File contains New, Open, Save, Save As, Restart, Game ID and Random Seed. Edit contains Undo, Redo and Solve. Type contains Presets, Custom and Preferences. View contains Full Screen: F11 switches between normal size and full screen, and Esc leaves full screen and closes dialogs. The keyboard controls described above also work in the puzzle view. F3 exits; F1 opens these instructions. Very large custom puzzles that this system cannot generate safely are refused with a message instead of ending the game.
+
+Copyright Simon Tatham and contributors. Distributed under the MIT licence.

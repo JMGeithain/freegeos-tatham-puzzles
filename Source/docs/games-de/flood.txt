@@ -1,0 +1,35 @@
+Flood
+
+Flood – das Gitter einfärben
+
+Das Gitter ist zufällig mit mehreren Farben gefüllt. Bei jedem Zug färben Sie das Feld links oben mit einer gewählten Farbe um. Gleichzeitig werden alle gleichfarbigen Felder umgefärbt, die über waagerechte oder senkrechte Nachbarn mit ihm verbunden sind. Dadurch wächst das zusammenhängende Gebiet links oben nach und nach.
+Ziel ist, das ganze Gitter mit möglichst wenigen Zügen einfarbig zu machen. Das Spiel berechnet mit einem eingebauten Lösungsverfahren eine Zuggrenze. Sie gewinnen, wenn Sie diese Grenze einhalten oder unterbieten.
+Ein Vorbild war das inzwischen nicht mehr erreichbare Spiel auf http://floodit.appspot.com.
+
+Bedienung
+
+Klicken Sie auf ein Feld der gewünschten Farbe. Das zusammenhängende Gebiet links oben wird in dieser Farbe gefüllt. Ein Klick auf die bereits vorhandene Farbe hat keine Wirkung und zählt nicht als Zug.
+Mit den Pfeiltasten bewegen Sie einen schwarz umrandeten Cursor über das Gitter. Die Eingabetaste verwendet die Farbe des Feldes unter dem Cursor.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfügung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Breite, Höhe
+
+Größe des Gitters in Feldern.
+
+Farben
+
+Anzahl der verwendeten Farben: mindestens 3 und höchstens 10. Bei nur zwei Farben gäbe es in jedem Zustand nur eine sinnvolle Wahl und damit keine Entscheidungen.
+
+Zusätzlich erlaubte Züge
+
+Dieser Wert erhöht die Zuggrenze und bestimmt damit die Schwierigkeit. Für jedes neue Gitter berechnet Flood eine eigene Lösung. Zu deren Zugzahl wird dieser Wert addiert. Bei 0 müssen Sie mindestens so sparsam spielen wie das eingebaute Lösungsverfahren; höhere Werte machen es leichter.
+Das Lösungsverfahren findet nicht unbedingt die kürzeste Lösung, kommt ihr aber meist nahe. Eine besondere Herausforderung ist, bei 0 zusätzlichen Zügen die vorgegebene Grenze noch zu unterbieten.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld wächst mit dem Fenster und passt sich der verfügbaren Fläche an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

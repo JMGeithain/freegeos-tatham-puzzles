@@ -1,0 +1,329 @@
+Black Box	5x5, 3 balls	w5h5m3M3	peak=7516 maxblock=3072 blocks=18 time=0.00
+Black Box	8x8, 5 balls	w8h8m5M5	peak=9948 maxblock=3072 blocks=18 time=0.00
+Black Box	8x8, 3-6 balls	w8h8m3M6	peak=9952 maxblock=3072 blocks=18 time=0.00
+Black Box	10x10, 5 balls	w10h10m5M5	peak=11964 maxblock=3072 blocks=18 time=0.00
+Black Box	10x10, 4-10 balls	w10h10m4M10	peak=11960 maxblock=3072 blocks=18 time=0.00
+Bridges	7x7 easy	7x7i30e10m2d0	peak=11745 maxblock=3072 blocks=31 time=0.00
+Bridges	7x7 medium	7x7i30e10m2d1	peak=11745 maxblock=3072 blocks=31 time=0.00
+Bridges	7x7 hard	7x7i30e10m2d2	peak=11969 maxblock=3072 blocks=31 time=0.00
+Bridges	10x10 easy	10x10i30e10m2d0	peak=19184 maxblock=3360 blocks=31 time=0.00
+Bridges	10x10 medium	10x10i30e10m2d1	peak=18734 maxblock=3360 blocks=31 time=0.02
+Bridges	10x10 hard	10x10i30e10m2d2	peak=18176 maxblock=3360 blocks=31 time=0.00
+Bridges	15x15 easy	15x15i30e10m2d0	peak=34976 maxblock=6944 blocks=31 time=0.00
+Bridges	15x15 medium	15x15i30e10m2d1	peak=34938 maxblock=6944 blocks=31 time=0.00
+Bridges	15x15 hard	15x15i30e10m2d2	peak=33050 maxblock=6944 blocks=31 time=0.01
+Cube	Cube	c4x4	peak=6285 maxblock=3072 blocks=14 time=0.00
+Cube	Tetrahedron	t1x2	peak=6024 maxblock=3072 blocks=14 time=0.00
+Cube	Octahedron	o2x2	peak=6967 maxblock=3072 blocks=14 time=0.00
+Cube	Icosahedron	i3x3	peak=9550 maxblock=4536 blocks=14 time=0.00
+Dominosa	Order 3, Trivial	3dt	peak=6706 maxblock=3224 blocks=21 time=0.00
+Dominosa	Order 4, Trivial	4dt	peak=10002 maxblock=5096 blocks=21 time=0.00
+Dominosa	Order 5, Trivial	5dt	peak=14002 maxblock=7384 blocks=21 time=0.00
+Dominosa	Order 6, Trivial	6dt	peak=18706 maxblock=10088 blocks=21 time=0.00
+Dominosa	Order 4, Basic	4db	peak=10002 maxblock=5096 blocks=21 time=0.01
+Dominosa	Order 5, Basic	5db	peak=14002 maxblock=7384 blocks=21 time=0.00
+Dominosa	Order 6, Basic	6db	peak=18706 maxblock=10088 blocks=21 time=0.01
+Dominosa	Order 7, Basic	7db	peak=24114 maxblock=13208 blocks=21 time=0.00
+Dominosa	Order 8, Basic	8db	peak=30226 maxblock=16744 blocks=21 time=0.01
+Dominosa	Order 9, Basic	9db	peak=37042 maxblock=20696 blocks=21 time=0.07
+Dominosa	Order 6, Hard	6dh	peak=19378 maxblock=10088 blocks=21 time=0.02
+Dominosa	Order 6, Extreme	6de	peak=20783 maxblock=10088 blocks=21 time=0.10
+Fifteen	4x4	4x4	peak=5053 maxblock=3072 blocks=16 time=0.00
+Filling	9x7	9x7	peak=7589 maxblock=3072 blocks=20 time=0.00
+Filling	13x9	13x9	peak=10061 maxblock=3072 blocks=20 time=0.06
+Filling	17x13	17x13	peak=14805 maxblock=3072 blocks=20 time=0.14
+Flip	3x3 Crosses	3x3c	peak=4942 maxblock=3072 blocks=18 time=0.00
+Flip	4x4 Crosses	4x4c	peak=5369 maxblock=3072 blocks=18 time=0.00
+Flip	5x5 Crosses	5x5c	peak=6293 maxblock=3072 blocks=18 time=0.00
+Flip	3x3 Random	3x3r	peak=6766 maxblock=3072 blocks=94 time=0.00
+Flip	4x4 Random	4x4r	peak=20704 maxblock=3072 blocks=500 time=0.00
+Flip	5x5 Random	5x5r	peak=34914 maxblock=3072 blocks=850 time=0.00
+Flood	12x12 Easy	12x12c6m5	peak=8165 maxblock=3072 blocks=18 time=0.08
+Flood	12x12 Medium	12x12c6m2	peak=8165 maxblock=3072 blocks=18 time=0.07
+Flood	12x12 Hard	12x12c6m0	peak=8165 maxblock=3072 blocks=18 time=0.03
+Flood	16x16 Medium	16x16c6m2	peak=10853 maxblock=3072 blocks=18 time=0.11
+Flood	16x16 Hard	16x16c6m0	peak=10853 maxblock=3072 blocks=18 time=0.16
+Flood	12x12, 3 colours	12x12c3m0	peak=8165 maxblock=3072 blocks=18 time=0.00
+Flood	12x12, 4 colours	12x12c4m0	peak=8165 maxblock=3072 blocks=18 time=0.01
+Galaxies	7x7 Normal	7x7dn	peak=21397 maxblock=6300 blocks=22 time=0.00
+Galaxies	7x7 Unreasonable	7x7du	peak=36056 maxblock=6300 blocks=22 time=0.01
+Galaxies	10x10 Normal	10x10dn	peak=38212 maxblock=12348 blocks=22 time=0.00
+Galaxies	10x10 Unreasonable	10x10du	peak=66372 maxblock=12348 blocks=22 time=0.00
+Galaxies	15x15 Normal	15x15dn	peak=82552 maxblock=26908 blocks=22 time=0.01
+Galaxies	15x15 Unreasonable	15x15du	peak=324488 maxblock=26908 blocks=22 time=0.10
+Guess	Standard	c6p4g10Bm	peak=7148 maxblock=3072 blocks=124 time=0.00
+Guess	Super	c8p5g12Bm	peak=7889 maxblock=3072 blocks=142 time=0.00
+Inertia	10x8	10x8	peak=18344 maxblock=3328 blocks=18 time=0.00
+Inertia	15x12	15x12	peak=34304 maxblock=7552 blocks=18 time=0.00
+Inertia	20x16	20x16	peak=59846 maxblock=14208 blocks=18 time=0.00
+Keen	4x4 Easy	4de	peak=5631 maxblock=3072 blocks=28 time=0.00
+Keen	5x5 Easy	5de	peak=5993 maxblock=3072 blocks=28 time=0.00
+Keen	5x5 Easy, multiplication only	5dem	peak=5996 maxblock=3072 blocks=28 time=0.00
+Keen	6x6 Easy	6de	peak=6425 maxblock=3072 blocks=28 time=0.00
+Keen	6x6 Normal	6dn	peak=6431 maxblock=3072 blocks=28 time=0.00
+Keen	6x6 Normal, multiplication only	6dnm	peak=6435 maxblock=3072 blocks=28 time=0.09
+Keen	6x6 Hard	6dh	peak=6428 maxblock=3072 blocks=28 time=0.00
+Keen	6x6 Extreme	6dx	peak=6428 maxblock=3072 blocks=28 time=0.01
+Keen	6x6 Unreasonable	6du	peak=6420 maxblock=3072 blocks=28 time=0.00
+Keen	9x9 Normal	9dn	peak=8486 maxblock=3240 blocks=28 time=0.09
+Light Up	7x7 easy	7x7b20s4d0	peak=5959 maxblock=3072 blocks=18 time=0.00
+Light Up	7x7 tricky	7x7b20s4d1	peak=5959 maxblock=3072 blocks=18 time=0.00
+Light Up	7x7 hard	7x7b20s4d2	peak=6303 maxblock=3072 blocks=18 time=0.08
+Light Up	10x10 easy	10x10b20s2d0	peak=7030 maxblock=3072 blocks=18 time=0.00
+Light Up	10x10 tricky	10x10b20s2d1	peak=7046 maxblock=3072 blocks=18 time=0.01
+Light Up	10x10 hard	10x10b20s2d2	peak=12174 maxblock=3072 blocks=18 time=0.10
+Light Up	14x14 easy	14x14b20s2d0	peak=9560 maxblock=3072 blocks=18 time=0.01
+Light Up	14x14 tricky	14x14b20s2d1	peak=9561 maxblock=3072 blocks=18 time=0.11
+Light Up	14x14 hard	14x14b20s2d2	peak=12984 maxblock=3072 blocks=18 time=0.29
+Loopy	7x7 Squares - Easy	7x7t0de	peak=28871 maxblock=3072 blocks=479 time=0.00
+Loopy	10x10 Squares - Easy	10x10t0de	peak=50426 maxblock=3072 blocks=911 time=0.01
+Loopy	7x7 Squares - Normal	7x7t0dn	peak=28870 maxblock=3072 blocks=479 time=0.00
+Loopy	10x10 Squares - Normal	10x10t0dn	peak=50426 maxblock=3072 blocks=911 time=0.01
+Loopy	7x7 Squares - Hard	7x7t0dh	peak=28873 maxblock=3072 blocks=479 time=0.05
+Loopy	10x10 Squares - Hard	10x10t0dh	peak=50425 maxblock=3072 blocks=911 time=0.04
+Loopy	10x12 Triangular - Hard	12x10t1dh	peak=88951 maxblock=4000 blocks=1619 time=0.30
+Loopy	7x7 Snub-Square - Hard	7x7t3dh	peak=56548 maxblock=3072 blocks=1007 time=0.07
+Loopy	9x9 Cairo - Hard	9x9t4dh	peak=87633 maxblock=3904 blocks=1635 time=0.14
+Loopy	5x5 Kites - Hard	5x5t7dh	peak=76271 maxblock=3904 blocks=1383 time=0.15
+Loopy	10x10 Penrose (kite/dart) - Hard	10x10t11dh	peak=39007 maxblock=24964 blocks=575 time=0.02
+Loopy	10x10 Penrose (rhombs) - Hard	10x10t12dh	peak=42706 maxblock=28224 blocks=543 time=0.01
+Loopy	10x10 Honeycomb - Hard	10x10t2dh	peak=74471 maxblock=3904 blocks=1387 time=0.09
+Loopy	4x5 Great-Hexagonal - Hard	5x4t5dh	peak=47554 maxblock=3072 blocks=855 time=0.10
+Loopy	4x5 Kagome - Hard	5x4t14dh	peak=34204 maxblock=3072 blocks=567 time=0.01
+Loopy	7x7 Octagonal - Hard	7x7t6dh	peak=68568 maxblock=3904 blocks=1263 time=0.21
+Loopy	5x5 Floret - Hard	5x5t8dh	peak=83487 maxblock=3904 blocks=1555 time=0.10
+Loopy	4x5 Dodecagonal - Hard	5x4t9dh	peak=46058 maxblock=3072 blocks=819 time=0.07
+Loopy	4x5 Great-Dodecagonal - Hard	5x4t10dh	peak=71638 maxblock=3904 blocks=1335 time=0.32
+Loopy	3x5 Great-Great-Dodecagonal - Hard	5x3t13dh	peak=75943 maxblock=3904 blocks=1423 time=0.29
+Loopy	4x5 Compass-Dodecagonal - Hard	5x4t15dh	peak=57532 maxblock=3072 blocks=1059 time=0.03
+Loopy	10x10 Hats - Hard	10x10t16dh	peak=686847 maxblock=652864 blocks=1867 time=0.17
+Loopy	10x10 Spectres - Hard	10x10t17dh	peak=644647 maxblock=611524 blocks=1807 time=0.19
+Magnets	6x5 Easy	6x5de	peak=6406 maxblock=3072 blocks=27 time=0.00
+Magnets	6x5 Tricky	6x5dt	peak=6406 maxblock=3072 blocks=27 time=0.00
+Magnets	6x5 Tricky, strip clues	6x5dtS	peak=6406 maxblock=3072 blocks=27 time=0.00
+Magnets	8x7 Easy	8x7de	peak=7614 maxblock=3072 blocks=27 time=0.00
+Magnets	8x7 Tricky	8x7dt	peak=7614 maxblock=3072 blocks=27 time=0.00
+Magnets	8x7 Tricky, strip clues	8x7dtS	peak=7614 maxblock=3072 blocks=27 time=0.00
+Magnets	10x9 Tricky	10x9dt	peak=9142 maxblock=3072 blocks=27 time=0.01
+Magnets	10x9 Tricky, strip clues	10x9dtS	peak=9142 maxblock=3072 blocks=27 time=0.01
+Map	20x15, 30 regions, Easy	20x15n30de	peak=20544 maxblock=4800 blocks=28 time=0.00
+Map	20x15, 30 regions, Normal	20x15n30dn	peak=20544 maxblock=4800 blocks=28 time=0.00
+Map	20x15, 30 regions, Hard	20x15n30dh	peak=20544 maxblock=4800 blocks=28 time=0.01
+Map	20x15, 30 regions, Unreasonable	20x15n30du	peak=20512 maxblock=4800 blocks=28 time=0.06
+Map	30x25, 75 regions, Normal	30x25n75dn	peak=57700 maxblock=22500 blocks=28 time=0.00
+Map	30x25, 75 regions, Hard	30x25n75dh	peak=57844 maxblock=22500 blocks=28 time=0.01
+Mines	9x9, 10 mines, Squares	9x9n10	peak=46782 maxblock=3072 blocks=837 time=0.00
+Mines	9x9, 35 mines, Squares	9x9n35	peak=46782 maxblock=3072 blocks=837 time=0.00
+Mines	16x16, 40 mines, Squares	16x16n40	peak=129009 maxblock=8192 blocks=2468 time=0.00
+Mines	16x16, 99 mines, Squares	16x16n99	peak=133016 maxblock=8192 blocks=2468 time=0.02
+Mines	30x16, 99 mines, Squares	30x16n99	peak=239320 maxblock=15360 blocks=4540 time=0.01
+Mines	30x16, 170 mines, Squares	30x16n170	peak=239352 maxblock=15360 blocks=4540 time=0.06
+Mines	9x9, 25% mines, Squares wrapping	9x9t1p25	peak=46782 maxblock=3072 blocks=837 time=0.00
+Mines	10x10, 20% mines, Honeycomb	10x10t2p20	peak=76354 maxblock=3904 blocks=1492 time=0.01
+Mines	8x8, 25% mines, Honeycomb wrapping	8x8t3p25	peak=53145 maxblock=3072 blocks=992 time=0.01
+Mines	7x7, 35% mines, Triangular	7x7t5p35	peak=48615 maxblock=4944 blocks=812 time=0.00
+Mines	10x10, 35% mines, Triangular	10x10t5p35	peak=92354 maxblock=10080 blocks=1587 time=0.00
+Mines	5x6, 35% mines, Triangular wrapping	5x6t6p35	peak=30584 maxblock=3072 blocks=500 time=0.00
+Mines	9x9, 15% mines, Octagonal	9x9t4p15	peak=64414 maxblock=3456 blocks=1237 time=0.01
+Mines	5x5, 30% mines, Snub-Square	5x5t7p30	peak=36106 maxblock=3120 blocks=597 time=0.00
+Mines	7x7, 20% mines, Cairo	7x7t8p20	peak=58142 maxblock=3072 blocks=1084 time=0.00
+Mines	4x4, 15% mines, Kites	4x4t9p15	peak=55881 maxblock=3456 blocks=1020 time=0.00
+Mines	5x4, 25% mines, Great Hexagonal	5x4t10p25	peak=53135 maxblock=4176 blocks=947 time=0.00
+Mines	5x4, 25% mines, Kagome	5x4t11p25	peak=38256 maxblock=3072 blocks=630 time=0.00
+Mines	4x4, 20% mines, Floret	4x4t12p20	peak=60854 maxblock=4032 blocks=1128 time=0.05
+Mines	5x4, 25% mines, Great-Dodecagonal	5x4t14p25	peak=75791 maxblock=4608 blocks=1427 time=0.03
+Mines	3x2, 30% mines, Great-Great-Dodecagonal	3x2t15p30	peak=31745 maxblock=3072 blocks=547 time=0.01
+Mines	9x9, 25% mines, Penrose Rhombs	9x9t17p25	peak=31622 maxblock=17424 blocks=512 time=0.00
+Mines	10x10, 25% mines, Penrose Kite/Dart	10x10t19p25	peak=39217 maxblock=24964 blocks=641 time=0.00
+Mines	10x10, 35% mines, Hats	10x10t18p35	peak=687054 maxblock=652864 blocks=1929 time=0.27
+Mines	10x10, 35% mines, Spectres	10x10t20p35	peak=644854 maxblock=611524 blocks=1867 time=0.29
+Mines	16x16, 15% mines, Octagonal	16x16t4p15	peak=179113 maxblock=8400 blocks=3616 time=0.10
+Mines	30x16, 20% mines, Octagonal	30x16t4p20	peak=334312 maxblock=15424 blocks=6640 time=0.14
+Mines	30x16, 30% mines, Octagonal	30x16t4p30	peak=335576 maxblock=15424 blocks=6640 time=0.66
+Mines	7x7, 30% mines, Snub-Square	7x7t7p30	peak=66079 maxblock=6384 blocks=1145 time=0.00
+Mines	9x9, 20% mines, Cairo	9x9t8p20	peak=91997 maxblock=4608 blocks=1784 time=0.01
+Mines	9x7, 10% mines, Kites	9x7t9p10	peak=196966 maxblock=13608 blocks=3686 time=0.01
+Mines	9x5, 20% mines, Great Hexagonal	9x5t10p20	peak=119083 maxblock=10416 blocks=2197 time=0.01
+Mines	7x6, 15% mines, Kagome	7x6t11p15	peak=69264 maxblock=5952 blocks=1256 time=0.00
+Mines	5x5, 15% mines, Floret	5x5t12p15	peak=88922 maxblock=4896 blocks=1692 time=0.01
+Mines	7x6, 30% mines, Great-Dodecagonal	7x6t14p30	peak=157257 maxblock=9744 blocks=3063 time=0.11
+Mines	5x3, 20% mines, Great-Great-Dodecagonal	5x3t15p20	peak=81781 maxblock=5232 blocks=1537 time=0.08
+Mines	16x16, 20% mines, Penrose Rhombs	16x16t17p20	peak=192322 maxblock=161604 blocks=1651 time=0.01
+Mines	16x16, 20% mines, Penrose Kite/Dart	16x16t19p20	peak=217538 maxblock=184900 blocks=1813 time=0.01
+Mines	16x16, 35% mines, Hats	16x16t18p35	peak=4955225 maxblock=4866436 blocks=5220 time=0.89
+Mines	16x16, 35% mines, Spectres	16x16t20p35	peak=4332814 maxblock=4251844 blocks=4877 time=0.67
+Mosaic	Size: 3x3	3x3	peak=4918 maxblock=3072 blocks=18 time=0.00
+Mosaic	Size: 5x5	5x5	peak=5062 maxblock=3072 blocks=18 time=0.00
+Mosaic	Size: 10x10	10x10	peak=5839 maxblock=3072 blocks=18 time=0.00
+Mosaic	Size: 15x15	15x15	peak=9608 maxblock=3072 blocks=18 time=0.01
+Mosaic	Size: 25x25	25x25	peak=27352 maxblock=5000 blocks=18 time=0.20
+Mosaic	Size: 50x50	50x50h0	peak=87982 maxblock=20000 blocks=18 time=0.01
+Net	5x5	5x5	peak=6408 maxblock=3072 blocks=21 time=0.00
+Net	7x7	7x7	peak=7615 maxblock=3072 blocks=21 time=0.00
+Net	9x9	9x9	peak=8774 maxblock=3072 blocks=21 time=0.00
+Net	11x11	11x11	peak=10717 maxblock=3388 blocks=21 time=0.00
+Net	13x11	13x11	peak=12041 maxblock=4004 blocks=21 time=0.00
+Net	5x5 wrapping	5x5w	peak=6314 maxblock=3072 blocks=21 time=0.00
+Net	7x7 wrapping	7x7w	peak=7595 maxblock=3072 blocks=21 time=0.00
+Net	9x9 wrapping	9x9w	peak=9037 maxblock=3072 blocks=21 time=0.00
+Net	11x11 wrapping	11x11w	peak=11324 maxblock=3388 blocks=21 time=0.00
+Net	13x11 wrapping	13x11w	peak=12998 maxblock=4004 blocks=21 time=0.00
+Netslide	3x3 easy	3x3b1	peak=4915 maxblock=3072 blocks=19 time=0.00
+Netslide	3x3 medium	3x3	peak=4915 maxblock=3072 blocks=19 time=0.00
+Netslide	3x3 hard	3x3w	peak=4915 maxblock=3072 blocks=19 time=0.00
+Netslide	4x4 easy	4x4b1	peak=4964 maxblock=3072 blocks=19 time=0.00
+Netslide	4x4 medium	4x4	peak=4964 maxblock=3072 blocks=19 time=0.00
+Netslide	4x4 hard	4x4w	peak=4964 maxblock=3072 blocks=19 time=0.00
+Netslide	5x5 easy	5x5b1	peak=5027 maxblock=3072 blocks=19 time=0.00
+Netslide	5x5 medium	5x5	peak=5027 maxblock=3072 blocks=19 time=0.00
+Netslide	5x5 hard	5x5w	peak=5027 maxblock=3072 blocks=19 time=0.00
+Palisade	5 x 5, regions of size 5	5x5n5	peak=5093 maxblock=3072 blocks=18 time=0.00
+Palisade	8 x 6, regions of size 6	8x6n6	peak=5176 maxblock=3072 blocks=18 time=0.01
+Palisade	10 x 8, regions of size 8	10x8n8	peak=5286 maxblock=3072 blocks=18 time=0.07
+Palisade	15 x 12, regions of size 10	15x12n10	peak=8791 maxblock=3072 blocks=18 time=0.51
+Pattern	10x10	10x10	peak=6416 maxblock=3072 blocks=23 time=0.00
+Pattern	15x15	15x15	peak=8349 maxblock=3072 blocks=23 time=0.00
+Pattern	20x20	20x20	peak=10973 maxblock=3200 blocks=23 time=0.00
+Pattern	25x25	25x25	peak=14386 maxblock=5000 blocks=23 time=0.00
+Pattern	30x30	30x30	peak=18504 maxblock=7200 blocks=23 time=0.00
+Pearl	6x6 Easy	6x6de	peak=16087 maxblock=3072 blocks=25 time=0.00
+Pearl	6x6 Tricky	6x6dt	peak=16167 maxblock=3072 blocks=25 time=0.02
+Pearl	8x8 Easy	8x8de	peak=26727 maxblock=3072 blocks=25 time=0.07
+Pearl	8x8 Tricky	8x8dt	peak=26727 maxblock=3072 blocks=25 time=0.13
+Pearl	10x10 Easy	10x10de	peak=41663 maxblock=4000 blocks=25 time=4.27
+Pearl	10x10 Tricky	10x10dt	peak=41263 maxblock=4000 blocks=25 time=0.12
+Pearl	12x8 Easy	12x8de	peak=39755 maxblock=3840 blocks=25 time=0.27
+Pearl	12x8 Tricky	12x8dt	peak=39755 maxblock=3840 blocks=25 time=0.50
+Pegs	Cross 5x7	5x7cross	peak=4943 maxblock=3072 blocks=13 time=0.00
+Pegs	Cross 7x7	7x7cross	peak=4985 maxblock=3072 blocks=13 time=0.00
+Pegs	Cross 5x9	5x9cross	peak=4973 maxblock=3072 blocks=13 time=0.00
+Pegs	Cross 7x9	7x9cross	peak=5027 maxblock=3072 blocks=13 time=0.00
+Pegs	Cross 9x9	9x9cross	peak=5081 maxblock=3072 blocks=13 time=0.00
+Pegs	Octagon	7x7octagon	peak=4985 maxblock=3072 blocks=13 time=0.00
+Pegs	Random 5x5	5x5random	peak=4913 maxblock=3072 blocks=13 time=0.00
+Pegs	Random 7x7	7x7random	peak=4985 maxblock=3072 blocks=13 time=0.00
+Pegs	Random 9x9	9x9random	peak=5081 maxblock=3072 blocks=13 time=0.00
+Range	9 x 6	9x6	peak=5738 maxblock=3072 blocks=16 time=0.00
+Range	12 x 8	12x8	peak=6637 maxblock=3072 blocks=16 time=0.00
+Range	13 x 9	13x9	peak=7175 maxblock=3072 blocks=16 time=0.00
+Range	16 x 11	16x11	peak=8435 maxblock=3072 blocks=16 time=0.01
+Rectangles	7x7	7x7	peak=18864 maxblock=3332 blocks=23 time=0.00
+Rectangles	9x9	9x9	peak=31908 maxblock=7980 blocks=23 time=0.00
+Rectangles	11x11	11x11	peak=74268 maxblock=28728 blocks=23 time=0.00
+Rectangles	13x13	13x13	peak=150740 maxblock=65592 blocks=23 time=0.00
+Rectangles	15x15	15x15	peak=241644 maxblock=98772 blocks=23 time=0.01
+Rectangles	17x17	17x17	peak=250620 maxblock=98772 blocks=23 time=0.05
+Rectangles	19x19	19x19	peak=365228 maxblock=148536 blocks=23 time=0.01
+Same Game	5x5, 3 colours	5x5c3s2	peak=5204 maxblock=3072 blocks=14 time=0.00
+Same Game	10x5, 3 colours	10x5c3s2	peak=5554 maxblock=3072 blocks=14 time=0.00
+Same Game	15x10, 3 colours	15x10c3s2	peak=6954 maxblock=3072 blocks=14 time=0.13
+Same Game	15x10, 4 colours	15x10c4s2	peak=6954 maxblock=3072 blocks=14 time=0.00
+Same Game	20x15, 4 colours	20x15c4s2	peak=9054 maxblock=3072 blocks=14 time=0.00
+Signpost	4x4	4x4c	peak=6973 maxblock=3072 blocks=32 time=0.00
+Signpost	4x4, free ends	4x4	peak=6973 maxblock=3072 blocks=32 time=0.00
+Signpost	5x5	5x5c	peak=8103 maxblock=3072 blocks=32 time=0.00
+Signpost	5x5, free ends	5x5	peak=8102 maxblock=3072 blocks=32 time=0.00
+Signpost	6x6	6x6c	peak=9486 maxblock=3072 blocks=32 time=0.00
+Signpost	7x7	7x7c	peak=11111 maxblock=3072 blocks=32 time=0.00
+Singles	5x5 Easy	5x5de	peak=6363 maxblock=3072 blocks=18 time=0.00
+Singles	5x5 Tricky	5x5dk	peak=6363 maxblock=3072 blocks=18 time=0.00
+Singles	6x6 Easy	6x6de	peak=7790 maxblock=3072 blocks=18 time=0.00
+Singles	6x6 Tricky	6x6dk	peak=6062 maxblock=3072 blocks=18 time=0.00
+Singles	8x8 Easy	8x8de	peak=8490 maxblock=3072 blocks=18 time=0.00
+Singles	8x8 Tricky	8x8dk	peak=10794 maxblock=3072 blocks=18 time=0.00
+Singles	10x10 Easy	10x10de	peak=11694 maxblock=3072 blocks=18 time=0.06
+Singles	10x10 Tricky	10x10dk	peak=11694 maxblock=3072 blocks=18 time=0.00
+Singles	12x12 Easy	12x12de	peak=17402 maxblock=6096 blocks=18 time=0.10
+Singles	12x12 Tricky	12x12dk	peak=17402 maxblock=6096 blocks=18 time=0.01
+Sixteen	3x3	3x3	peak=4920 maxblock=3072 blocks=16 time=0.00
+Sixteen	4x3	4x3	peak=4953 maxblock=3072 blocks=16 time=0.00
+Sixteen	4x4	4x4	peak=4997 maxblock=3072 blocks=16 time=0.00
+Sixteen	5x4	5x4	peak=5041 maxblock=3072 blocks=16 time=0.00
+Sixteen	5x5	5x5	peak=5096 maxblock=3072 blocks=16 time=0.00
+Slant	5x5 Easy	5x5de	peak=7293 maxblock=3072 blocks=23 time=0.00
+Slant	5x5 Hard	5x5dh	peak=7289 maxblock=3072 blocks=23 time=0.00
+Slant	8x8 Easy	8x8de	peak=10292 maxblock=3072 blocks=23 time=0.00
+Slant	8x8 Hard	8x8dh	peak=10289 maxblock=3072 blocks=23 time=0.00
+Slant	12x10 Easy	12x10de	peak=14286 maxblock=4004 blocks=23 time=0.00
+Slant	12x10 Hard	12x10dh	peak=14290 maxblock=4004 blocks=23 time=0.02
+Solo	2x2 Trivial	2x2	peak=5676 maxblock=3072 blocks=29 time=0.00
+Solo	2x3 Basic	2x3db	peak=6705 maxblock=3072 blocks=29 time=0.00
+Solo	3x3 Trivial	3x3	peak=9684 maxblock=3072 blocks=29 time=0.00
+Solo	3x3 Basic	3x3db	peak=9682 maxblock=3072 blocks=29 time=0.00
+Solo	3x3 Basic X	3x3xdb	peak=9668 maxblock=3072 blocks=29 time=0.00
+Solo	3x3 Intermediate	3x3di	peak=9678 maxblock=3072 blocks=29 time=0.06
+Solo	3x3 Advanced	3x3da	peak=9680 maxblock=3072 blocks=29 time=0.23
+Solo	3x3 Advanced X	3x3xda	peak=9668 maxblock=3072 blocks=29 time=0.01
+Solo	3x3 Extreme	3x3de	peak=9674 maxblock=3072 blocks=29 time=0.06
+Solo	3x3 Unreasonable	3x3du	peak=64698 maxblock=3072 blocks=29 time=0.09
+Solo	3x3 Killer	3x3ka	peak=20476 maxblock=10952 blocks=36 time=0.00
+Solo	9 Jigsaw Basic	9jdb	peak=9728 maxblock=3072 blocks=29 time=0.01
+Solo	9 Jigsaw Basic X	9jxdb	peak=9725 maxblock=3072 blocks=29 time=0.82
+Solo	9 Jigsaw Advanced	9jda	peak=9724 maxblock=3072 blocks=29 time=0.08
+Solo	3x4 Basic	3x4db	peak=14770 maxblock=3456 blocks=29 time=0.01
+Solo	4x4 Basic	4x4db	peak=25586 maxblock=6144 blocks=29 time=0.10
+Tents	8x8 Easy	8x8de	peak=5987 maxblock=3072 blocks=20 time=0.00
+Tents	8x8 Tricky	8x8dt	peak=5987 maxblock=3072 blocks=20 time=0.00
+Tents	10x10 Easy	10x10de	peak=6699 maxblock=3072 blocks=20 time=0.00
+Tents	10x10 Tricky	10x10dt	peak=6699 maxblock=3072 blocks=20 time=0.00
+Tents	15x15 Easy	15x15de	peak=9082 maxblock=3072 blocks=20 time=0.00
+Tents	15x15 Tricky	15x15dt	peak=9088 maxblock=3072 blocks=20 time=0.00
+Towers	4x4 Easy	4de	peak=6735 maxblock=3072 blocks=26 time=0.00
+Towers	5x5 Easy	5de	peak=7359 maxblock=3072 blocks=26 time=0.00
+Towers	5x5 Hard	5dh	peak=7344 maxblock=3072 blocks=26 time=0.00
+Towers	6x6 Easy	6de	peak=8093 maxblock=3072 blocks=26 time=0.00
+Towers	6x6 Hard	6dh	peak=8069 maxblock=3072 blocks=26 time=0.01
+Towers	6x6 Extreme	6dx	peak=8072 maxblock=3072 blocks=26 time=0.08
+Towers	6x6 Unreasonable	6du	peak=8072 maxblock=3072 blocks=26 time=0.20
+Train Tracks	8x8 Easy	8x8de	peak=11655 maxblock=3072 blocks=22 time=0.00
+Train Tracks	8x8 Tricky	8x8dt	peak=11685 maxblock=3072 blocks=22 time=0.00
+Train Tracks	10x8 Easy	10x8de	peak=13407 maxblock=3200 blocks=22 time=0.00
+Train Tracks	10x8 Tricky	10x8dt	peak=13329 maxblock=3200 blocks=22 time=0.00
+Train Tracks	10x10 Easy	10x10de	peak=15519 maxblock=4000 blocks=22 time=0.00
+Train Tracks	10x10 Tricky	10x10dt	peak=15579 maxblock=4000 blocks=22 time=0.00
+Train Tracks	10x10 Hard	10x10dh	peak=15501 maxblock=4000 blocks=22 time=0.01
+Train Tracks	15x10 Easy	15x10de	peak=20944 maxblock=6000 blocks=22 time=0.01
+Train Tracks	15x10 Tricky	15x10dt	peak=21000 maxblock=6000 blocks=22 time=0.07
+Train Tracks	15x15 Easy	15x15de	peak=29252 maxblock=9000 blocks=22 time=0.01
+Train Tracks	15x15 Tricky	15x15dt	peak=29532 maxblock=9000 blocks=22 time=0.09
+Train Tracks	15x15 Hard	15x15dh	peak=29467 maxblock=9000 blocks=22 time=0.83
+Twiddle	3x3 rows only	3x3n2r	peak=4940 maxblock=3072 blocks=16 time=0.00
+Twiddle	3x3 normal	3x3n2	peak=4940 maxblock=3072 blocks=16 time=0.00
+Twiddle	3x3 orientable	3x3n2o	peak=4940 maxblock=3072 blocks=16 time=0.00
+Twiddle	4x4 normal	4x4n2	peak=5017 maxblock=3072 blocks=16 time=0.00
+Twiddle	4x4 orientable	4x4n2o	peak=5017 maxblock=3072 blocks=16 time=0.00
+Twiddle	4x4, rotating 3x3 blocks	4x4n3	peak=5017 maxblock=3072 blocks=16 time=0.00
+Twiddle	5x5, rotating 3x3 blocks	5x5n3	peak=5116 maxblock=3072 blocks=16 time=0.00
+Twiddle	6x6, rotating 4x4 blocks	6x6n4	peak=5247 maxblock=3072 blocks=16 time=0.00
+Undead	4x4 Easy	4x4de	peak=9762 maxblock=3072 blocks=58 time=0.00
+Undead	4x4 Normal	4x4dn	peak=9762 maxblock=3072 blocks=58 time=0.00
+Undead	4x4 Tricky	4x4dt	peak=9773 maxblock=3072 blocks=58 time=0.00
+Undead	5x5 Easy	5x5de	peak=12484 maxblock=3072 blocks=64 time=0.00
+Undead	5x5 Normal	5x5dn	peak=12589 maxblock=3072 blocks=64 time=0.06
+Undead	5x5 Tricky	5x5dt	peak=12513 maxblock=3072 blocks=64 time=0.00
+Undead	7x7 Easy	7x7de	peak=21138 maxblock=3072 blocks=76 time=0.00
+Undead	7x7 Normal	7x7dn	peak=21406 maxblock=3072 blocks=76 time=0.00
+Unequal	Unequal: 4x4 Easy	4de	peak=5475 maxblock=3072 blocks=23 time=0.00
+Unequal	Unequal: 5x5 Easy	5de	peak=5841 maxblock=3072 blocks=23 time=0.00
+Unequal	Unequal: 5x5 Tricky	5dk	peak=5842 maxblock=3072 blocks=23 time=0.01
+Unequal	Adjacent: 5x5 Tricky	5adk	peak=6154 maxblock=3072 blocks=37 time=0.00
+Unequal	Unequal: 5x5 Extreme	5dx	peak=5839 maxblock=3072 blocks=23 time=0.00
+Unequal	Unequal: 6x6 Easy	6de	peak=6337 maxblock=3072 blocks=23 time=0.00
+Unequal	Unequal: 6x6 Tricky	6dk	peak=6333 maxblock=3072 blocks=23 time=0.00
+Unequal	Adjacent: 6x6 Tricky	6adk	peak=6704 maxblock=3072 blocks=37 time=0.00
+Unequal	Unequal: 6x6 Extreme	6dx	peak=6337 maxblock=3072 blocks=23 time=0.00
+Unequal	Unequal: 7x7 Tricky	7dk	peak=7060 maxblock=3072 blocks=23 time=0.01
+Unequal	Adjacent: 7x7 Tricky	7adk	peak=8140 maxblock=3072 blocks=61 time=0.00
+Unequal	Unequal: 7x7 Extreme	7dx	peak=7059 maxblock=3072 blocks=23 time=0.07
+Unruly	8x8 Trivial	8x8dt	peak=5716 maxblock=3072 blocks=20 time=0.00
+Unruly	8x8 Easy	8x8de	peak=5716 maxblock=3072 blocks=20 time=0.00
+Unruly	8x8 Normal	8x8dn	peak=5716 maxblock=3072 blocks=20 time=0.00
+Unruly	10x10 Easy	10x10de	peak=6224 maxblock=3072 blocks=20 time=0.00
+Unruly	10x10 Normal	10x10dn	peak=6224 maxblock=3072 blocks=20 time=0.00
+Unruly	14x14 Easy	14x14de	peak=7552 maxblock=3072 blocks=20 time=0.01
+Unruly	14x14 Normal	14x14dn	peak=7552 maxblock=3072 blocks=20 time=0.01
+Untangle	6 points	6	peak=6261 maxblock=3072 blocks=40 time=0.00
+Untangle	10 points	10	peak=7161 maxblock=3072 blocks=52 time=0.00
+Untangle	15 points	15	peak=8312 maxblock=3072 blocks=67 time=0.00
+Untangle	20 points	20	peak=9263 maxblock=3072 blocks=78 time=0.00
+Untangle	25 points	25	peak=10857 maxblock=3072 blocks=96 time=0.00

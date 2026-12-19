@@ -1,0 +1,77 @@
+Bridges
+
+Bridges – Brücken zwischen Inseln
+
+Im Spielfeld liegen Inseln, die jeweils eine Zahl tragen. Verbinden Sie die Inseln durch Brücken, sodass folgende Bedingungen erfüllt sind:
+
+Brücken verlaufen waagerecht oder senkrecht.
+
+An jeder Insel endet genau die auf ihr angegebene Anzahl Brücken.
+
+Zwischen zwei Inseln dürfen höchstens zwei Brücken parallel verlaufen.
+
+Brücken dürfen sich nicht kreuzen.
+
+Alle Inseln müssen miteinander verbunden sein.
+Diese Regeln gelten für die Standardeinstellung. Sie können die Höchstzahl paralleler Brücken ändern und zusätzlich verbieten, dass eine Folge von Brücken einen geschlossenen Kreis bildet.
+Die Rätselidee stammt von Nikoli. James Harvey steuerte Bridges zu dieser Sammlung bei.
+https://www.nikoli.co.jp/en/puzzles/Hashiwokakero/
+
+Bedienung
+
+Drücken Sie die linke Maustaste auf einer Insel und ziehen Sie in Richtung einer anderen, um eine Brücke zu bauen. Sie müssen die andere Insel nicht erreichen: Es genügt, die Richtung eindeutig anzugeben. So können Sie in der Nähe einer Insel bleiben und von dort Brücken in verschiedene Richtungen ziehen.
+Wiederholen Sie dies bei einer vorhandenen Brücke, wird eine weitere parallel hinzugefügt. Ist die erlaubte Höchstzahl erreicht, standardmäßig zwei, entfernt dieselbe Aktion alle Brücken zwischen diesen Inseln.
+Ziehen mit der rechten Maustaste setzt eine Markierung, die daran erinnert, dass hier keine Brücke verlaufen darf.
+Haben Sie alle Brücken einer Insel gesetzt und sind sich ihrer sicher, klicken Sie die Insel mit links als erledigt an. Die Insel und ihre Brücken werden hervorgehoben und gegen versehentliche Änderungen geschützt. Ein weiterer Linksklick hebt die Markierung und die Sperre auf.
+Mit den Pfeiltasten bewegen Sie sich zwischen den Inseln. Wenn möglich, führt die Bewegung genau waagerecht oder senkrecht zur nächsten Insel, andernfalls zur nächstgelegenen Insel in der gewählten Richtung. Strg zusammen mit einer Pfeiltaste baut eine Brücke in diese Richtung, sofern möglich. Umschalt zusammen mit einer Pfeiltaste setzt eine Markierung für eine ausgeschlossene Brücke. Alternativ drücken Sie zunächst die Eingabetaste und dann eine Pfeiltaste, um eine Brücke zu bauen.
+Die Leertaste oder zweimaliges Drücken der Eingabetaste markiert eine Insel als erledigt.
+Eine Zifferntaste springt zur nächsten Insel mit dieser Zahl. Die Buchstaben a bis f stehen für 10 bis 15, die Taste 0 für 16.
+G zeigt graue Linien zwischen allen Inselpaaren, die noch durch eine Brücke oder eine Ausschlussmarkierung verbunden werden könnten.
+Regelverstöße werden rot angezeigt:
+
+Eine Insel mit zu vielen Brücken wird rot hervorgehoben.
+
+Eine Insel mit zu wenigen Brücken wird rot hervorgehoben, wenn eindeutig ein Fehler vorliegt: wenn zusätzliche Brücken nur durch das Kreuzen einer anderen Brücke oder das Entfernen einer Ausschlussmarkierung möglich wären oder wenn die Insel bereits als erledigt markiert ist.
+
+Eine Inselgruppe mit ihren Brücken wird rot hervorgehoben, wenn sie nicht mehr mit den übrigen Inseln verbunden werden kann. Verbinden Sie beispielsweise zwei Einsen direkt miteinander, obwohl noch andere Inseln vorhanden sind, wird die abgeschlossene Gruppe rot: Sie kann in keiner gültigen Lösung vorkommen.
+
+Wenn Sie Kreise verboten haben, werden Brücken, die einen Kreis bilden, ebenfalls hervorgehoben.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfügung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Breite, Höhe
+
+Größe des Gitters in Feldern.
+
+Schwierigkeit
+
+Schwierigkeit des erzeugten Rätsels.
+
+Kreise erlauben
+
+Standardmäßig eingeschaltet. Ist diese Option ausgeschaltet, werden Rätsel erzeugt, die ohne geschlossenen Kreis lösbar sind. Lösungen mit Kreisen sind dann unzulässig.
+
+Maximale Brückenzahl je Richtung
+
+Die Höchstzahl paralleler Brücken in einer Richtung. Standard ist 2; möglich sind auch 1, 3 oder 4. Weniger Brücken machen das Spiel in der Regel leichter.
+
+Anteil der Inselfelder (%)
+
+Ungefährer Anteil der Felder, auf denen der Generator Inseln anzulegen versucht. Bei manchen Anordnungen sind weniger Inseln möglich; der Wert ist eine Obergrenze.
+
+Ausdehnungsfaktor (%)
+
+Nach der ersten Insel wählt der Generator jeweils eine vorhandene Insel und eine Richtung zufällig aus. Dann bestimmt er, wie weit er bis zur nächsten Insel gehen könnte. Der Ausdehnungsfaktor steuert, wie wahrscheinlich die größtmögliche Entfernung statt einer näheren Position gewählt wird.
+Hohe Werte ergeben meist leichtere Rätsel mit weniger möglichen Inseln. Niedrige Werte können viele dicht beieinanderliegende Inseln erzeugen.
+
+Einstellungen
+
+Unter Typ > Einstellungen können Sie mögliche Brückenverbindungen dauerhaft anzeigen lassen. Anders als die Anzeige mit G bleibt diese Einstellung auch für neue Spiele erhalten.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld wächst mit dem Fenster und passt sich der verfügbaren Fläche an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

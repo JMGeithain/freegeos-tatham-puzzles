@@ -1,0 +1,6367 @@
+{
+   "\n%*s  ruling out %d at (%d,%d)\n" : [
+      {
+         "context" : "                                    printf(\"\\n%*s  ruling out %d at (%d,%d)\\n\",",
+         "line" : 1399,
+         "module" : "solo"
+      }
+   ],
+   "              and: %d at (%d,%d) and (%d,%d)\n" : [
+      {
+         "context" : "                debug((\"              and: %d at (%d,%d) and (%d,%d)\\n\",",
+         "line" : 966,
+         "module" : "singles"
+      }
+   ],
+   "    placing rectangle at (%d,%d) size %d x %d\n" : [
+      {
+         "context" : "    printf(\"    placing rectangle at (%d,%d) size %d x %d\\n\",",
+         "line" : 1068,
+         "module" : "rect"
+      }
+   ],
+   "  Chain at (%d,%d) sz %d numbered at %d (colour %d): %s%s" : [
+      {
+         "context" : "        debug((\"  Chain at (%d,%d) sz %d numbered at %d (colour %d): %s%s\",",
+         "line" : 1138,
+         "module" : "signpost"
+      }
+   ],
+   "  but it would make a loop!\n" : [
+      {
+         "context" : "            printf(\"  but it would make a loop!\\n\");",
+         "line" : 434,
+         "module" : "slant"
+      }
+   ],
+   "  but there's already a %c in it!\n" : [
+      {
+         "context" : "            printf(\"  but there's already a %c in it!\\n\",",
+         "line" : 413,
+         "module" : "slant"
+      }
+   ],
+   "  placing %c in %d,%d\n" : [
+      {
+         "context" : "\tprintf(\"  placing %c in %d,%d\\n\", v == -1 ? '\\\\' : '/', x, y);",
+         "line" : 407,
+         "module" : "slant"
+      }
+   ],
+   " (duplicate, next available)" : [
+      {
+         "context" : "               heads[n].preference < 0 ? \" (duplicate, next available)\" : \"\"));",
+         "line" : 1142,
+         "module" : "signpost"
+      }
+   ],
+   " (next available)" : [
+      {
+         "context" : "               heads[n].preference == 0 ? \" (next available)\" :",
+         "line" : 1141,
+         "module" : "signpost"
+      }
+   ],
+   " (target %d)" : [
+      {
+         "context" : "                sprintf(statusbuf+strlen(statusbuf), \" (target %d)\",",
+         "line" : 1132,
+         "module" : "sixteen"
+      },
+      {
+         "context" : "                sprintf(statusbuf+strlen(statusbuf), \" (target %d)\",",
+         "line" : 1260,
+         "module" : "twiddle"
+      }
+   ],
+   " ... removing next link to (%d,%d)." : [
+      {
+         "context" : "        debug((\" ... removing next link to (%d,%d).\",",
+         "line" : 1633,
+         "module" : "signpost"
+      }
+   ],
+   " ... removing prev link from (%d,%d)." : [
+      {
+         "context" : "        debug((\" ... removing prev link from (%d,%d).\",",
+         "line" : 1627,
+         "module" : "signpost"
+      }
+   ],
+   " are not supported" : [
+      {
+         "context" : "\treturn \"Dimensions greater than \"STR(ORDER_MAX)\" are not supported\";",
+         "line" : 521,
+         "module" : "solo"
+      }
+   ],
+   " for %d seconds" : [
+      {
+         "context" : "    if (nsecs > 0) printf(\" for %d seconds\", nsecs);",
+         "line" : 2867,
+         "module" : "pearl"
+      }
+   ],
+   "\"X\" (require every number in each main diagonal)" : [
+      {
+         "context" : "    ret[2].name = \"\\\"X\\\" (require every number in each main diagonal)\";",
+         "line" : 465,
+         "module" : "solo"
+      }
+   ],
+   "%*s  placing %d at (%d,%d)\n" : [
+      {
+         "context" : "\t\t\tprintf(\"%*s  placing %d at (%d,%d)\\n\",",
+         "line" : 1911,
+         "module" : "solo"
+      },
+      {
+         "context" : "\t\t\t    printf(\"%*s  placing %d at (%d,%d)\\n\",",
+         "line" : 1974,
+         "module" : "solo"
+      },
+      {
+         "context" : "\t\t\tprintf(\"%*s  placing %d at (%d,%d)\\n\",",
+         "line" : 304,
+         "module" : "towers"
+      }
+   ],
+   "%*s  ruling out %d at (%d,%d)\n" : [
+      {
+         "context" : "                printf(\"%*s  ruling out %d at (%d,%d)\\n\",",
+         "line" : 981,
+         "module" : "solo"
+      },
+      {
+         "context" : "                                    printf(\"%*s  ruling out %d at (%d,%d)\\n\",",
+         "line" : 1175,
+         "module" : "solo"
+      },
+      {
+         "context" : "                        printf(\"%*s  ruling out %d at (%d,%d)\\n\",",
+         "line" : 660,
+         "module" : "unequal"
+      },
+      {
+         "context" : "                        printf(\"%*s  ruling out %d at (%d,%d)\\n\",",
+         "line" : 678,
+         "module" : "unequal"
+      },
+      {
+         "context" : "                        printf(\"%*s  ruling out %d at (%d,%d)\\n\",",
+         "line" : 729,
+         "module" : "unequal"
+      },
+      {
+         "context" : "                        printf(\"%*s  ruling out %d at (%d,%d)\\n\",",
+         "line" : 794,
+         "module" : "unequal"
+      }
+   ],
+   "%*s  ruling out %d at (%d,%d) as too high %s\n" : [
+      {
+         "context" : "\t\t\tprintf(\"%*s  ruling out %d at (%d,%d) as too high %s\\n\",",
+         "line" : 1469,
+         "module" : "solo"
+      }
+   ],
+   "%*s  ruling out %d at (%d,%d) as too low %s\n" : [
+      {
+         "context" : "\t\t\tprintf(\"%*s  ruling out %d at (%d,%d) as too low %s\\n\",",
+         "line" : 1459,
+         "module" : "solo"
+      }
+   ],
+   "%*s  ruling out %d at (%d,%d) due to impossible %d-sum\n" : [
+      {
+         "context" : "\t\t    printf(\"%*s  ruling out %d at (%d,%d) due to impossible %d-sum\\n\",",
+         "line" : 1605,
+         "module" : "solo"
+      }
+   ],
+   "%*s  using %s\n" : [
+      {
+         "context" : "\t\t    printf(\"%*s  using %s\\n\",",
+         "line" : 1602,
+         "module" : "solo"
+      }
+   ],
+   "%*s%s found\n" : [
+      {
+         "context" : "\tprintf(\"%*s%s found\\n\",",
+         "line" : 2642,
+         "module" : "solo"
+      }
+   ],
+   "%*s(%d,%d):%d and (%d,%d):%d do not have adjacent values, but should\n" : [
+      {
+         "context" : "                            printf(\"%*s(%d,%d):%d and (%d,%d):%d do not have \"\n                                   \"adjacent values, but should\\n\",",
+         "line" : 866,
+         "module" : "unequal"
+      }
+   ],
+   "%*s(%d,%d):%d and (%d,%d):%d have adjacent values, but should not\n" : [
+      {
+         "context" : "                            printf(\"%*s(%d,%d):%d and (%d,%d):%d have \"\n                                   \"adjacent values, but should not\\n\",",
+         "line" : 855,
+         "module" : "unequal"
+      }
+   ],
+   "%*s(%d,%d):%d should be greater than (%d,%d):%d, but is not\n" : [
+      {
+         "context" : "                    printf(\"%*s(%d,%d):%d should be greater than (%d,%d):%d, \"\n                           \"but is not\\n\", solver_recurse_depth*4, \"\",",
+         "line" : 885,
+         "module" : "unequal"
+      }
+   ],
+   "%*sadjacent elimination, (%d,%d):%d %s (%d,%d):\n" : [
+      {
+         "context" : "                        printf(\"%*sadjacent elimination, (%d,%d):%d %s (%d,%d):\\n\",",
+         "line" : 726,
+         "module" : "unequal"
+      }
+   ],
+   "%*sadjacent possible elimination, (%d,%d) %s (%d,%d):\n" : [
+      {
+         "context" : "                        printf(\"%*sadjacent possible elimination, (%d,%d) %s (%d,%d):\\n\",",
+         "line" : 791,
+         "module" : "unequal"
+      }
+   ],
+   "%*sclue %s %d is nearly filled:\n" : [
+      {
+         "context" : "\t\tsprintf(prefix, \"%*sclue %s %d is nearly filled:\\n\",",
+         "line" : 353,
+         "module" : "towers"
+      }
+   ],
+   "%*sclue %s %d is violated\n" : [
+      {
+         "context" : "\t\tprintf(\"%*sclue %s %d is violated\\n\",",
+         "line" : 609,
+         "module" : "towers"
+      }
+   ],
+   "%*sexhaustive analysis of clue %s %d:\n" : [
+      {
+         "context" : "\t    sprintf(prefix, \"%*sexhaustive analysis of clue %s %d:\\n\",",
+         "line" : 543,
+         "module" : "towers"
+      }
+   ],
+   "%*sfacing clues on %s %d are maximal:\n" : [
+      {
+         "context" : "\t\t\tprintf(\"%*sfacing clues on %s %d are maximal:\\n\",",
+         "line" : 301,
+         "module" : "towers"
+      }
+   ],
+   "%*sforcing chain, %d at ends of " : [
+      {
+         "context" : "                                    printf(\"%*sforcing chain, %d at ends of \",",
+         "line" : 1385,
+         "module" : "solo"
+      }
+   ],
+   "%*sguessing %d at (%d,%d)\n" : [
+      {
+         "context" : "\t\t    printf(\"%*sguessing %d at (%d,%d)\\n\",",
+         "line" : 2577,
+         "module" : "solo"
+      }
+   ],
+   "%*skiller: cage has no usable squares left\n" : [
+      {
+         "context" : "            printf(\"%*skiller: cage has no usable squares left\\n\",",
+         "line" : 1499,
+         "module" : "solo"
+      }
+   ],
+   "%*slink elimination, (%d,%d) > (%d,%d):\n" : [
+      {
+         "context" : "                        printf(\"%*slink elimination, (%d,%d) > (%d,%d):\\n\",",
+         "line" : 657,
+         "module" : "unequal"
+      },
+      {
+         "context" : "                        printf(\"%*slink elimination, (%d,%d) > (%d,%d):\\n\",",
+         "line" : 675,
+         "module" : "unequal"
+      }
+   ],
+   "%*slower bounds for clue %s %d:\n" : [
+      {
+         "context" : "\t    sprintf(prefix, \"%*slower bounds for clue %s %d:\\n\",",
+         "line" : 399,
+         "module" : "towers"
+      }
+   ],
+   "%*srecursing on (%d,%d) [" : [
+      {
+         "context" : "\t\tprintf(\"%*srecursing on (%d,%d) [\",",
+         "line" : 2557,
+         "module" : "solo"
+      }
+   ],
+   "%*sretracting %d at (%d,%d)\n" : [
+      {
+         "context" : "\t\t    printf(\"%*sretracting %d at (%d,%d)\\n\",",
+         "line" : 2587,
+         "module" : "solo"
+      }
+   ],
+   "%d %dx%d loops before finished puzzle.\n" : [
+      {
+         "context" : "    debug((\"%d %dx%d loops before finished puzzle.\\n\", ngen, w, h));",
+         "line" : 1418,
+         "module" : "pearl"
+      }
+   ],
+   "%d candidate rect placements we could eliminate\n" : [
+      {
+         "context" : "            printf(\"%d candidate rect placements we could eliminate\\n\", nrpns);",
+         "line" : 827,
+         "module" : "rect"
+      }
+   ],
+   "%d failures\n" : [
+      {
+         "context" : "    printf(\"%d failures\\n\", failures);",
+         "line" : 867,
+         "module" : "samegame"
+      }
+   ],
+   "%d moves available with cost %d\n" : [
+      {
+         "context" : "\t    printf(\"%d moves available with cost %d\\n\", limit+1, mtmp.cost);",
+         "line" : 453,
+         "module" : "pegs"
+      }
+   ],
+   "%d points" : [
+      {
+         "context" : "    sprintf(buf, \"%d points\", n);",
+         "line" : 159,
+         "module" : "untangle"
+      }
+   ],
+   "%d total, %3.1f/s, " : [
+      {
+         "context" : "            printf(\"%d total, %3.1f/s, \",",
+         "line" : 2886,
+         "module" : "pearl"
+      }
+   ],
+   "%d total, %3.1f/s, bl/sn %3.1f%%/%3.1f%%: " : [
+      {
+         "context" : "            printf(\"%d total, %3.1f/s, bl/sn %3.1f%%/%3.1f%%: \",",
+         "line" : 1960,
+         "module" : "singles"
+      }
+   ],
+   "%d total, %3.1f/s; %d/%2.1f%% easy, %3.1f/s good.\n" : [
+      {
+         "context" : "            printf(\"%d total, %3.1f/s; %d/%2.1f%% easy, %3.1f/s good.\\n\",",
+         "line" : 2396,
+         "module" : "unequal"
+      }
+   ],
+   "%d x %d, regions of size %d" : [
+      {
+         "context" : "    *name = string(60, \"%d x %d, regions of size %d\",",
+         "line" : 89,
+         "module" : "palisade"
+      }
+   ],
+   "%d,%d cannot be a tent (adjacent tent)\n" : [
+      {
+         "context" : "\t\t\t    printf(\"%d,%d cannot be a tent (adjacent tent)\\n\",",
+         "line" : 584,
+         "module" : "tents"
+      }
+   ],
+   "%d,%d cannot be a tent (no adjacent unmatched tree)\n" : [
+      {
+         "context" : "\t\t\t    printf(\"%d,%d cannot be a tent (no adjacent\"\n\t\t\t\t   \" unmatched tree)\\n\", x, y);",
+         "line" : 551,
+         "module" : "tents"
+      }
+   ],
+   "%d,%d has no consistent slash!\n" : [
+      {
+         "context" : "\t\t\tprintf(\"%d,%d has no consistent slash!\\n\", x, y);",
+         "line" : 853,
+         "module" : "slant"
+      }
+   ],
+   "%dx%d, %d colours" : [
+      {
+         "context" : "    sprintf(str, \"%dx%d, %d colours\", ret->w, ret->h, ret->ncols);",
+         "line" : 177,
+         "module" : "samegame"
+      }
+   ],
+   "%ld total, %3.1f/s, %3.1f nums/grid (%3.1f%%).\n" : [
+      {
+         "context" : "           printf(\"%ld total, %3.1f/s, %3.1f nums/grid (%3.1f%%).\\n\",",
+         "line" : 2408,
+         "module" : "signpost"
+      }
+   ],
+   "%s  Selected: %d (%d)" : [
+      {
+         "context" : "\t    sprintf(status, \"%s  Selected: %d (%d)\",",
+         "line" : 1595,
+         "module" : "samegame"
+      }
+   ],
+   "%s %d forces %s at %d,%d\n" : [
+      {
+         "context" : "\t\t\t    printf(\"%s %d forces %s at %d,%d\\n\",",
+         "line" : 873,
+         "module" : "tents"
+      }
+   ],
+   "%s around clue point at %d,%d\n" : [
+      {
+         "context" : "\t\t\tprintf(\"%s around clue point at %d,%d\\n\",",
+         "line" : 675,
+         "module" : "slant"
+      }
+   ],
+   "%s game state: %dx%d:%s" : [
+      {
+         "context" : "        debug((\"%s game state: %dx%d:%s\", what, state->w, state->h, desc));",
+         "line" : 723,
+         "module" : "signpost"
+      }
+   ],
+   "%s%*s  ruling out %d at (%d,%d)\n" : [
+      {
+         "context" : "\t\t\tprintf(\"%s%*s  ruling out %d at (%d,%d)\\n\",",
+         "line" : 382,
+         "module" : "towers"
+      },
+      {
+         "context" : "\t\t\tprintf(\"%s%*s  ruling out %d at (%d,%d)\\n\",",
+         "line" : 432,
+         "module" : "towers"
+      },
+      {
+         "context" : "\t\t\tprintf(\"%s%*s  ruling out %d at (%d,%d)\\n\",",
+         "line" : 559,
+         "module" : "towers"
+      }
+   ],
+   "%s: %s\nDescription: %s\n" : [
+      {
+         "context" : "        fprintf(stderr, \"%s: %s\\nDescription: %s\\n\", quis, err, desc);",
+         "line" : 2445,
+         "module" : "signpost"
+      }
+   ],
+   "%s: --seed needs an argument" : [
+      {
+         "context" : "                fprintf(stderr, \"%s: --seed needs an argument\", argv[0]);",
+         "line" : 1996,
+         "module" : "singles"
+      }
+   ],
+   "%s: --soak only needs params, not game desc.\n" : [
+      {
+         "context" : "            fprintf(stderr, \"%s: --soak only needs params, not game desc.\\n\", argv[0]);",
+         "line" : 2028,
+         "module" : "singles"
+      }
+   ],
+   "%s: expecting game description." : [
+      {
+         "context" : "        fprintf(stderr, \"%s: expecting game description.\", quis);",
+         "line" : 2428,
+         "module" : "signpost"
+      }
+   ],
+   "%s: game id expects a colon in it\n" : [
+      {
+         "context" : "        fprintf(stderr, \"%s: game id expects a colon in it\\n\", argv[0]);",
+         "line" : 2159,
+         "module" : "pattern"
+      },
+      {
+         "context" : "        fprintf(stderr, \"%s: game id expects a colon in it\\n\", argv[0]);",
+         "line" : 3000,
+         "module" : "pearl"
+      },
+      {
+         "context" : "        fprintf(stderr, \"%s: game id expects a colon in it\\n\", argv[0]);",
+         "line" : 2379,
+         "module" : "slant"
+      },
+      {
+         "context" : "        fprintf(stderr, \"%s: game id expects a colon in it\\n\", argv[0]);",
+         "line" : 5759,
+         "module" : "solo"
+      },
+      {
+         "context" : "        fprintf(stderr, \"%s: game id expects a colon in it\\n\", argv[0]);",
+         "line" : 2707,
+         "module" : "tents"
+      },
+      {
+         "context" : "        fprintf(stderr, \"%s: game id expects a colon in it\\n\", argv[0]);",
+         "line" : 2205,
+         "module" : "towers"
+      },
+      {
+         "context" : "        fprintf(stderr, \"%s: game id expects a colon in it\\n\", argv[0]);",
+         "line" : 3127,
+         "module" : "tracks"
+      }
+   ],
+   "%s: unrecognised difficulty `%c'\n" : [
+      {
+         "context" : "                fprintf(stderr, \"%s: unrecognised difficulty `%c'\\n\",",
+         "line" : 3108,
+         "module" : "tracks"
+      }
+   ],
+   "%s: unrecognised option `%s'\n" : [
+      {
+         "context" : "\t\tfprintf(stderr, \"%s: unrecognised option `%s'\\n\", argv[0], p);",
+         "line" : 2144,
+         "module" : "pattern"
+      },
+      {
+         "context" : "            fprintf(stderr, \"%s: unrecognised option `%s'\\n\", argv[0], p);",
+         "line" : 2922,
+         "module" : "pearl"
+      },
+      {
+         "context" : "            fprintf(stderr, \"%s: unrecognised option `%s'\\n\", argv[0], p);",
+         "line" : 2986,
+         "module" : "pearl"
+      },
+      {
+         "context" : "            fprintf(stderr, \"%s: unrecognised option `%s'\\n\", argv[0], p);",
+         "line" : 2488,
+         "module" : "signpost"
+      },
+      {
+         "context" : "            fprintf(stderr, \"%s: unrecognised option `%s'\\n\", argv[0], p);",
+         "line" : 2002,
+         "module" : "singles"
+      },
+      {
+         "context" : "            fprintf(stderr, \"%s: unrecognised option `%s'\\n\", argv[0], p);",
+         "line" : 2365,
+         "module" : "slant"
+      },
+      {
+         "context" : "            fprintf(stderr, \"%s: unrecognised option `%s'\\n\", argv[0], p);",
+         "line" : 5745,
+         "module" : "solo"
+      },
+      {
+         "context" : "            fprintf(stderr, \"%s: unrecognised option `%s'\\n\", argv[0], p);",
+         "line" : 2693,
+         "module" : "tents"
+      },
+      {
+         "context" : "            fprintf(stderr, \"%s: unrecognised option `%s'\\n\", argv[0], p);",
+         "line" : 2191,
+         "module" : "towers"
+      },
+      {
+         "context" : "            fprintf(stderr, \"%s: unrecognised option `%s'\\n\", argv[0], p);",
+         "line" : 3113,
+         "module" : "tracks"
+      }
+   ],
+   "%sMoves: %d" : [
+      {
+         "context" : "\t    sprintf(statusbuf, \"%sMoves: %d\",",
+         "line" : 1128,
+         "module" : "sixteen"
+      },
+      {
+         "context" : "\t    sprintf(statusbuf, \"%sMoves: %d\",",
+         "line" : 1256,
+         "module" : "twiddle"
+      }
+   ],
+   "%sdeleting %d%+d,%d%+d\n" : [
+      {
+         "context" : "\t\tprintf(\"%sdeleting %d%+d,%d%+d\\n\", m ? \"\" : \"not \",",
+         "line" : 405,
+         "module" : "pegs"
+      }
+   ],
+   "(%d,%d) and (%d,%d) must be equivalent because both v-shapes are ruled out\n" : [
+      {
+         "context" : "                            printf(\"(%d,%d) and (%d,%d) must be equivalent\"\n                                   \" because both v-shapes are ruled out\\n\",",
+         "line" : 926,
+         "module" : "slant"
+      },
+      {
+         "context" : "                            printf(\"(%d,%d) and (%d,%d) must be equivalent\"\n                                   \" because both v-shapes are ruled out\\n\",",
+         "line" : 940,
+         "module" : "slant"
+      }
+   ],
+   ", free ends" : [
+      {
+         "context" : "            ret->force_corner_start ? \"\" : \", free ends\");",
+         "line" : 344,
+         "module" : "signpost"
+      }
+   ],
+   "--seed needs an argument" : [
+      {
+         "context" : "                usage_exit(\"--seed needs an argument\");",
+         "line" : 2429,
+         "module" : "unequal"
+      },
+      {
+         "context" : "                usage_exit(\"--seed needs an argument\");",
+         "line" : 2104,
+         "module" : "unruly"
+      }
+   ],
+   "... solver adding black at (%d,%d): %s\n" : [
+      {
+         "context" : "                debug((\"... solver adding black at (%d,%d): %s\\n\", op.x, op.y, op.desc));",
+         "line" : 711,
+         "module" : "singles"
+      }
+   ],
+   "... solver adding circle at (%d,%d): %s\n" : [
+      {
+         "context" : "                debug((\"... solver adding circle at (%d,%d): %s\\n\", op.x, op.y, op.desc));",
+         "line" : 731,
+         "module" : "singles"
+      }
+   ],
+   "... solver wants to add auto-black on circled(%d,%d)\n" : [
+      {
+         "context" : "        debug((\"... solver wants to add auto-black on circled(%d,%d)\\n\", x, y));",
+         "line" : 682,
+         "module" : "singles"
+      }
+   ],
+   "... solver wants to add auto-circle on black (%d,%d)\n" : [
+      {
+         "context" : "        debug((\"... solver wants to add auto-circle on black (%d,%d)\\n\", x, y));",
+         "line" : 664,
+         "module" : "singles"
+      }
+   ],
+   "2x2 Trivial" : [
+      {
+         "context" : "        { \"2x2 Trivial\", { 2, 2, SYMM_ROT2, DIFF_BLOCK, DIFF_KMINMAX, false, false } },",
+         "line" : 314,
+         "module" : "solo"
+      }
+   ],
+   "2x3 Basic" : [
+      {
+         "context" : "        { \"2x3 Basic\", { 2, 3, SYMM_ROT2, DIFF_SIMPLE, DIFF_KMINMAX, false, false } },",
+         "line" : 315,
+         "module" : "solo"
+      }
+   ],
+   "3x3 Advanced" : [
+      {
+         "context" : "        { \"3x3 Advanced\", { 3, 3, SYMM_ROT2, DIFF_SET, DIFF_KMINMAX, false, false } },",
+         "line" : 320,
+         "module" : "solo"
+      }
+   ],
+   "3x3 Advanced X" : [
+      {
+         "context" : "        { \"3x3 Advanced X\", { 3, 3, SYMM_ROT2, DIFF_SET, DIFF_KMINMAX, true } },",
+         "line" : 321,
+         "module" : "solo"
+      }
+   ],
+   "3x3 Basic" : [
+      {
+         "context" : "        { \"3x3 Basic\", { 3, 3, SYMM_ROT2, DIFF_SIMPLE, DIFF_KMINMAX, false, false } },",
+         "line" : 317,
+         "module" : "solo"
+      }
+   ],
+   "3x3 Basic X" : [
+      {
+         "context" : "        { \"3x3 Basic X\", { 3, 3, SYMM_ROT2, DIFF_SIMPLE, DIFF_KMINMAX, true } },",
+         "line" : 318,
+         "module" : "solo"
+      }
+   ],
+   "3x3 Extreme" : [
+      {
+         "context" : "        { \"3x3 Extreme\", { 3, 3, SYMM_ROT2, DIFF_EXTREME, DIFF_KMINMAX, false, false } },",
+         "line" : 322,
+         "module" : "solo"
+      }
+   ],
+   "3x3 Intermediate" : [
+      {
+         "context" : "        { \"3x3 Intermediate\", { 3, 3, SYMM_ROT2, DIFF_INTERSECT, DIFF_KMINMAX, false, false } },",
+         "line" : 319,
+         "module" : "solo"
+      }
+   ],
+   "3x3 Killer" : [
+      {
+         "context" : "        { \"3x3 Killer\", { 3, 3, SYMM_NONE, DIFF_BLOCK, DIFF_KINTERSECT, false, true } },",
+         "line" : 324,
+         "module" : "solo"
+      }
+   ],
+   "3x3 Trivial" : [
+      {
+         "context" : "        { \"3x3 Trivial\", { 3, 3, SYMM_ROT2, DIFF_BLOCK, DIFF_KMINMAX, false, false } },",
+         "line" : 316,
+         "module" : "solo"
+      }
+   ],
+   "3x3 Unreasonable" : [
+      {
+         "context" : "        { \"3x3 Unreasonable\", { 3, 3, SYMM_ROT2, DIFF_RECURSIVE, DIFF_KMINMAX, false, false } },",
+         "line" : 323,
+         "module" : "solo"
+      }
+   ],
+   "3x3 normal" : [
+      {
+         "context" : "        { \"3x3 normal\", { 3, 3, 2, false, false } },",
+         "line" : 92,
+         "module" : "twiddle"
+      }
+   ],
+   "3x3 orientable" : [
+      {
+         "context" : "        { \"3x3 orientable\", { 3, 3, 2, false, true } },",
+         "line" : 93,
+         "module" : "twiddle"
+      }
+   ],
+   "3x3 rows only" : [
+      {
+         "context" : "        { \"3x3 rows only\", { 3, 3, 2, true, false } },",
+         "line" : 91,
+         "module" : "twiddle"
+      }
+   ],
+   "3x4 Basic" : [
+      {
+         "context" : "        { \"3x4 Basic\", { 3, 4, SYMM_ROT2, DIFF_SIMPLE, DIFF_KMINMAX, false, false } },",
+         "line" : 329,
+         "module" : "solo"
+      }
+   ],
+   "4x4 Basic" : [
+      {
+         "context" : "        { \"4x4 Basic\", { 4, 4, SYMM_ROT2, DIFF_SIMPLE, DIFF_KMINMAX, false, false } },",
+         "line" : 330,
+         "module" : "solo"
+      }
+   ],
+   "4x4 normal" : [
+      {
+         "context" : "        { \"4x4 normal\", { 4, 4, 2, false } },",
+         "line" : 94,
+         "module" : "twiddle"
+      }
+   ],
+   "4x4 orientable" : [
+      {
+         "context" : "        { \"4x4 orientable\", { 4, 4, 2, false, true } },",
+         "line" : 95,
+         "module" : "twiddle"
+      }
+   ],
+   "4x4, rotating 3x3 blocks" : [
+      {
+         "context" : "        { \"4x4, rotating 3x3 blocks\", { 4, 4, 3, false } },",
+         "line" : 96,
+         "module" : "twiddle"
+      }
+   ],
+   "5x5, rotating 3x3 blocks" : [
+      {
+         "context" : "        { \"5x5, rotating 3x3 blocks\", { 5, 5, 3, false } },",
+         "line" : 97,
+         "module" : "twiddle"
+      }
+   ],
+   "6x6, rotating 4x4 blocks" : [
+      {
+         "context" : "        { \"6x6, rotating 4x4 blocks\", { 6, 6, 4, false } },",
+         "line" : 98,
+         "module" : "twiddle"
+      }
+   ],
+   "9 Jigsaw Advanced" : [
+      {
+         "context" : "        { \"9 Jigsaw Advanced\", { 9, 1, SYMM_ROT2, DIFF_SET, DIFF_KMINMAX, false, false } },",
+         "line" : 327,
+         "module" : "solo"
+      }
+   ],
+   "9 Jigsaw Basic" : [
+      {
+         "context" : "        { \"9 Jigsaw Basic\", { 9, 1, SYMM_ROT2, DIFF_SIMPLE, DIFF_KMINMAX, false, false } },",
+         "line" : 325,
+         "module" : "solo"
+      }
+   ],
+   "9 Jigsaw Basic X" : [
+      {
+         "context" : "        { \"9 Jigsaw Basic X\", { 9, 1, SYMM_ROT2, DIFF_SIMPLE, DIFF_KMINMAX, true } },",
+         "line" : 326,
+         "module" : "solo"
+      }
+   ],
+   ":\n%*s  contradiction reached\n" : [
+      {
+         "context" : "\t\t    printf(\":\\n%*s  contradiction reached\\n\",",
+         "line" : 1124,
+         "module" : "solo"
+      }
+   ],
+   ":\n%*s  no possibilities available\n" : [
+      {
+         "context" : "\t    printf(\":\\n%*s  no possibilities available\\n\",",
+         "line" : 915,
+         "module" : "solo"
+      }
+   ],
+   ":\n%*s  placing %d at (%d,%d)\n" : [
+      {
+         "context" : "                printf(\":\\n%*s  placing %d at (%d,%d)\\n\",",
+         "line" : 900,
+         "module" : "solo"
+      }
+   ],
+   ":\n%*s  solver_set: impossible on entry\n" : [
+      {
+         "context" : "                printf(\":\\n%*s  solver_set: impossible on entry\\n\",",
+         "line" : 1044,
+         "module" : "solo"
+      }
+   ],
+   ":Circles:Numbers" : [
+      {
+         "context" : "    cfg[PREF_VERTEX_STYLE].u.choices.choicenames = \":Circles:Numbers\";",
+         "line" : 1218,
+         "module" : "untangle"
+      }
+   ],
+   ":Half-grid:Full-grid" : [
+      {
+         "context" : "    cfg[PREF_CURSOR_MODE].u.choices.choicenames = \":Half-grid:Full-grid\";",
+         "line" : 906,
+         "module" : "palisade"
+      }
+   ],
+   ":Left \\, right /:Left /, right \\" : [
+      {
+         "context" : "        \":Left \\\\, right /:Left /, right \\\\\";",
+         "line" : 1711,
+         "module" : "slant"
+      }
+   ],
+   ":Left to fill, right to dot:Left to dot, right to fill" : [
+      {
+         "context" : "        \":Left to fill, right to dot:Left to dot, right to fill\";",
+         "line" : 1289,
+         "module" : "range"
+      }
+   ],
+   ":None:2-way rotation:4-way rotation:2-way mirror:2-way diagonal mirror:4-way mirror:4-way diagonal mirror:8-way mirror" : [
+      {
+         "context" : "    ret[5].u.choices.choicenames = \":None:2-way rotation:4-way rotation:2-way mirror:\"\n        \"2-way diagonal mirror:4-way mirror:4-way diagonal mirror:\"\n        \"8-way mirror\";",
+         "line" : 479,
+         "module" : "solo"
+      }
+   ],
+   ":Pictures:Letters" : [
+      {
+         "context" : "    ret[PREF_MONSTERS].u.choices.choicenames = \":Pictures:Letters\";",
+         "line" : 1711,
+         "module" : "undead"
+      }
+   ],
+   ":Total:Remaining:Placed/Total" : [
+      {
+         "context" : "    ret[PREF_COUNT_STYLE].u.choices.choicenames = \":Total:Remaining:Placed/Total\";",
+         "line" : 1718,
+         "module" : "undead"
+      }
+   ],
+   ":Traditional:Loopy-style" : [
+      {
+         "context" : "    ret[PREF_APPEARANCE].u.choices.choicenames = \":Traditional:Loopy-style\";",
+         "line" : 1964,
+         "module" : "pearl"
+      }
+   ],
+   ":Trivial:Basic:Intermediate:Advanced:Extreme:Unreasonable" : [
+      {
+         "context" : "    ret[6].u.choices.choicenames = \":Trivial:Basic:Intermediate:Advanced:Extreme:Unreasonable\";",
+         "line" : 486,
+         "module" : "solo"
+      }
+   ],
+   ":Unequal:Adjacent" : [
+      {
+         "context" : "    ret[0].u.choices.choicenames = \":Unequal:Adjacent\";",
+         "line" : 237,
+         "module" : "unequal"
+      }
+   ],
+   ":Unidirectional:Meshing gears" : [
+      {
+         "context" : "        \":Unidirectional:Meshing gears\";",
+         "line" : 1455,
+         "module" : "signpost"
+      }
+   ],
+   ":circle:number" : [
+      {
+         "context" : "    cfg[PREF_VERTEX_STYLE].u.choices.choicekws = \":circle:number\";",
+         "line" : 1219,
+         "module" : "untangle"
+      }
+   ],
+   ":fill:dot" : [
+      {
+         "context" : "    ret[PREF_MOUSE_BUTTON_ORDER].u.choices.choicekws = \":fill:dot\";",
+         "line" : 1290,
+         "module" : "range"
+      }
+   ],
+   ":half:full" : [
+      {
+         "context" : "    cfg[PREF_CURSOR_MODE].u.choices.choicekws = \":half:full\";",
+         "line" : 907,
+         "module" : "palisade"
+      }
+   ],
+   ":pictures:letters" : [
+      {
+         "context" : "    ret[PREF_MONSTERS].u.choices.choicekws = \":pictures:letters\";",
+         "line" : 1712,
+         "module" : "undead"
+      }
+   ],
+   ":total:remaining:placed-total" : [
+      {
+         "context" : "    ret[PREF_COUNT_STYLE].u.choices.choicekws = \":total:remaining:placed-total\";",
+         "line" : 1719,
+         "module" : "undead"
+      }
+   ],
+   ":traditional:loopy" : [
+      {
+         "context" : "    ret[PREF_APPEARANCE].u.choices.choicekws = \":traditional:loopy\";",
+         "line" : 1965,
+         "module" : "pearl"
+      }
+   ],
+   ":unidirectional:gears" : [
+      {
+         "context" : "    ret[PREF_FLASH_TYPE].u.choices.choicekws = \":unidirectional:gears\";",
+         "line" : 1456,
+         "module" : "signpost"
+      }
+   ],
+   "<internal error>" : [
+      {
+         "context" : "\t\tconst char *reason = \"<internal error>\";",
+         "line" : 778,
+         "module" : "slant"
+      }
+   ],
+   "A jigsaw block is too big" : [
+      {
+         "context" : "\t\t\treturn \"A jigsaw block is too big\";",
+         "line" : 4066,
+         "module" : "solo"
+      }
+   ],
+   "A jigsaw block is too small" : [
+      {
+         "context" : "\t\treturn \"A jigsaw block is too small\";",
+         "line" : 4095,
+         "module" : "solo"
+      }
+   ],
+   "Adding black at (%d,%d): %s\n" : [
+      {
+         "context" : "                    printf(\"Adding black at (%d,%d): %s\\n\", op.x, op.y, op.desc);",
+         "line" : 714,
+         "module" : "singles"
+      }
+   ],
+   "Adding circle at (%d,%d): %s\n" : [
+      {
+         "context" : "                    printf(\"Adding circle at (%d,%d): %s\\n\", op.x, op.y, op.desc);",
+         "line" : 734,
+         "module" : "singles"
+      }
+   ],
+   "Adding link at (%d,%d) would join start to end" : [
+      {
+         "context" : "            solverdebug((\"Adding link at (%d,%d) would join start to end\", x, y));",
+         "line" : 1338,
+         "module" : "tracks"
+      }
+   ],
+   "Adjacent" : [
+      {
+         "context" : "            ret->mode == MODE_ADJACENT ? \"Adjacent\" : \"Unequal\",",
+         "line" : 157,
+         "module" : "unequal"
+      }
+   ],
+   "Advanced (set elimination required)" : [
+      {
+         "context" : "\t       dlev.diff==DIFF_SET ? \"Advanced (set elimination required)\":",
+         "line" : 5781,
+         "module" : "solo"
+      }
+   ],
+   "Advanced (sum region intersections)" : [
+      {
+         "context" : "\t\t   dlev.kdiff==DIFF_KINTERSECT ? \"Advanced (sum region intersections)\":",
+         "line" : 5792,
+         "module" : "solo"
+      }
+   ],
+   "After solver: " : [
+      {
+         "context" : "    debug_state(\"After solver: \", state);",
+         "line" : 1353,
+         "module" : "signpost"
+      }
+   ],
+   "Allow unsoluble" : [
+      {
+         "context" : "    ret[3].name = \"Allow unsoluble\";",
+         "line" : 264,
+         "module" : "pearl"
+      }
+   ],
+   "Ambiguous" : [
+      {
+         "context" : "               (retd == 0 ? \"Ambiguous\" : tracks_diffnames[diff_used]));",
+         "line" : 3147,
+         "module" : "tracks"
+      }
+   ],
+   "Ambiguous (multiple solutions exist)" : [
+      {
+         "context" : "\t       dlev.diff==DIFF_AMBIGUOUS ? \"Ambiguous (multiple solutions exist)\":",
+         "line" : 5784,
+         "module" : "solo"
+      }
+   ],
+   "Auto-solved." : [
+      {
+         "context" : "            strcat(buf, \"Auto-solved.\");",
+         "line" : 2878,
+         "module" : "rect"
+      }
+   ],
+   "Automatically clear edges in completed regions" : [
+      {
+         "context" : "        \"Automatically clear edges in completed regions\";",
+         "line" : 911,
+         "module" : "palisade"
+      }
+   ],
+   "BLACK" : [
+      {
+         "context" : "           op == BLACK ? \"BLACK\" : \"CIRCLE\", desc, x, y));",
+         "line" : 654,
+         "module" : "singles"
+      },
+      {
+         "context" : "                   (state->flags[i] & F_CIRCLE) ? \"CIRCLE\" : \"BLACK\"));",
+         "line" : 1361,
+         "module" : "singles"
+      }
+   ],
+   "Back" : [
+      {
+         "context" : "            return button == CURSOR_SELECT2 ? \"Back\" : \"Slide\";",
+         "line" : 599,
+         "module" : "sixteen"
+      }
+   ],
+   "Basic (row/column/number elimination required)" : [
+      {
+         "context" : "\t       dlev.diff==DIFF_SIMPLE ? \"Basic (row/column/number elimination required)\":",
+         "line" : 5779,
+         "module" : "solo"
+      }
+   ],
+   "Before solver: " : [
+      {
+         "context" : "    debug_state(\"Before solver: \", state);",
+         "line" : 1335,
+         "module" : "signpost"
+      }
+   ],
+   "Black" : [
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Black\" : \"White\";",
+         "line" : 1276,
+         "module" : "pattern"
+      },
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Grey\" : \"Black\";",
+         "line" : 1280,
+         "module" : "pattern"
+      },
+      {
+         "context" : "        return button == CURSOR_SELECT ? \"Black\" : \"Circle\";",
+         "line" : 1513,
+         "module" : "singles"
+      },
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Black\" : \"White\";",
+         "line" : 1548,
+         "module" : "unruly"
+      },
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Empty\" : \"Black\";",
+         "line" : 1552,
+         "module" : "unruly"
+      }
+   ],
+   "Blank" : [
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"/\" : \"Blank\";",
+         "line" : 1750,
+         "module" : "slant"
+      },
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Blank\" : \"\\\\\";",
+         "line" : 1752,
+         "module" : "slant"
+      }
+   ],
+   "Board type" : [
+      {
+         "context" : "    ret[2].name = \"Board type\";",
+         "line" : 168,
+         "module" : "pegs"
+      }
+   ],
+   "Both dimensions must be at least 2" : [
+      {
+         "context" : "\treturn \"Both dimensions must be at least 2\";",
+         "line" : 519,
+         "module" : "solo"
+      }
+   ],
+   "CC/CE/QM: white cell with single non-black around it" : [
+      {
+         "context" : "                              \"CC/CE/QM: white cell with single non-black around it\");",
+         "line" : 856,
+         "module" : "singles"
+      }
+   ],
+   "CIRCLE" : [
+      {
+         "context" : "           op == BLACK ? \"BLACK\" : \"CIRCLE\", desc, x, y));",
+         "line" : 654,
+         "module" : "singles"
+      },
+      {
+         "context" : "                   (state->flags[i] & F_CIRCLE) ? \"CIRCLE\" : \"BLACK\"));",
+         "line" : 1361,
+         "module" : "singles"
+      }
+   ],
+   "COMPLETE! %s" : [
+      {
+         "context" : "\t    sprintf(status, \"COMPLETE! %s\", score);",
+         "line" : 1591,
+         "module" : "samegame"
+      }
+   ],
+   "COMPLETED!" : [
+      {
+         "context" : "            strcat(buf, \"COMPLETED!\");",
+         "line" : 2880,
+         "module" : "rect"
+      }
+   ],
+   "COMPLETED! " : [
+      {
+         "context" : "\t\t    (state->completed ? \"COMPLETED! \" : \"\"),",
+         "line" : 1129,
+         "module" : "sixteen"
+      },
+      {
+         "context" : "\t\t    (state->completed ? \"COMPLETED! \" : \"\"),",
+         "line" : 1257,
+         "module" : "twiddle"
+      }
+   ],
+   "Cancel" : [
+      {
+         "context" : "            return \"Cancel\";",
+         "line" : 1993,
+         "module" : "pearl"
+      },
+      {
+         "context" : "        if (ui->cur_jumping) return \"Cancel\";",
+         "line" : 839,
+         "module" : "pegs"
+      },
+      {
+         "context" : "            if (!ui->dragged) return \"Cancel\";",
+         "line" : 2395,
+         "module" : "rect"
+      },
+      {
+         "context" : "            return \"Cancel\";",
+         "line" : 2397,
+         "module" : "rect"
+      },
+      {
+         "context" : "            return \"Cancel\";",
+         "line" : 1491,
+         "module" : "signpost"
+      }
+   ],
+   "Cannot move! %s" : [
+      {
+         "context" : "\t    sprintf(status, \"Cannot move! %s\", score);",
+         "line" : 1593,
+         "module" : "samegame"
+      }
+   ],
+   "Chain at (%d,%d) numbered for preference at %d (colour %d): %s." : [
+      {
+         "context" : "        debug((\"Chain at (%d,%d) numbered for preference at %d (colour %d): %s.\",",
+         "line" : 996,
+         "module" : "signpost"
+      }
+   ],
+   "Chain at (%d,%d) using next available colour: %s." : [
+      {
+         "context" : "        debug((\"Chain at (%d,%d) using next available colour: %s.\",",
+         "line" : 1000,
+         "module" : "signpost"
+      }
+   ],
+   "Circle" : [
+      {
+         "context" : "        return button == CURSOR_SELECT ? \"Black\" : \"Circle\";",
+         "line" : 1513,
+         "module" : "singles"
+      }
+   ],
+   "Clear" : [
+      {
+         "context" : "          case TENT: case NONTENT: return \"Clear\";",
+         "line" : 1486,
+         "module" : "tents"
+      },
+      {
+         "context" : "              case CURSOR_SELECT: return (ef & E_TRACK) ? \"Clear\" : \"Track\";",
+         "line" : 2177,
+         "module" : "tracks"
+      },
+      {
+         "context" : "              case CURSOR_SELECT2: return (ef & E_NOTRACK) ? \"Clear\" : \"X\";",
+         "line" : 2178,
+         "module" : "tracks"
+      },
+      {
+         "context" : "              case CURSOR_SELECT: return (sf & S_TRACK) ? \"Clear\" : \"Track\";",
+         "line" : 2185,
+         "module" : "tracks"
+      },
+      {
+         "context" : "              case CURSOR_SELECT2: return (sf & S_NOTRACK) ? \"Clear\" : \"X\";",
+         "line" : 2186,
+         "module" : "tracks"
+      },
+      {
+         "context" : "        if (xi >= 0 && !state->common->fixed[xi]) return \"Clear\";",
+         "line" : 1762,
+         "module" : "undead"
+      }
+   ],
+   "Clue did not provide 2 direction flags" : [
+      {
+         "context" : "                return \"Clue did not provide 2 direction flags\";",
+         "line" : 840,
+         "module" : "tracks"
+      }
+   ],
+   "Clue number out of range" : [
+      {
+         "context" : "\t\treturn \"Clue number out of range\";",
+         "line" : 869,
+         "module" : "towers"
+      }
+   ],
+   "Col" : [
+      {
+         "context" : "               (horizontal ? \"Row\" : \"Col\"), i,",
+         "line" : 725,
+         "module" : "unruly"
+      }
+   ],
+   "Colour out of range" : [
+      {
+         "context" : "\t    return \"Colour out of range\";",
+         "line" : 975,
+         "module" : "samegame"
+      }
+   ],
+   "Columns of sub-blocks" : [
+      {
+         "context" : "    ret[0].name = \"Columns of sub-blocks\";",
+         "line" : 455,
+         "module" : "solo"
+      }
+   ],
+   "Copy of state: " : [
+      {
+         "context" : "        debug_state(\"Copy of state: \", copy);",
+         "line" : 771,
+         "module" : "signpost"
+      }
+   ],
+   "Corrupt game description" : [
+      {
+         "context" : "\t\tassert(!\"Corrupt game description\");",
+         "line" : 984,
+         "module" : "towers"
+      }
+   ],
+   "Could not deduce a unique solution\n" : [
+      {
+         "context" : "            printf(\"Could not deduce a unique solution\\n\");",
+         "line" : 3153,
+         "module" : "tracks"
+      }
+   ],
+   "Could not format puzzle number" : [
+      {
+         "context" : "            fatal(\"Could not format puzzle number\");",
+         "line" : 175,
+         "module" : "rect"
+      },
+      {
+         "context" : "        fatal(\"Could not format puzzle number\");",
+         "line" : 208,
+         "module" : "rect"
+      }
+   ],
+   "Cursor mode" : [
+      {
+         "context" : "    cfg[PREF_CURSOR_MODE].name = \"Cursor mode\";",
+         "line" : 903,
+         "module" : "palisade"
+      }
+   ],
+   "DC: corner with 2 matching" : [
+      {
+         "context" : "        solver_op_add(ss, is[2]%w, is[2]/w, CIRCLE, \"DC: corner with 2 matching\");",
+         "line" : 897,
+         "module" : "singles"
+      },
+      {
+         "context" : "        solver_op_add(ss, is[1]%w, is[1]/w, CIRCLE, \"DC: corner with 2 matching\");",
+         "line" : 900,
+         "module" : "singles"
+      }
+   ],
+   "Data describes too many squares" : [
+      {
+         "context" : "    if (squares > wh) return \"Data describes too many squares\";",
+         "line" : 737,
+         "module" : "palisade"
+      }
+   ],
+   "Description contains invalid characters" : [
+      {
+         "context" : "            return \"Description contains invalid characters\";",
+         "line" : 347,
+         "module" : "unruly"
+      },
+      {
+         "context" : "            assert(!\"Description contains invalid characters\");",
+         "line" : 412,
+         "module" : "unruly"
+      }
+   ],
+   "Description is invalid\n" : [
+      {
+         "context" : "            fprintf(stderr, \"Description is invalid\\n\");",
+         "line" : 2153,
+         "module" : "unruly"
+      }
+   ],
+   "Description too long" : [
+      {
+         "context" : "        return \"Description too long\";",
+         "line" : 355,
+         "module" : "unruly"
+      }
+   ],
+   "Description too short" : [
+      {
+         "context" : "        return \"Description too short\";",
+         "line" : 353,
+         "module" : "unruly"
+      }
+   ],
+   "Difficulty" : [
+      {
+         "context" : "    ret[2].name = \"Difficulty\";",
+         "line" : 259,
+         "module" : "pearl"
+      },
+      {
+         "context" : "    ret[2].name = \"Difficulty\";",
+         "line" : 241,
+         "module" : "singles"
+      },
+      {
+         "context" : "    ret[2].name = \"Difficulty\";",
+         "line" : 206,
+         "module" : "slant"
+      },
+      {
+         "context" : "    ret[6].name = \"Difficulty\";",
+         "line" : 484,
+         "module" : "solo"
+      },
+      {
+         "context" : "    ret[2].name = \"Difficulty\";",
+         "line" : 386,
+         "module" : "tents"
+      },
+      {
+         "context" : "    ret[1].name = \"Difficulty\";",
+         "line" : 227,
+         "module" : "towers"
+      },
+      {
+         "context" : "    ret[2].name = \"Difficulty\";",
+         "line" : 169,
+         "module" : "tracks"
+      },
+      {
+         "context" : "    ret[2].name = \"Difficulty\";",
+         "line" : 193,
+         "module" : "undead"
+      },
+      {
+         "context" : "    ret[2].name = \"Difficulty\";",
+         "line" : 245,
+         "module" : "unequal"
+      },
+      {
+         "context" : "    ret[3].name = \"Difficulty\";",
+         "line" : 264,
+         "module" : "unruly"
+      }
+   ],
+   "Difficulty rating: %s\n" : [
+      {
+         "context" : "            printf(\"Difficulty rating: %s\\n\", pearl_diffnames[ret]);",
+         "line" : 3032,
+         "module" : "pearl"
+      },
+      {
+         "context" : "\t\tprintf(\"Difficulty rating: %s\\n\", slant_diffnames[diff]);",
+         "line" : 2418,
+         "module" : "slant"
+      },
+      {
+         "context" : "\tprintf(\"Difficulty rating: %s\\n\",",
+         "line" : 5777,
+         "module" : "solo"
+      },
+      {
+         "context" : "\t\tprintf(\"Difficulty rating: %s\\n\", tents_diffnames[diff]);",
+         "line" : 2747,
+         "module" : "tents"
+      },
+      {
+         "context" : "\t\tprintf(\"Difficulty rating: %s\\n\", towers_diffnames[ret]);",
+         "line" : 2254,
+         "module" : "towers"
+      },
+      {
+         "context" : "        printf(\"Difficulty rating: %s\\n\",",
+         "line" : 3146,
+         "module" : "tracks"
+      }
+   ],
+   "Difficulty rating: ambiguous\n" : [
+      {
+         "context" : "            printf(\"Difficulty rating: ambiguous\\n\");",
+         "line" : 3034,
+         "module" : "pearl"
+      },
+      {
+         "context" : "\t    printf(\"Difficulty rating: ambiguous\\n\");",
+         "line" : 2246,
+         "module" : "towers"
+      }
+   ],
+   "Difficulty rating: harder than Hard, or ambiguous\n" : [
+      {
+         "context" : "\t    printf(\"Difficulty rating: harder than Hard, or ambiguous\\n\");",
+         "line" : 2410,
+         "module" : "slant"
+      }
+   ],
+   "Difficulty rating: impossible (no solution exists)\n" : [
+      {
+         "context" : "            printf(\"Difficulty rating: impossible (no solution exists)\\n\");",
+         "line" : 3030,
+         "module" : "pearl"
+      },
+      {
+         "context" : "\t\tprintf(\"Difficulty rating: impossible (no solution exists)\\n\");",
+         "line" : 2416,
+         "module" : "slant"
+      },
+      {
+         "context" : "\t\tprintf(\"Difficulty rating: impossible (no solution exists)\\n\");",
+         "line" : 2745,
+         "module" : "tents"
+      },
+      {
+         "context" : "\t\tprintf(\"Difficulty rating: impossible (no solution exists)\\n\");",
+         "line" : 2252,
+         "module" : "towers"
+      }
+   ],
+   "Difficulty rating: too hard to solve internally\n" : [
+      {
+         "context" : "\t    printf(\"Difficulty rating: too hard to solve internally\\n\");",
+         "line" : 2739,
+         "module" : "tents"
+      }
+   ],
+   "Difficulty: %s\n" : [
+      {
+         "context" : "                printf(\"Difficulty: %s\\n\", unruly_diffnames[maxdiff]);",
+         "line" : 2174,
+         "module" : "unruly"
+      }
+   ],
+   "Difficulty: already solved!\n" : [
+      {
+         "context" : "                printf(\"Difficulty: already solved!\\n\");",
+         "line" : 2172,
+         "module" : "unruly"
+      }
+   ],
+   "Dimensions greater than " : [
+      {
+         "context" : "\treturn \"Dimensions greater than \"STR(ORDER_MAX)\" are not supported\";",
+         "line" : 521,
+         "module" : "solo"
+      }
+   ],
+   "Disallow consecutive 1 clues" : [
+      {
+         "context" : "    ret[3].name = \"Disallow consecutive 1 clues\";",
+         "line" : 174,
+         "module" : "tracks"
+      }
+   ],
+   "Display style for vertices" : [
+      {
+         "context" : "    cfg[PREF_VERTEX_STYLE].name = \"Display style for vertices\";",
+         "line" : 1215,
+         "module" : "untangle"
+      }
+   ],
+   "Done" : [
+      {
+         "context" : "            if ((button == CURSOR_SELECT2) == ui->erasing) return \"Done\";",
+         "line" : 2396,
+         "module" : "rect"
+      }
+   ],
+   "Dot" : [
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Fill\" : \"Dot\";",
+         "line" : 1319,
+         "module" : "range"
+      },
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Dot\" : \"Empty\";",
+         "line" : 1323,
+         "module" : "range"
+      }
+   ],
+   "Empty" : [
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Empty\" : \"Fill\";",
+         "line" : 1321,
+         "module" : "range"
+      },
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Dot\" : \"Empty\";",
+         "line" : 1323,
+         "module" : "range"
+      },
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"White\" : \"Empty\";",
+         "line" : 1550,
+         "module" : "unruly"
+      },
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Empty\" : \"Black\";",
+         "line" : 1552,
+         "module" : "unruly"
+      }
+   ],
+   "Ensure solubility" : [
+      {
+         "context" : "    ret[4].name = \"Ensure solubility\";",
+         "line" : 266,
+         "module" : "samegame"
+      }
+   ],
+   "Ensure unique solution" : [
+      {
+         "context" : "    ret[3].name = \"Ensure unique solution\";",
+         "line" : 214,
+         "module" : "rect"
+      }
+   ],
+   "Erase" : [
+      {
+         "context" : "        return button == CURSOR_SELECT ? \"Mark\" : \"Erase\";",
+         "line" : 2399,
+         "module" : "rect"
+      }
+   ],
+   "Error: can't create 1x1 puzzles" : [
+      {
+         "context" : "        if (w == 1 && h == 1) return \"Error: can't create 1x1 puzzles\";",
+         "line" : 930,
+         "module" : "range"
+      }
+   ],
+   "Error: can't create 1x2 puzzles" : [
+      {
+         "context" : "        if (w == 1 && h == 2) return \"Error: can't create 1x2 puzzles\";",
+         "line" : 928,
+         "module" : "range"
+      }
+   ],
+   "Error: can't create 2x1 puzzles" : [
+      {
+         "context" : "        if (w == 2 && h == 1) return \"Error: can't create 2x1 puzzles\";",
+         "line" : 929,
+         "module" : "range"
+      }
+   ],
+   "Error: can't create 2x2 puzzles" : [
+      {
+         "context" : "        if (w == 2 && h == 2) return \"Error: can't create 2x2 puzzles\";",
+         "line" : 927,
+         "module" : "range"
+      }
+   ],
+   "Error: height is less than 1" : [
+      {
+         "context" : "    if (h < 1) return \"Error: height is less than 1\";",
+         "line" : 922,
+         "module" : "range"
+      }
+   ],
+   "Error: size is less than 1" : [
+      {
+         "context" : "    if (w * h < 1) return \"Error: size is less than 1\";",
+         "line" : 924,
+         "module" : "range"
+      }
+   ],
+   "Error: w + h is too big" : [
+      {
+         "context" : "    if (w > SCHAR_MAX - (h - 1)) return \"Error: w + h is too big\";",
+         "line" : 923,
+         "module" : "range"
+      }
+   ],
+   "Error: width is less than 1" : [
+      {
+         "context" : "    if (w < 1) return \"Error: width is less than 1\";",
+         "line" : 921,
+         "module" : "range"
+      }
+   ],
+   "Excess junk at end of string" : [
+      {
+         "context" : "\t    return \"Excess junk at end of string\";",
+         "line" : 971,
+         "module" : "samegame"
+      },
+      {
+         "context" : "\t    err = \"Excess junk at end of string\";",
+         "line" : 437,
+         "module" : "sixteen"
+      },
+      {
+         "context" : "\t    return \"Excess junk at end of string\";",
+         "line" : 457,
+         "module" : "twiddle"
+      }
+   ],
+   "Expansion factor" : [
+      {
+         "context" : "    ret[2].name = \"Expansion factor\";",
+         "line" : 204,
+         "module" : "rect"
+      }
+   ],
+   "Expansion factor may not be negative" : [
+      {
+         "context" : "\treturn \"Expansion factor may not be negative\";",
+         "line" : 245,
+         "module" : "rect"
+      }
+   ],
+   "Expected ',' after number in game description" : [
+      {
+         "context" : "\t\treturn \"Expected ',' after number in game description\";",
+         "line" : 849,
+         "module" : "untangle"
+      }
+   ],
+   "Expected '-' after number in game description" : [
+      {
+         "context" : "\t    return \"Expected '-' after number in game description\";",
+         "line" : 841,
+         "module" : "untangle"
+      }
+   ],
+   "Expected comma after number" : [
+      {
+         "context" : "\t    return \"Expected comma after number\";",
+         "line" : 969,
+         "module" : "samegame"
+      },
+      {
+         "context" : "\t    err = \"Expected comma after number\";",
+         "line" : 433,
+         "module" : "sixteen"
+      },
+      {
+         "context" : "\t\treturn \"Expected comma after number\";",
+         "line" : 452,
+         "module" : "twiddle"
+      }
+   ],
+   "Expected commas between clues" : [
+      {
+         "context" : "\t\treturn \"Expected commas between clues\";",
+         "line" : 860,
+         "module" : "towers"
+      }
+   ],
+   "Expected jigsaw block structure in game description" : [
+      {
+         "context" : "\t    return \"Expected jigsaw block structure in game description\";",
+         "line" : 4123,
+         "module" : "solo"
+      }
+   ],
+   "Expected killer block structure in game description" : [
+      {
+         "context" : "\t    return \"Expected killer block structure in game description\";",
+         "line" : 4132,
+         "module" : "solo"
+      }
+   ],
+   "Expected killer clue grid in game description" : [
+      {
+         "context" : "\t    return \"Expected killer clue grid in game description\";",
+         "line" : 4138,
+         "module" : "solo"
+      }
+   ],
+   "Expected orientation letter after number" : [
+      {
+         "context" : "\t\treturn \"Expected orientation letter after number\";",
+         "line" : 455,
+         "module" : "twiddle"
+      }
+   ],
+   "Expecting flag URDL in game description" : [
+      {
+         "context" : "            default: why = \"Expecting flag URDL in game description\"; goto fail;",
+         "line" : 1325,
+         "module" : "unequal"
+      }
+   ],
+   "Expecting number in game description" : [
+      {
+         "context" : "            why = \"Expecting number in game description\"; goto fail;",
+         "line" : 1307,
+         "module" : "unequal"
+      }
+   ],
+   "Extreme (complex non-recursive techniques required)" : [
+      {
+         "context" : "\t       dlev.diff==DIFF_EXTREME ? \"Extreme (complex non-recursive techniques required)\":",
+         "line" : 5782,
+         "module" : "solo"
+      }
+   ],
+   "Fade grounded components" : [
+      {
+         "context" : "    ret[PREF_FADE_GROUNDED].name = \"Fade grounded components\";",
+         "line" : 1715,
+         "module" : "slant"
+      }
+   ],
+   "Faulty game description" : [
+      {
+         "context" : "        if (!*desc) return \"Faulty game description\";",
+         "line" : 1487,
+         "module" : "undead"
+      }
+   ],
+   "Fill" : [
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Fill\" : \"Dot\";",
+         "line" : 1319,
+         "module" : "range"
+      },
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Empty\" : \"Fill\";",
+         "line" : 1321,
+         "module" : "range"
+      }
+   ],
+   "Filled game:" : [
+      {
+         "context" : "    debug_state(\"Filled game:\", state);",
+         "line" : 839,
+         "module" : "signpost"
+      }
+   ],
+   "Final puzzle:\n" : [
+      {
+         "context" : "            printf(\"Final puzzle:\\n\");",
+         "line" : 1444,
+         "module" : "unruly"
+      }
+   ],
+   "Flags contradicting each other" : [
+      {
+         "context" : "                            why = \"Flags contradicting each other\"; goto fail;",
+         "line" : 1353,
+         "module" : "unequal"
+      },
+      {
+         "context" : "                            why = \"Flags contradicting each other\"; goto fail;",
+         "line" : 1359,
+         "module" : "unequal"
+      }
+   ],
+   "Flags go off grid" : [
+      {
+         "context" : "                        why = \"Flags go off grid\"; goto fail;",
+         "line" : 1347,
+         "module" : "unequal"
+      }
+   ],
+   "Found offset-pair: %d at (%d,%d) and (%d,%d)\n" : [
+      {
+         "context" : "                debug((\"Found offset-pair: %d at (%d,%d) and (%d,%d)\\n\",",
+         "line" : 964,
+         "module" : "singles"
+      }
+   ],
+   "From here" : [
+      {
+         "context" : "                    return \"From here\";",
+         "line" : 1489,
+         "module" : "signpost"
+      },
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"From here\" : \"To here\";",
+         "line" : 1493,
+         "module" : "signpost"
+      }
+   ],
+   "Game ID: %s\n" : [
+      {
+         "context" : "        printf(\"Game ID: %s\\n\", desc_gen);",
+         "line" : 2145,
+         "module" : "unruly"
+      }
+   ],
+   "Game description contained unexpected characters" : [
+      {
+         "context" : "            return \"Game description contained unexpected characters\";",
+         "line" : 836,
+         "module" : "tracks"
+      }
+   ],
+   "Game description contains unexpected characters" : [
+      {
+         "context" : "            msg = \"Game description contains unexpected characters\";",
+         "line" : 545,
+         "module" : "signpost"
+      },
+      {
+         "context" : "            msg = \"Game description contains unexpected characters\";",
+         "line" : 357,
+         "module" : "singles"
+      }
+   ],
+   "Game description is wrong length" : [
+      {
+         "context" : "\treturn \"Game description is wrong length\";",
+         "line" : 699,
+         "module" : "pegs"
+      },
+      {
+         "context" : "        msg = \"Game description is wrong length\";",
+         "line" : 351,
+         "module" : "singles"
+      }
+   ],
+   "Game description longer than expected" : [
+      {
+         "context" : "            msg = \"Game description longer than expected\";",
+         "line" : 523,
+         "module" : "signpost"
+      }
+   ],
+   "Game description shorter than expected" : [
+      {
+         "context" : "            msg = \"Game description shorter than expected\";",
+         "line" : 542,
+         "module" : "signpost"
+      },
+      {
+         "context" : "        msg = \"Game description shorter than expected\";",
+         "line" : 551,
+         "module" : "signpost"
+      }
+   ],
+   "Game has difficulty %s.\n" : [
+      {
+         "context" : "        printf(\"Game has difficulty %s.\\n\", unequal_diffnames[diff]);",
+         "line" : 2305,
+         "module" : "unequal"
+      }
+   ],
+   "Game has incomplete.\n" : [
+      {
+         "context" : "        printf(\"Game has incomplete.\\n\");",
+         "line" : 2301,
+         "module" : "unequal"
+      }
+   ],
+   "Game has multiple solutions.\n" : [
+      {
+         "context" : "        printf(\"Game has multiple solutions.\\n\");",
+         "line" : 2303,
+         "module" : "unequal"
+      }
+   ],
+   "Game is impossible.\n" : [
+      {
+         "context" : "        printf(\"Game is impossible.\\n\");",
+         "line" : 2299,
+         "module" : "unequal"
+      }
+   ],
+   "Game was %s.\n\n" : [
+      {
+         "context" : "        printf(\"Game was %s.\\n\\n\",",
+         "line" : 2053,
+         "module" : "singles"
+      }
+   ],
+   "Generated puzzle %s at chosen difficulty %s\n" : [
+      {
+         "context" : "        debug((\"Generated puzzle %s at chosen difficulty %s\\n\",",
+         "line" : 1269,
+         "module" : "singles"
+      }
+   ],
+   "Generating puzzle with parameters %s\n" : [
+      {
+         "context" : "        printf(\"Generating puzzle with parameters %s\\n\",",
+         "line" : 2135,
+         "module" : "unruly"
+      }
+   ],
+   "Generator should not have created impossible puzzle" : [
+      {
+         "context" : "        assert(!\"Generator should not have created impossible puzzle\");",
+         "line" : 639,
+         "module" : "tracks"
+      }
+   ],
+   "Generator: Attempt to fill grid\n" : [
+      {
+         "context" : "        printf(\"Generator: Attempt to fill grid\\n\");",
+         "line" : 1318,
+         "module" : "unruly"
+      }
+   ],
+   "Generator: adding random black cell" : [
+      {
+         "context" : "        solver_op_add(ss, i%w, i/w, BLACK, \"Generator: adding random black cell\");",
+         "line" : 1366,
+         "module" : "singles"
+      }
+   ],
+   "Ghost" : [
+      {
+         "context" : "    keys[0].label = dupstr(\"Ghost\");",
+         "line" : 1340,
+         "module" : "undead"
+      }
+   ],
+   "Green" : [
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Tent\" : \"Green\";",
+         "line" : 1485,
+         "module" : "tents"
+      }
+   ],
+   "Grey" : [
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"White\" : \"Grey\";",
+         "line" : 1278,
+         "module" : "pattern"
+      },
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Grey\" : \"Black\";",
+         "line" : 1280,
+         "module" : "pattern"
+      }
+   ],
+   "Grid area must be greater than 1" : [
+      {
+         "context" : "\t    return \"Grid area must be greater than 1\";",
+         "line" : 303,
+         "module" : "samegame"
+      }
+   ],
+   "Grid area must be greater than one" : [
+      {
+         "context" : "\treturn \"Grid area must be greater than one\";",
+         "line" : 243,
+         "module" : "rect"
+      }
+   ],
+   "Grid is too big" : [
+      {
+         "context" : "    if (params->w > 54 / params->h)     return \"Grid is too big\";",
+         "line" : 218,
+         "module" : "undead"
+      }
+   ],
+   "Grid must contain at least two squares" : [
+      {
+         "context" : "        return \"Grid must contain at least two squares\";",
+         "line" : 190,
+         "module" : "pattern"
+      }
+   ],
+   "Grid size" : [
+      {
+         "context" : "    ret[0].name = \"Grid size\";",
+         "line" : 222,
+         "module" : "towers"
+      }
+   ],
+   "Grid size must be between 3 and 9" : [
+      {
+         "context" : "        return \"Grid size must be between 3 and 9\";",
+         "line" : 251,
+         "module" : "towers"
+      }
+   ],
+   "Height" : [
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 132,
+         "module" : "palisade"
+      },
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 161,
+         "module" : "pattern"
+      },
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 254,
+         "module" : "pearl"
+      },
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 163,
+         "module" : "pegs"
+      },
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 183,
+         "module" : "range"
+      },
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 199,
+         "module" : "rect"
+      },
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 251,
+         "module" : "samegame"
+      },
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 404,
+         "module" : "signpost"
+      },
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 236,
+         "module" : "singles"
+      },
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 150,
+         "module" : "sixteen"
+      },
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 201,
+         "module" : "slant"
+      },
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 381,
+         "module" : "tents"
+      },
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 164,
+         "module" : "tracks"
+      },
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 169,
+         "module" : "twiddle"
+      },
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 188,
+         "module" : "undead"
+      },
+      {
+         "context" : "    ret[1].name = \"Height\";",
+         "line" : 255,
+         "module" : "unruly"
+      }
+   ],
+   "Height must be at least 3" : [
+      {
+         "context" : "    if (params->h < 3)                  return \"Height must be at least 3\";",
+         "line" : 217,
+         "module" : "undead"
+      }
+   ],
+   "Height must be at least five" : [
+      {
+         "context" : "    if (params->h < 5) return \"Height must be at least five\";",
+         "line" : 289,
+         "module" : "pearl"
+      }
+   ],
+   "Height must be at least one" : [
+      {
+         "context" : "    if (h < 1) return \"Height must be at least one\";",
+         "line" : 170,
+         "module" : "palisade"
+      },
+      {
+         "context" : "    if (params->h < 1) return \"Height must be at least one\";",
+         "line" : 433,
+         "module" : "signpost"
+      }
+   ],
+   "Height must be at least the rotating block size" : [
+      {
+         "context" : "\treturn \"Height must be at least the rotating block size\";",
+         "line" : 219,
+         "module" : "twiddle"
+      }
+   ],
+   "INTERNAL ERROR: unrecognised difficulty code" : [
+      {
+         "context" : "\t       \"INTERNAL ERROR: unrecognised difficulty code\");",
+         "line" : 5786,
+         "module" : "solo"
+      },
+      {
+         "context" : "\t\t   \"INTERNAL ERROR: unrecognised difficulty code\");",
+         "line" : 5793,
+         "module" : "solo"
+      }
+   ],
+   "IP: next to offset-pair" : [
+      {
+         "context" : "                solver_op_add(ss, x2 + xd, y2, CIRCLE, \"IP: next to offset-pair\");",
+         "line" : 970,
+         "module" : "singles"
+      },
+      {
+         "context" : "                solver_op_add(ss, x2, y2 + yd, CIRCLE, \"IP: next to offset-pair\");",
+         "line" : 971,
+         "module" : "singles"
+      }
+   ],
+   "Impossible (no solution exists)" : [
+      {
+         "context" : "\t       dlev.diff==DIFF_IMPOSSIBLE ? \"Impossible (no solution exists)\":",
+         "line" : 5785,
+         "module" : "solo"
+      }
+   ],
+   "Impossible! %s\n" : [
+      {
+         "context" : "                fprintf(stderr, \"Impossible! %s\\n\", desc);",
+         "line" : 1949,
+         "module" : "singles"
+      }
+   ],
+   "Ink" : [
+      {
+         "context" : "        return ui->hpencil ? \"Ink\" : \"Pencil\";",
+         "line" : 4650,
+         "module" : "solo"
+      },
+      {
+         "context" : "        return ui->hpencil ? \"Ink\" : \"Pencil\";",
+         "line" : 1281,
+         "module" : "towers"
+      },
+      {
+         "context" : "        return ui->hpencil ? \"Ink\" : \"Pencil\";",
+         "line" : 1759,
+         "module" : "undead"
+      },
+      {
+         "context" : "        return ui->hpencil ? \"Ink\" : \"Pencil\";",
+         "line" : 1514,
+         "module" : "unequal"
+      }
+   ],
+   "Intermediate (intersectional analysis required)" : [
+      {
+         "context" : "\t       dlev.diff==DIFF_INTERSECT ? \"Intermediate (intersectional analysis required)\":",
+         "line" : 5780,
+         "module" : "solo"
+      }
+   ],
+   "Intermediate (sum possibilities)" : [
+      {
+         "context" : "\t\t   dlev.kdiff==DIFF_KSUMS ? \"Intermediate (sum possibilities)\":",
+         "line" : 5791,
+         "module" : "solo"
+      }
+   ],
+   "Internal error: aux_info badly formatted" : [
+      {
+         "context" : "            *error = \"Internal error: aux_info badly formatted\";",
+         "line" : 1016,
+         "module" : "untangle"
+      }
+   ],
+   "Invalid (too large) number: '5'" : [
+      {
+         "context" : "                static char buf[] = \"Invalid (too large) number: '5'\";",
+         "line" : 724,
+         "module" : "palisade"
+      }
+   ],
+   "Invalid (unprintable) character in data" : [
+      {
+         "context" : "        } else return \"Invalid (unprintable) character in data\";",
+         "line" : 734,
+         "module" : "palisade"
+      }
+   ],
+   "Invalid character in data: '?'" : [
+      {
+         "context" : "            static char buf[] = \"Invalid character in data: '?'\";",
+         "line" : 731,
+         "module" : "palisade"
+      }
+   ],
+   "Invalid character in game description" : [
+      {
+         "context" : "\treturn \"Invalid character in game description\";",
+         "line" : 701,
+         "module" : "pegs"
+      },
+      {
+         "context" : "            return \"Invalid character in game description\";",
+         "line" : 1105,
+         "module" : "range"
+      },
+      {
+         "context" : "            return \"Invalid character in game description\";",
+         "line" : 1813,
+         "module" : "rect"
+      },
+      {
+         "context" : "            return \"Invalid character in game description\";",
+         "line" : 1275,
+         "module" : "slant"
+      },
+      {
+         "context" : "\t    return \"Invalid character in game description\";",
+         "line" : 3948,
+         "module" : "solo"
+      },
+      {
+         "context" : "            return \"Invalid character in game description\";",
+         "line" : 4017,
+         "module" : "solo"
+      },
+      {
+         "context" : "\t\treturn \"Invalid character in game description\";",
+         "line" : 896,
+         "module" : "towers"
+      }
+   ],
+   "Invalid character in grid specification" : [
+      {
+         "context" : "            return \"Invalid character in grid specification\";",
+         "line" : 1230,
+         "module" : "tents"
+      },
+      {
+         "context" : "            return \"Invalid character in grid specification\";",
+         "line" : 1508,
+         "module" : "undead"
+      }
+   ],
+   "Invalid character in number list" : [
+      {
+         "context" : "            return \"Invalid character in number list\";",
+         "line" : 1243,
+         "module" : "tents"
+      },
+      {
+         "context" : "            return \"Invalid character in number list\";",
+         "line" : 850,
+         "module" : "tracks"
+      },
+      {
+         "context" : "        if (*desc != ',') return \"Invalid character in number list\";",
+         "line" : 1489,
+         "module" : "undead"
+      },
+      {
+         "context" : "        else if (*desc != ',') return \"Invalid character in number list\";",
+         "line" : 1518,
+         "module" : "undead"
+      }
+   ],
+   "Jigsaw (irregularly shaped sub-blocks)" : [
+      {
+         "context" : "    ret[3].name = \"Jigsaw (irregularly shaped sub-blocks)\";",
+         "line" : 469,
+         "module" : "solo"
+      }
+   ],
+   "Keep mouse highlight after changing a pencil mark" : [
+      {
+         "context" : "        \"Keep mouse highlight after changing a pencil mark\";",
+         "line" : 4614,
+         "module" : "solo"
+      },
+      {
+         "context" : "        \"Keep mouse highlight after changing a pencil mark\";",
+         "line" : 1237,
+         "module" : "towers"
+      },
+      {
+         "context" : "        \"Keep mouse highlight after changing a pencil mark\";",
+         "line" : 1703,
+         "module" : "undead"
+      },
+      {
+         "context" : "        \"Keep mouse highlight after changing a pencil mark\";",
+         "line" : 1482,
+         "module" : "unequal"
+      }
+   ],
+   "Killer (digit sums)" : [
+      {
+         "context" : "    ret[4].name = \"Killer (digit sums)\";",
+         "line" : 473,
+         "module" : "solo"
+      }
+   ],
+   "Killer difficulty: %s\n" : [
+      {
+         "context" : "\t    printf(\"Killer difficulty: %s\\n\",",
+         "line" : 5788,
+         "module" : "solo"
+      }
+   ],
+   "Killer puzzle dimensions must be smaller than 10" : [
+      {
+         "context" : "        return \"Killer puzzle dimensions must be smaller than 10\";",
+         "line" : 525,
+         "module" : "solo"
+      }
+   ],
+   "Lock pos" : [
+      {
+         "context" : "            return ui->cur_mode == lock_position ? \"Unlock\" : \"Lock pos\";",
+         "line" : 603,
+         "module" : "sixteen"
+      }
+   ],
+   "Lock tile" : [
+      {
+         "context" : "            return ui->cur_mode == lock_tile ? \"Unlock\" : \"Lock tile\";",
+         "line" : 601,
+         "module" : "sixteen"
+      }
+   ],
+   "MC: black square here would split white region" : [
+      {
+         "context" : "        solver_op_add(ss, x, y, CIRCLE, \"MC: black square here would split white region\");",
+         "line" : 1069,
+         "module" : "singles"
+      }
+   ],
+   "Mark" : [
+      {
+         "context" : "        return button == CURSOR_SELECT ? \"Mark\" : \"Erase\";",
+         "line" : 2399,
+         "module" : "rect"
+      }
+   ],
+   "Maximum of 9 colours" : [
+      {
+         "context" : "\treturn \"Maximum of 9 colours\";",
+         "line" : 297,
+         "module" : "samegame"
+      }
+   ],
+   "Missing separator" : [
+      {
+         "context" : "            why = \"Missing separator\"; goto fail;",
+         "line" : 1331,
+         "module" : "unequal"
+      }
+   ],
+   "Mode" : [
+      {
+         "context" : "    ret[0].name = \"Mode\";",
+         "line" : 235,
+         "module" : "unequal"
+      }
+   ],
+   "Monster count display" : [
+      {
+         "context" : "    ret[PREF_COUNT_STYLE].name = \"Monster count display\";",
+         "line" : 1715,
+         "module" : "undead"
+      }
+   ],
+   "Monster numbers do not match grid spaces" : [
+      {
+         "context" : "        return \"Monster numbers do not match grid spaces\";",
+         "line" : 1514,
+         "module" : "undead"
+      }
+   ],
+   "Monster representation" : [
+      {
+         "context" : "    ret[PREF_MONSTERS].name = \"Monster representation\";",
+         "line" : 1708,
+         "module" : "undead"
+      }
+   ],
+   "Mouse button order" : [
+      {
+         "context" : "    ret[PREF_MOUSE_BUTTON_ORDER].name = \"Mouse button order\";",
+         "line" : 1285,
+         "module" : "range"
+      },
+      {
+         "context" : "    ret[PREF_MOUSE_BUTTON_ORDER].name = \"Mouse button order\";",
+         "line" : 1707,
+         "module" : "slant"
+      }
+   ],
+   "Moves since auto-solve: %d" : [
+      {
+         "context" : "\t    sprintf(statusbuf, \"Moves since auto-solve: %d\",",
+         "line" : 1125,
+         "module" : "sixteen"
+      },
+      {
+         "context" : "\t    sprintf(statusbuf, \"Moves since auto-solve: %d\",",
+         "line" : 1253,
+         "module" : "twiddle"
+      }
+   ],
+   "Multiple solutions exist for this puzzle" : [
+      {
+         "context" : "\t*error = \"Multiple solutions exist for this puzzle\";",
+         "line" : 4330,
+         "module" : "solo"
+      },
+      {
+         "context" : "\t*error = \"Multiple solutions exist for this puzzle\";",
+         "line" : 1052,
+         "module" : "towers"
+      }
+   ],
+   "NOTRACK" : [
+      {
+         "context" : "           x, y, (f == S_TRACK ? \"TRACK\" : \"NOTRACK\"), why));",
+         "line" : 929,
+         "module" : "tracks"
+      },
+      {
+         "context" : "           (f == S_TRACK ? \"TRACK\" : \"NOTRACK\"), why));",
+         "line" : 947,
+         "module" : "tracks"
+      }
+   ],
+   "No available colours!" : [
+      {
+         "context" : "    assert(!\"No available colours!\");",
+         "line" : 1079,
+         "module" : "signpost"
+      }
+   ],
+   "No solution exists for this puzzle" : [
+      {
+         "context" : "\t*error = \"No solution exists for this puzzle\";",
+         "line" : 4328,
+         "module" : "solo"
+      },
+      {
+         "context" : "\t*error = \"No solution exists for this puzzle\";",
+         "line" : 1049,
+         "module" : "towers"
+      }
+   ],
+   "No solution found." : [
+      {
+         "context" : "        *error = \"No solution found.\";",
+         "line" : 1294,
+         "module" : "unruly"
+      }
+   ],
+   "No solution found.\n" : [
+      {
+         "context" : "            printf(\"No solution found.\\n\");",
+         "line" : 2178,
+         "module" : "unruly"
+      }
+   ],
+   "No. of colours" : [
+      {
+         "context" : "    ret[2].name = \"No. of colours\";",
+         "line" : 256,
+         "module" : "samegame"
+      }
+   ],
+   "Node linked to itself in game description" : [
+      {
+         "context" : "            return \"Node linked to itself in game description\";",
+         "line" : 853,
+         "module" : "untangle"
+      }
+   ],
+   "Not enough data in block structure specification" : [
+      {
+         "context" : "\treturn \"Not enough data in block structure specification\";",
+         "line" : 3993,
+         "module" : "solo"
+      }
+   ],
+   "Not enough data to fill grid" : [
+      {
+         "context" : "        return \"Not enough data to fill grid\";",
+         "line" : 1109,
+         "module" : "range"
+      },
+      {
+         "context" : "        return \"Not enough data to fill grid\";",
+         "line" : 1817,
+         "module" : "rect"
+      },
+      {
+         "context" : "        return \"Not enough data to fill grid\";",
+         "line" : 1279,
+         "module" : "slant"
+      },
+      {
+         "context" : "        return \"Not enough data to fill grid\";",
+         "line" : 4021,
+         "module" : "solo"
+      },
+      {
+         "context" : "\treturn \"Not enough data to fill grid\";",
+         "line" : 1235,
+         "module" : "tents"
+      },
+      {
+         "context" : "\t    return \"Not enough data to fill grid\";",
+         "line" : 900,
+         "module" : "towers"
+      },
+      {
+         "context" : "    if (area < wh) return \"Not enough data to fill grid\";",
+         "line" : 1511,
+         "module" : "undead"
+      },
+      {
+         "context" : "        why = \"Not enough data to fill grid\"; goto fail;",
+         "line" : 1336,
+         "module" : "unequal"
+      }
+   ],
+   "Not enough distinct jigsaw blocks" : [
+      {
+         "context" : "\t    return \"Not enough distinct jigsaw blocks\";",
+         "line" : 4088,
+         "module" : "solo"
+      }
+   ],
+   "Not enough numbers given after grid specification" : [
+      {
+         "context" : "            return \"Not enough numbers given after grid specification\";",
+         "line" : 1241,
+         "module" : "tents"
+      },
+      {
+         "context" : "            return \"Not enough numbers given after grid specification\";",
+         "line" : 848,
+         "module" : "tracks"
+      },
+      {
+         "context" : "        if (!*desc) return \"Not enough numbers given after grid specification\";",
+         "line" : 1517,
+         "module" : "undead"
+      }
+   ],
+   "Not enough numbers in string" : [
+      {
+         "context" : "\t    return \"Not enough numbers in string\";",
+         "line" : 965,
+         "module" : "samegame"
+      },
+      {
+         "context" : "\t    err = \"Not enough numbers in string\";",
+         "line" : 427,
+         "module" : "sixteen"
+      },
+      {
+         "context" : "\t    return \"Not enough numbers in string\";",
+         "line" : 447,
+         "module" : "twiddle"
+      }
+   ],
+   "Number of colours must be at least three" : [
+      {
+         "context" : "\t    return \"Number of colours must be at least three\";",
+         "line" : 301,
+         "module" : "samegame"
+      },
+      {
+         "context" : "\t    return \"Number of colours must be at least three\";",
+         "line" : 306,
+         "module" : "samegame"
+      }
+   ],
+   "Number of points" : [
+      {
+         "context" : "    ret[0].name = \"Number of points\";",
+         "line" : 201,
+         "module" : "untangle"
+      }
+   ],
+   "Number of points must be at least four" : [
+      {
+         "context" : "        return \"Number of points must be at least four\";",
+         "line" : 225,
+         "module" : "untangle"
+      }
+   ],
+   "Number of points must be at least one" : [
+      {
+         "context" : "        return \"Number of points must be at least one\";",
+         "line" : 228,
+         "module" : "untangle"
+      }
+   ],
+   "Number of points must not be unreasonably large" : [
+      {
+         "context" : "        return \"Number of points must not be unreasonably large\";",
+         "line" : 231,
+         "module" : "untangle"
+      }
+   ],
+   "Number of shuffling moves" : [
+      {
+         "context" : "    ret[2].name = \"Number of shuffling moves\";",
+         "line" : 155,
+         "module" : "sixteen"
+      },
+      {
+         "context" : "    ret[5].name = \"Number of shuffling moves\";",
+         "line" : 187,
+         "module" : "twiddle"
+      }
+   ],
+   "Number of shuffling moves may not be negative" : [
+      {
+         "context" : "        return \"Number of shuffling moves may not be negative\";",
+         "line" : 184,
+         "module" : "sixteen"
+      },
+      {
+         "context" : "        return \"Number of shuffling moves may not be negative\";",
+         "line" : 223,
+         "module" : "twiddle"
+      }
+   ],
+   "Number out of range" : [
+      {
+         "context" : "\t    err = \"Number out of range\";",
+         "line" : 442,
+         "module" : "sixteen"
+      }
+   ],
+   "Number out of range in game description" : [
+      {
+         "context" : "\t    return \"Number out of range in game description\";",
+         "line" : 838,
+         "module" : "untangle"
+      },
+      {
+         "context" : "\t    return \"Number out of range in game description\";",
+         "line" : 845,
+         "module" : "untangle"
+      }
+   ],
+   "Number too large" : [
+      {
+         "context" : "                msg = \"Number too large\";",
+         "line" : 531,
+         "module" : "signpost"
+      }
+   ],
+   "Number used twice" : [
+      {
+         "context" : "\t    err = \"Number used twice\";",
+         "line" : 446,
+         "module" : "sixteen"
+      }
+   ],
+   "One number per row" : [
+      {
+         "context" : "    ret[3].name = \"One number per row\";",
+         "line" : 179,
+         "module" : "twiddle"
+      }
+   ],
+   "Order must be at least 5 for Adjacent puzzles of this difficulty." : [
+      {
+         "context" : "        return \"Order must be at least 5 for Adjacent puzzles of this difficulty.\";",
+         "line" : 275,
+         "module" : "unequal"
+      }
+   ],
+   "Order must be between 3 and 32" : [
+      {
+         "context" : "        return \"Order must be between 3 and 32\";",
+         "line" : 270,
+         "module" : "unequal"
+      }
+   ],
+   "Orientation matters" : [
+      {
+         "context" : "    ret[4].name = \"Orientation matters\";",
+         "line" : 183,
+         "module" : "twiddle"
+      }
+   ],
+   "Out-of-range number in game description" : [
+      {
+         "context" : "                return \"Out-of-range number in game description\";",
+         "line" : 1100,
+         "module" : "range"
+      },
+      {
+         "context" : "                return \"Out-of-range number in game description\";",
+         "line" : 4012,
+         "module" : "solo"
+      },
+      {
+         "context" : "            why = \"Out-of-range number in game description\"; goto fail;",
+         "line" : 1311,
+         "module" : "unequal"
+      }
+   ],
+   "Out-of-range number in grid description" : [
+      {
+         "context" : "\t\t    return \"Out-of-range number in grid description\";",
+         "line" : 892,
+         "module" : "towers"
+      }
+   ],
+   "Overwrote the NUL" : [
+      {
+         "context" : "    assert(board[len] == '\\0' && \"Overwrote the NUL\");",
+         "line" : 1232,
+         "module" : "pattern"
+      }
+   ],
+   "PEARL_GUI_LOOPY" : [
+      {
+         "context" : "        switch (getenv_bool(\"PEARL_GUI_LOOPY\", -1)) {",
+         "line" : 1920,
+         "module" : "pearl"
+      }
+   ],
+   "PHO" : [
+      {
+         "context" : "    if (len != strspn(desc, \"PHO\"))",
+         "line" : 700,
+         "module" : "pegs"
+      }
+   ],
+   "PI - same col as pair" : [
+      {
+         "context" : "                        solver_op_add(ss, x, xy, BLACK, \"PI - same col as pair\");",
+         "line" : 816,
+         "module" : "singles"
+      }
+   ],
+   "PI - same row as pair" : [
+      {
+         "context" : "                        solver_op_add(ss, xy, y, BLACK, \"PI - same row as pair\");",
+         "line" : 804,
+         "module" : "singles"
+      }
+   ],
+   "PUZZLES_SHOW_CURSOR" : [
+      {
+         "context" : "    ui->show = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 891,
+         "module" : "palisade"
+      },
+      {
+         "context" : "    ret->cur_visible = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 1254,
+         "module" : "pattern"
+      },
+      {
+         "context" : "    ui->cursor_active = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 1940,
+         "module" : "pearl"
+      },
+      {
+         "context" : "    ui->cur_visible = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 792,
+         "module" : "pegs"
+      },
+      {
+         "context" : "    ui->cursor_show = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 1271,
+         "module" : "range"
+      },
+      {
+         "context" : "    ui->cur_visible = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 2228,
+         "module" : "rect"
+      },
+      {
+         "context" : "    ui->displaysel = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 1071,
+         "module" : "samegame"
+      },
+      {
+         "context" : "    ui->cshow = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 1429,
+         "module" : "signpost"
+      },
+      {
+         "context" : "    ui->cshow = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 1466,
+         "module" : "singles"
+      },
+      {
+         "context" : "    ui->cur_visible = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 577,
+         "module" : "sixteen"
+      },
+      {
+         "context" : "    ui->cur_visible = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 1692,
+         "module" : "slant"
+      },
+      {
+         "context" : "    ui->hshow = ui->hcursor = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 4595,
+         "module" : "solo"
+      },
+      {
+         "context" : "    ui->cdisp = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 1462,
+         "module" : "tents"
+      },
+      {
+         "context" : "    ui->hshow = ui->hcursor = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 1216,
+         "module" : "towers"
+      },
+      {
+         "context" : "    ui->cursor_active = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 2026,
+         "module" : "tracks"
+      },
+      {
+         "context" : "    ui->cur_visible = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 615,
+         "module" : "twiddle"
+      },
+      {
+         "context" : "        getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 1687,
+         "module" : "undead"
+      },
+      {
+         "context" : "    ui->hshow = ui->hcursor = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 1463,
+         "module" : "unequal"
+      },
+      {
+         "context" : "    ret->cursor = getenv_bool(\"PUZZLES_SHOW_CURSOR\", false);",
+         "line" : 1522,
+         "module" : "unruly"
+      }
+   ],
+   "Palisade" : [
+      {
+         "context" : "    \"Palisade\", \"games.palisade\", \"palisade\",",
+         "line" : 1535,
+         "module" : "palisade"
+      }
+   ],
+   "Parameters are invalid\n" : [
+      {
+         "context" : "            fprintf(stderr, \"Parameters are invalid\\n\");",
+         "line" : 2124,
+         "module" : "unruly"
+      }
+   ],
+   "Pattern" : [
+      {
+         "context" : "    \"Pattern\", \"games.pattern\", \"pattern\",",
+         "line" : 2087,
+         "module" : "pattern"
+      }
+   ],
+   "Pearl" : [
+      {
+         "context" : "    \"Pearl\", \"games.pearl\", \"pearl\",",
+         "line" : 2798,
+         "module" : "pearl"
+      }
+   ],
+   "Pegs" : [
+      {
+         "context" : "    \"Pegs\", \"games.pegs\", \"pegs\",",
+         "line" : 1355,
+         "module" : "pegs"
+      }
+   ],
+   "Pencil" : [
+      {
+         "context" : "        return ui->hpencil ? \"Ink\" : \"Pencil\";",
+         "line" : 4650,
+         "module" : "solo"
+      },
+      {
+         "context" : "        return ui->hpencil ? \"Ink\" : \"Pencil\";",
+         "line" : 1281,
+         "module" : "towers"
+      },
+      {
+         "context" : "        return ui->hpencil ? \"Ink\" : \"Pencil\";",
+         "line" : 1759,
+         "module" : "undead"
+      },
+      {
+         "context" : "        return ui->hpencil ? \"Ink\" : \"Pencil\";",
+         "line" : 1514,
+         "module" : "unequal"
+      }
+   ],
+   "Puzzle appearance" : [
+      {
+         "context" : "    ret[PREF_APPEARANCE].name = \"Puzzle appearance\";",
+         "line" : 1961,
+         "module" : "pearl"
+      },
+      {
+         "context" : "    ret[PREF_APPEARANCE].name = \"Puzzle appearance\";",
+         "line" : 1242,
+         "module" : "towers"
+      }
+   ],
+   "Puzzle generated in %i attempts\n" : [
+      {
+         "context" : "            printf(\"Puzzle generated in %i attempts\\n\", attempts);",
+         "line" : 1393,
+         "module" : "unruly"
+      }
+   ],
+   "Puzzle is impossible." : [
+      {
+         "context" : "        *error = \"Puzzle is impossible.\";",
+         "line" : 1374,
+         "module" : "signpost"
+      }
+   ],
+   "Puzzle is inconsistent" : [
+      {
+         "context" : "        *error = \"Puzzle is inconsistent\";",
+         "line" : 1571,
+         "module" : "undead"
+      }
+   ],
+   "Puzzle is inconsistent\n" : [
+      {
+         "context" : "            printf(\"Puzzle is inconsistent\\n\");",
+         "line" : 3041,
+         "module" : "pearl"
+      },
+      {
+         "context" : "\t\tprintf(\"Puzzle is inconsistent\\n\");",
+         "line" : 2424,
+         "module" : "slant"
+      },
+      {
+         "context" : "\t\tprintf(\"Puzzle is inconsistent\\n\");",
+         "line" : 2753,
+         "module" : "tents"
+      },
+      {
+         "context" : "\t\tprintf(\"Puzzle is inconsistent\\n\");",
+         "line" : 2257,
+         "module" : "towers"
+      },
+      {
+         "context" : "        printf(\"Puzzle is inconsistent\\n\");",
+         "line" : 3144,
+         "module" : "tracks"
+      }
+   ],
+   "Puzzle is invalid." : [
+      {
+         "context" : "        *error = \"Puzzle is invalid.\";",
+         "line" : 1296,
+         "module" : "unruly"
+      }
+   ],
+   "Puzzle is invalid.\n" : [
+      {
+         "context" : "            printf(\"Puzzle is invalid.\\n\");",
+         "line" : 2180,
+         "module" : "unruly"
+      }
+   ],
+   "Puzzle is soluble.\n" : [
+      {
+         "context" : "        printf(\"Puzzle is soluble.\\n\");",
+         "line" : 2456,
+         "module" : "signpost"
+      }
+   ],
+   "Puzzle is too large" : [
+      {
+         "context" : "        return \"Puzzle is too large\";",
+         "line" : 268,
+         "module" : "singles"
+      }
+   ],
+   "Puzzle is too long for unique-rows mode" : [
+      {
+         "context" : "            return \"Puzzle is too long for unique-rows mode\";",
+         "line" : 322,
+         "module" : "unruly"
+      }
+   ],
+   "Puzzle is too tall for unique-rows mode" : [
+      {
+         "context" : "            return \"Puzzle is too tall for unique-rows mode\";",
+         "line" : 318,
+         "module" : "unruly"
+      }
+   ],
+   "Puzzle is unsolvable" : [
+      {
+         "context" : "        *error = \"Puzzle is unsolvable\";",
+         "line" : 1588,
+         "module" : "undead"
+      }
+   ],
+   "Puzzle must have one entrance and one exit" : [
+      {
+         "context" : "        return \"Puzzle must have one entrance and one exit\";",
+         "line" : 862,
+         "module" : "tracks"
+      }
+   ],
+   "Puzzle must not be unreasonably large" : [
+      {
+         "context" : "        return \"Puzzle must not be unreasonably large\";",
+         "line" : 188,
+         "module" : "pattern"
+      }
+   ],
+   "QC: corner with 4 matching" : [
+      {
+         "context" : "        solver_op_add(ss, is[0]%w, is[0]/w, BLACK, \"QC: corner with 4 matching\");",
+         "line" : 887,
+         "module" : "singles"
+      },
+      {
+         "context" : "        solver_op_add(ss, is[3]%w, is[3]/w, BLACK, \"QC: corner with 4 matching\");",
+         "line" : 888,
+         "module" : "singles"
+      }
+   ],
+   "RANGE_SWAP_BUTTONS" : [
+      {
+         "context" : "        swap_buttons = getenv_bool(\"RANGE_SWAP_BUTTONS\", -1);",
+         "line" : 1260,
+         "module" : "range"
+      }
+   ],
+   "Ran out of randomisation attempts, re-generating.\n" : [
+      {
+         "context" : "            debug((\"Ran out of randomisation attempts, re-generating.\\n\"));",
+         "line" : 1416,
+         "module" : "singles"
+      }
+   ],
+   "Range" : [
+      {
+         "context" : "    \"Range\", \"games.range\", \"range\",",
+         "line" : 1854,
+         "module" : "range"
+      }
+   ],
+   "Re-randomising numbers under black squares.\n" : [
+      {
+         "context" : "        debug((\"Re-randomising numbers under black squares.\\n\"));",
+         "line" : 1419,
+         "module" : "singles"
+      }
+   ],
+   "Rectangles" : [
+      {
+         "context" : "    \"Rectangles\", \"games.rectangles\", \"rect\",",
+         "line" : 2998,
+         "module" : "rect"
+      }
+   ],
+   "Region colouring after duplicate removal:" : [
+      {
+         "context" : "    debug((\"Region colouring after duplicate removal:\"));",
+         "line" : 1135,
+         "module" : "signpost"
+      }
+   ],
+   "Region size" : [
+      {
+         "context" : "    ret[2].name = \"Region size\";",
+         "line" : 136,
+         "module" : "palisade"
+      }
+   ],
+   "Region size can't be two unless width or height is one" : [
+      {
+         "context" : "        return \"Region size can't be two unless width or height is one\";",
+         "line" : 182,
+         "module" : "palisade"
+      }
+   ],
+   "Region size must be at least one" : [
+      {
+         "context" : "    if (k < 1) return \"Region size must be at least one\";",
+         "line" : 168,
+         "module" : "palisade"
+      }
+   ],
+   "Region size must be less than the grid area" : [
+      {
+         "context" : "    if (k == wh) return \"Region size must be less than the grid area\";",
+         "line" : 178,
+         "module" : "palisade"
+      }
+   ],
+   "Region size must divide grid area" : [
+      {
+         "context" : "    if (wh % k) return \"Region size must divide grid area\";",
+         "line" : 174,
+         "module" : "palisade"
+      }
+   ],
+   "Region size: %d" : [
+      {
+         "context" : "        sprintf(buf, \"Region size: %d\", state->shared->params.k);",
+         "line" : 1340,
+         "module" : "palisade"
+      }
+   ],
+   "Remove" : [
+      {
+         "context" : "            return button == CURSOR_SELECT2 ? \"Unselect\" : \"Remove\";",
+         "line" : 1105,
+         "module" : "samegame"
+      },
+      {
+         "context" : "        if (f & F_CIRCLE) return \"Remove\";",
+         "line" : 1512,
+         "module" : "singles"
+      }
+   ],
+   "Restore" : [
+      {
+         "context" : "        if (f & F_BLACK) return \"Restore\";",
+         "line" : 1511,
+         "module" : "singles"
+      }
+   ],
+   "Rotating block size" : [
+      {
+         "context" : "    ret[2].name = \"Rotating block size\";",
+         "line" : 174,
+         "module" : "twiddle"
+      }
+   ],
+   "Rotating block size must be at least two" : [
+      {
+         "context" : "\treturn \"Rotating block size must be at least two\";",
+         "line" : 215,
+         "module" : "twiddle"
+      }
+   ],
+   "Row" : [
+      {
+         "context" : "               (horizontal ? \"Row\" : \"Col\"), i,",
+         "line" : 725,
+         "module" : "unruly"
+      }
+   ],
+   "Row dimension must be positive" : [
+      {
+         "context" : "        return \"Row dimension must be positive\";",
+         "line" : 517,
+         "module" : "solo"
+      }
+   ],
+   "Rows of sub-blocks" : [
+      {
+         "context" : "    ret[1].name = \"Rows of sub-blocks\";",
+         "line" : 460,
+         "module" : "solo"
+      }
+   ],
+   "Rubbish at end of game description" : [
+      {
+         "context" : "    if (*p) return \"Rubbish at end of game description\";",
+         "line" : 906,
+         "module" : "towers"
+      }
+   ],
+   "SB - adjacent to black square" : [
+      {
+         "context" : "        solver_op_add(ss, x, y, CIRCLE, \"SB - adjacent to black square\");",
+         "line" : 670,
+         "module" : "singles"
+      }
+   ],
+   "SC - number on same row/col as circled" : [
+      {
+         "context" : "        solver_op_add(ss, x, y, BLACK, \"SC - number on same row/col as circled\");",
+         "line" : 688,
+         "module" : "singles"
+      }
+   ],
+   "SIGNPOST_GEARS" : [
+      {
+         "context" : "        gear_mode = getenv_bool(\"SIGNPOST_GEARS\", -1);",
+         "line" : 1414,
+         "module" : "signpost"
+      }
+   ],
+   "SLANT_SWAP_BUTTONS" : [
+      {
+         "context" : "        swap_buttons = getenv_bool(\"SLANT_SWAP_BUTTONS\", -1);",
+         "line" : 1681,
+         "module" : "slant"
+      }
+   ],
+   "SNEAKY: only one of its number in row and col" : [
+      {
+         "context" : "                                  \"SNEAKY: only one of its number in row and col\");",
+         "line" : 1152,
+         "module" : "singles"
+      }
+   ],
+   "SOLODRAWCODE" : [
+      {
+         "context" : "#pragma code_seg(\"SOLODRAWCODE\")",
+         "line" : 4878,
+         "module" : "solo"
+      }
+   ],
+   "SOLOGAMECODE" : [
+      {
+         "context" : "#pragma code_seg(\"SOLOGAMECODE\")",
+         "line" : 3897,
+         "module" : "solo"
+      }
+   ],
+   "SOLOGENERATORCODE" : [
+      {
+         "context" : "#pragma code_seg(\"SOLOGENERATORCODE\")",
+         "line" : 2731,
+         "module" : "solo"
+      }
+   ],
+   "SOLOSOLVERCODE" : [
+      {
+         "context" : "#pragma code_seg(\"SOLOSOLVERCODE\")",
+         "line" : 774,
+         "module" : "solo"
+      }
+   ],
+   "SP/ST - between identical nums" : [
+      {
+         "context" : "                solver_op_add(ss, x+1, y, CIRCLE, \"SP/ST - between identical nums\");",
+         "line" : 771,
+         "module" : "singles"
+      },
+      {
+         "context" : "                solver_op_add(ss, x, y+1, CIRCLE, \"SP/ST - between identical nums\");",
+         "line" : 778,
+         "module" : "singles"
+      }
+   ],
+   "Same Game" : [
+      {
+         "context" : "    \"Same Game\", \"games.samegame\", \"samegame\",",
+         "line" : 1646,
+         "module" : "samegame"
+      }
+   ],
+   "Score: %d" : [
+      {
+         "context" : "\tsprintf(score, \"Score: %d\", state->score);",
+         "line" : 1588,
+         "module" : "samegame"
+      }
+   ],
+   "Scoring system" : [
+      {
+         "context" : "    ret[3].name = \"Scoring system\";",
+         "line" : 261,
+         "module" : "samegame"
+      }
+   ],
+   "Scoring system not recognised" : [
+      {
+         "context" : "\treturn \"Scoring system not recognised\";",
+         "line" : 314,
+         "module" : "samegame"
+      }
+   ],
+   "Select" : [
+      {
+         "context" : "        if (state->grid[ui->cur_y*w+ui->cur_x] == GRID_PEG) return \"Select\";",
+         "line" : 840,
+         "module" : "pegs"
+      },
+      {
+         "context" : "            return \"Select\";",
+         "line" : 1110,
+         "module" : "samegame"
+      }
+   ],
+   "Show edges that cross another edge" : [
+      {
+         "context" : "    cfg[PREF_SHOW_CROSSED_EDGES].name = \"Show edges that cross another edge\";",
+         "line" : 1210,
+         "module" : "untangle"
+      }
+   ],
+   "Show numbers on black squares" : [
+      {
+         "context" : "    ret[PREF_SHOW_BLACK_NUMS].name = \"Show numbers on black squares\";",
+         "line" : 1478,
+         "module" : "singles"
+      }
+   ],
+   "Signpost" : [
+      {
+         "context" : "    \"Signpost\", \"games.signpost\", \"signpost\",",
+         "line" : 2312,
+         "module" : "signpost"
+      }
+   ],
+   "Simple (maximum sum analysis required)" : [
+      {
+         "context" : "\t\t   dlev.kdiff==DIFF_KMINMAX ? \"Simple (maximum sum analysis required)\":",
+         "line" : 5790,
+         "module" : "solo"
+      }
+   ],
+   "Singles" : [
+      {
+         "context" : "    \"Singles\", \"games.singles\", \"singles\",",
+         "line" : 1873,
+         "module" : "singles"
+      }
+   ],
+   "Sixteen" : [
+      {
+         "context" : "    \"Sixteen\", \"games.sixteen\", \"sixteen\",",
+         "line" : 1179,
+         "module" : "sixteen"
+      }
+   ],
+   "Size (s*s)" : [
+      {
+         "context" : "    ret[1].name = \"Size (s*s)\";",
+         "line" : 240,
+         "module" : "unequal"
+      }
+   ],
+   "Slant" : [
+      {
+         "context" : "    \"Slant\", \"games.slant\", \"slant\",",
+         "line" : 2301,
+         "module" : "slant"
+      }
+   ],
+   "Slide" : [
+      {
+         "context" : "            return button == CURSOR_SELECT2 ? \"Back\" : \"Slide\";",
+         "line" : 599,
+         "module" : "sixteen"
+      }
+   ],
+   "Snap points to a grid" : [
+      {
+         "context" : "    cfg[PREF_SNAP_TO_GRID].name = \"Snap points to a grid\";",
+         "line" : 1205,
+         "module" : "untangle"
+      }
+   ],
+   "Soak-generating a %dx%d grid.\n" : [
+      {
+         "context" : "    printf(\"Soak-generating a %dx%d grid.\\n\", p->w, p->h);",
+         "line" : 2387,
+         "module" : "signpost"
+      }
+   ],
+   "Soak-generating an %s %dx%d grid, difficulty %s.\n" : [
+      {
+         "context" : "    printf(\"Soak-generating an %s %dx%d grid, difficulty %s.\\n\",",
+         "line" : 2377,
+         "module" : "unequal"
+      }
+   ],
+   "Soak-testing a %dx%d grid (any difficulty)" : [
+      {
+         "context" : "    printf(\"Soak-testing a %dx%d grid (any difficulty)\", p->w, p->h);",
+         "line" : 2866,
+         "module" : "pearl"
+      }
+   ],
+   "Soak-testing a %dx%d grid.\n" : [
+      {
+         "context" : "    printf(\"Soak-testing a %dx%d grid.\\n\", p->w, p->h);",
+         "line" : 1929,
+         "module" : "singles"
+      }
+   ],
+   "Solo" : [
+      {
+         "context" : "    \"Solo\", \"games.solo\", \"solo\",",
+         "line" : 5685,
+         "module" : "solo"
+      }
+   ],
+   "Solution not known for this puzzle" : [
+      {
+         "context" : "\t*error = \"Solution not known for this puzzle\";",
+         "line" : 1002,
+         "module" : "untangle"
+      }
+   ],
+   "Solver finished: %s" : [
+      {
+         "context" : "    debug((\"Solver finished: %s\",",
+         "line" : 1351,
+         "module" : "signpost"
+      }
+   ],
+   "Solver wants to blacken circled square (%d,%d)!\n" : [
+      {
+         "context" : "                debug((\"Solver wants to blacken circled square (%d,%d)!\\n\", op.x, op.y));",
+         "line" : 706,
+         "module" : "singles"
+      }
+   ],
+   "Solver wants to circle blackened square (%d,%d)!\n" : [
+      {
+         "context" : "                debug((\"Solver wants to circle blackened square (%d,%d)!\\n\", op.x, op.y));",
+         "line" : 726,
+         "module" : "singles"
+      }
+   ],
+   "Solver: %i,%i and %i,%i confirm %c at %i,%i\n" : [
+      {
+         "context" : "                    printf(\"Solver: %i,%i and %i,%i confirm %c at %i,%i\\n\",",
+         "line" : 565,
+         "module" : "unruly"
+      },
+      {
+         "context" : "                    printf(\"Solver: %i,%i and %i,%i confirm %c at %i,%i\\n\",",
+         "line" : 580,
+         "module" : "unruly"
+      },
+      {
+         "context" : "                    printf(\"Solver: %i,%i and %i,%i confirm %c at %i,%i\\n\",",
+         "line" : 595,
+         "module" : "unruly"
+      }
+   ],
+   "Solver: Filling %s %i with %c:" : [
+      {
+         "context" : "        printf(\"Solver: Filling %s %i with %c:\",",
+         "line" : 724,
+         "module" : "unruly"
+      }
+   ],
+   "Solver: Row %i has only one square left which must be %c\n" : [
+      {
+         "context" : "                printf(\"Solver: Row %i has only one square left which must be \"\n                       \"%c\\n\", i, (fill == N_ZERO ? '0' : '1'));",
+         "line" : 774,
+         "module" : "unruly"
+      }
+   ],
+   "Solver: Row %i nearly satisfied for %c\n" : [
+      {
+         "context" : "                    printf(\"Solver: Row %i nearly satisfied for %c\\n\", i,",
+         "line" : 925,
+         "module" : "unruly"
+      },
+      {
+         "context" : "                    printf(\"Solver: Row %i nearly satisfied for %c\\n\", i,",
+         "line" : 944,
+         "module" : "unruly"
+      },
+      {
+         "context" : "                    printf(\"Solver: Row %i nearly satisfied for %c\\n\", i,",
+         "line" : 963,
+         "module" : "unruly"
+      },
+      {
+         "context" : "                    printf(\"Solver: Row %i nearly satisfied for %c\\n\", i,",
+         "line" : 983,
+         "module" : "unruly"
+      }
+   ],
+   "Solver: Row %i satisfied for %c\n" : [
+      {
+         "context" : "                printf(\"Solver: Row %i satisfied for %c\\n\", i,",
+         "line" : 829,
+         "module" : "unruly"
+      }
+   ],
+   "Solver: forcing link through existing consecutive numbers." : [
+      {
+         "context" : "                debug((\"Solver: forcing link through existing consecutive numbers.\"));",
+         "line" : 1277,
+         "module" : "signpost"
+      }
+   ],
+   "Solver: linking (%d,%d) to only possible next (%d,%d)." : [
+      {
+         "context" : "            debug((\"Solver: linking (%d,%d) to only possible next (%d,%d).\",",
+         "line" : 1299,
+         "module" : "signpost"
+      }
+   ],
+   "Solver: linking only possible prev (%d,%d) to (%d,%d)." : [
+      {
+         "context" : "            debug((\"Solver: linking only possible prev (%d,%d) to (%d,%d).\",",
+         "line" : 1319,
+         "module" : "signpost"
+      }
+   ],
+   "Solver: matching %s %i, %i gives %c at %i,%i\n" : [
+      {
+         "context" : "                    printf(\"Solver: matching %s %i, %i gives %c at %i,%i\\n\",",
+         "line" : 677,
+         "module" : "unruly"
+      }
+   ],
+   "Solver: nowhere possible for (%d,%d) to link to." : [
+      {
+         "context" : "            debug((\"Solver: nowhere possible for (%d,%d) to link to.\", sx, sy));",
+         "line" : 1295,
+         "module" : "signpost"
+      }
+   ],
+   "Solver: nowhere possible to link to (%d,%d)" : [
+      {
+         "context" : "            debug((\"Solver: nowhere possible to link to (%d,%d)\", x, y));",
+         "line" : 1312,
+         "module" : "signpost"
+      }
+   ],
+   "Solving algorithm cannot complete this puzzle" : [
+      {
+         "context" : "\t*error = \"Solving algorithm cannot complete this puzzle\";",
+         "line" : 1124,
+         "module" : "pattern"
+      }
+   ],
+   "Sorry, I can't solve this puzzle" : [
+      {
+         "context" : "    *error = \"Sorry, I can't solve this puzzle\";",
+         "line" : 815,
+         "module" : "palisade"
+      }
+   ],
+   "Start" : [
+      {
+         "context" : "            if (ui->ndragcoords == -1) return \"Start\";",
+         "line" : 1989,
+         "module" : "pearl"
+      }
+   ],
+   "Start and end in corners" : [
+      {
+         "context" : "    ret[2].name = \"Start and end in corners\";",
+         "line" : 409,
+         "module" : "signpost"
+      }
+   ],
+   "Starting game generation, size %dx%d\n" : [
+      {
+         "context" : "    debug((\"Starting game generation, size %dx%d\\n\", w, h));",
+         "line" : 1340,
+         "module" : "singles"
+      }
+   ],
+   "State after adding blacks" : [
+      {
+         "context" : "    debug_state(\"State after adding blacks\", state);",
+         "line" : 1381,
+         "module" : "singles"
+      }
+   ],
+   "State after adding numbers" : [
+      {
+         "context" : "    debug_state(\"State after adding numbers\", state);",
+         "line" : 1409,
+         "module" : "singles"
+      }
+   ],
+   "State after latin square" : [
+      {
+         "context" : "    debug_state(\"State after latin square\", state);",
+         "line" : 1350,
+         "module" : "singles"
+      }
+   ],
+   "Stop" : [
+      {
+         "context" : "            return \"Stop\";",
+         "line" : 1990,
+         "module" : "pearl"
+      }
+   ],
+   "Stripped" : [
+      {
+         "context" : "    debug_desc(\"Stripped\", copy);",
+         "line" : 742,
+         "module" : "signpost"
+      }
+   ],
+   "Symmetry" : [
+      {
+         "context" : "    ret[5].name = \"Symmetry\";",
+         "line" : 477,
+         "module" : "solo"
+      }
+   ],
+   "TC: corner apex from 3 matching" : [
+      {
+         "context" : "        solver_op_add(ss, is[0]%w, is[0]/w, BLACK, \"TC: corner apex from 3 matching\");",
+         "line" : 891,
+         "module" : "singles"
+      }
+   ],
+   "TC: inside apex from 3 matching" : [
+      {
+         "context" : "        solver_op_add(ss, is[3]%w, is[3]/w, BLACK, \"TC: inside apex from 3 matching\");",
+         "line" : 894,
+         "module" : "singles"
+      }
+   ],
+   "TOWERS_2D" : [
+      {
+         "context" : "        three_d = getenv_bool(\"TOWERS_2D\", -1);",
+         "line" : 1203,
+         "module" : "towers"
+      }
+   ],
+   "TRACK" : [
+      {
+         "context" : "           x, y, (f == S_TRACK ? \"TRACK\" : \"NOTRACK\"), why));",
+         "line" : 929,
+         "module" : "tracks"
+      },
+      {
+         "context" : "           (f == S_TRACK ? \"TRACK\" : \"NOTRACK\"), why));",
+         "line" : 947,
+         "module" : "tracks"
+      }
+   ],
+   "TRACK square/2 NOTRACK edges" : [
+      {
+         "context" : "                                               \"TRACK square/2 NOTRACK edges\");",
+         "line" : 989,
+         "module" : "tracks"
+      }
+   ],
+   "TRACK square/2 TRACK edges" : [
+      {
+         "context" : "                                               \"TRACK square/2 TRACK edges\");",
+         "line" : 1003,
+         "module" : "tracks"
+      }
+   ],
+   "Tent" : [
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Tent\" : \"Green\";",
+         "line" : 1485,
+         "module" : "tents"
+      }
+   ],
+   "Tent or non-tent placed off the grid" : [
+      {
+         "context" : "                return \"Tent or non-tent placed off the grid\";",
+         "line" : 1228,
+         "module" : "tents"
+      }
+   ],
+   "Tents" : [
+      {
+         "context" : "    \"Tents\", \"games.tents\", \"tents\",",
+         "line" : 2629,
+         "module" : "tents"
+      }
+   ],
+   "This board type is only supported at 5x7, 5x9, 7x7, 7x9, and 9x9" : [
+      {
+         "context" : "            return \"This board type is only supported at \"\n                \"5x7, 5x9, 7x7, 7x9, and 9x9\";",
+         "line" : 215,
+         "module" : "pegs"
+      }
+   ],
+   "This board type is only supported at 7x7" : [
+      {
+         "context" : "\t    return \"This board type is only supported at 7x7\";",
+         "line" : 227,
+         "module" : "pegs"
+      }
+   ],
+   "This puzzle instance contains a contradiction" : [
+      {
+         "context" : "    } else *error = \"This puzzle instance contains a contradiction\";",
+         "line" : 337,
+         "module" : "range"
+      }
+   ],
+   "This puzzle is not self-consistent" : [
+      {
+         "context" : "\t\t*error = \"This puzzle is not self-consistent\";",
+         "line" : 1576,
+         "module" : "slant"
+      },
+      {
+         "context" : "\t\t*error = \"This puzzle is not self-consistent\";",
+         "line" : 1364,
+         "module" : "tents"
+      }
+   ],
+   "This should never happen" : [
+      {
+         "context" : "                        assert(!\"This should never happen\");",
+         "line" : 760,
+         "module" : "samegame"
+      }
+   ],
+   "This should never happen, so we don't need to create blocknames" : [
+      {
+         "context" : "    assert(!\"This should never happen, so we don't need to create blocknames\");",
+         "line" : 3693,
+         "module" : "solo"
+      }
+   ],
+   "To here" : [
+      {
+         "context" : "                    return \"To here\";",
+         "line" : 1486,
+         "module" : "signpost"
+      },
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"From here\" : \"To here\";",
+         "line" : 1493,
+         "module" : "signpost"
+      }
+   ],
+   "Too few clues for grid size" : [
+      {
+         "context" : "\t    return \"Too few clues for grid size\";",
+         "line" : 856,
+         "module" : "towers"
+      }
+   ],
+   "Too few holes in game description" : [
+      {
+         "context" : "        return \"Too few holes in game description\";",
+         "line" : 710,
+         "module" : "pegs"
+      }
+   ],
+   "Too few pegs in game description" : [
+      {
+         "context" : "        return \"Too few pegs in game description\";",
+         "line" : 708,
+         "module" : "pegs"
+      }
+   ],
+   "Too many clues for grid size" : [
+      {
+         "context" : "\treturn \"Too many clues for grid size\";",
+         "line" : 873,
+         "module" : "towers"
+      }
+   ],
+   "Too many colours makes given grid size impossible" : [
+      {
+         "context" : "\t    return \"Too many colours makes given grid size impossible\";",
+         "line" : 310,
+         "module" : "samegame"
+      }
+   ],
+   "Too many distinct jigsaw blocks" : [
+      {
+         "context" : "\t\t    return \"Too many distinct jigsaw blocks\";",
+         "line" : 4076,
+         "module" : "solo"
+      }
+   ],
+   "Too much data in block structure specification" : [
+      {
+         "context" : "                return \"Too much data in block structure specification\";",
+         "line" : 3963,
+         "module" : "solo"
+      }
+   ],
+   "Too much data to fill grid" : [
+      {
+         "context" : "\treturn \"Too much data to fill grid\";",
+         "line" : 1237,
+         "module" : "tents"
+      },
+      {
+         "context" : "    else if (area > wh) return \"Too much data to fill grid\";",
+         "line" : 1512,
+         "module" : "undead"
+      },
+      {
+         "context" : "            why = \"Too much data to fill grid\"; goto fail;",
+         "line" : 1303,
+         "module" : "unequal"
+      }
+   ],
+   "Too much data to fit in grid" : [
+      {
+         "context" : "        return \"Too much data to fit in grid\";",
+         "line" : 1112,
+         "module" : "range"
+      },
+      {
+         "context" : "        return \"Too much data to fit in grid\";",
+         "line" : 1820,
+         "module" : "rect"
+      },
+      {
+         "context" : "        return \"Too much data to fit in grid\";",
+         "line" : 1282,
+         "module" : "slant"
+      },
+      {
+         "context" : "        return \"Too much data to fit in grid\";",
+         "line" : 4024,
+         "module" : "solo"
+      },
+      {
+         "context" : "\t    return \"Too much data to fit in grid\";",
+         "line" : 903,
+         "module" : "towers"
+      }
+   ],
+   "Towers" : [
+      {
+         "context" : "    \"Towers\", \"games.towers\", \"towers\",",
+         "line" : 2128,
+         "module" : "towers"
+      }
+   ],
+   "Track" : [
+      {
+         "context" : "              case CURSOR_SELECT: return (ef & E_TRACK) ? \"Clear\" : \"Track\";",
+         "line" : 2177,
+         "module" : "tracks"
+      },
+      {
+         "context" : "              case CURSOR_SELECT: return (sf & S_TRACK) ? \"Clear\" : \"Track\";",
+         "line" : 2185,
+         "module" : "tracks"
+      }
+   ],
+   "Train Tracks" : [
+      {
+         "context" : "    \"Train Tracks\", \"games.tracks\", \"tracks\",",
+         "line" : 3038,
+         "module" : "tracks"
+      }
+   ],
+   "Trivial (blockwise positional elimination only)" : [
+      {
+         "context" : "\t       dlev.diff==DIFF_BLOCK ? \"Trivial (blockwise positional elimination only)\":",
+         "line" : 5778,
+         "module" : "solo"
+      }
+   ],
+   "Trivial (single square cages only)" : [
+      {
+         "context" : "\t\t   dlev.kdiff==DIFF_KSINGLE ? \"Trivial (single square cages only)\":",
+         "line" : 5789,
+         "module" : "solo"
+      }
+   ],
+   "Turn left" : [
+      {
+         "context" : "      case CURSOR_SELECT: return \"Turn left\";",
+         "line" : 635,
+         "module" : "twiddle"
+      }
+   ],
+   "Turn right" : [
+      {
+         "context" : "      case CURSOR_SELECT2: return \"Turn right\";",
+         "line" : 636,
+         "module" : "twiddle"
+      }
+   ],
+   "Twiddle" : [
+      {
+         "context" : "    \"Twiddle\", \"games.twiddle\", \"twiddle\",",
+         "line" : 1273,
+         "module" : "twiddle"
+      }
+   ],
+   "Unable to find a unique solution\n" : [
+      {
+         "context" : "            printf(\"Unable to find a unique solution\\n\");",
+         "line" : 3043,
+         "module" : "pearl"
+      },
+      {
+         "context" : "\t    printf(\"Unable to find a unique solution\\n\");",
+         "line" : 2412,
+         "module" : "slant"
+      },
+      {
+         "context" : "\t    printf(\"Unable to find a unique solution\\n\");",
+         "line" : 2741,
+         "module" : "tents"
+      },
+      {
+         "context" : "\t    printf(\"Unable to find a unique solution\\n\");",
+         "line" : 2248,
+         "module" : "towers"
+      }
+   ],
+   "Unable to find a unique solution for this puzzle" : [
+      {
+         "context" : "\t\t*error = \"Unable to find a unique solution for this puzzle\";",
+         "line" : 1578,
+         "module" : "slant"
+      },
+      {
+         "context" : "\t\t*error = \"Unable to find a unique solution for this puzzle\";",
+         "line" : 1366,
+         "module" : "tents"
+      }
+   ],
+   "Unable to find solution" : [
+      {
+         "context" : "        *error = \"Unable to find solution\";",
+         "line" : 1844,
+         "module" : "pearl"
+      },
+      {
+         "context" : "        *error = \"Unable to find solution\";",
+         "line" : 1681,
+         "module" : "tracks"
+      }
+   ],
+   "Unable to generate %s %dx%d after %d attempts.\n" : [
+      {
+         "context" : "                printf(\"Unable to generate %s %dx%d after %d attempts.\\n\",",
+         "line" : 1251,
+         "module" : "unequal"
+      }
+   ],
+   "Unable to load ?validated game." : [
+      {
+         "context" : "        assert(\"Unable to load ?validated game.\");",
+         "line" : 1399,
+         "module" : "unequal"
+      }
+   ],
+   "Unable to solve puzzle." : [
+      {
+         "context" : "        *error = \"Unable to solve puzzle.\";",
+         "line" : 1376,
+         "module" : "signpost"
+      },
+      {
+         "context" : "    *error = \"Unable to solve puzzle.\";",
+         "line" : 1209,
+         "module" : "singles"
+      }
+   ],
+   "Unable to support more than 31 distinct symbols in a puzzle" : [
+      {
+         "context" : "        return \"Unable to support more than 31 distinct symbols in a puzzle\";",
+         "line" : 523,
+         "module" : "solo"
+      }
+   ],
+   "Undead" : [
+      {
+         "context" : "    \"Undead\", \"games.undead\", \"undead\",",
+         "line" : 3009,
+         "module" : "undead"
+      }
+   ],
+   "Unequal" : [
+      {
+         "context" : "            ret->mode == MODE_ADJACENT ? \"Adjacent\" : \"Unequal\",",
+         "line" : 157,
+         "module" : "unequal"
+      },
+      {
+         "context" : "    \"Unequal\", \"games.unequal\", \"unequal\",",
+         "line" : 2199,
+         "module" : "unequal"
+      }
+   ],
+   "Unexpected additional character at end of game description" : [
+      {
+         "context" : "        return \"Unexpected additional character at end of game description\";",
+         "line" : 864,
+         "module" : "tracks"
+      }
+   ],
+   "Unexpected additional data at end of game description" : [
+      {
+         "context" : "        return \"Unexpected additional data at end of game description\";",
+         "line" : 1249,
+         "module" : "tents"
+      },
+      {
+         "context" : "    if (*desc) return \"Unexpected additional data at end of game description\";",
+         "line" : 1523,
+         "module" : "undead"
+      }
+   ],
+   "Unexpected data at end of game description" : [
+      {
+         "context" : "\treturn \"Unexpected data at end of game description\";",
+         "line" : 4145,
+         "module" : "solo"
+      }
+   ],
+   "Unique rows and columns" : [
+      {
+         "context" : "    ret[2].name = \"Unique rows and columns\";",
+         "line" : 260,
+         "module" : "unruly"
+      }
+   ],
+   "Unknown difficulty level" : [
+      {
+         "context" : "        return \"Unknown difficulty level\";",
+         "line" : 293,
+         "module" : "pearl"
+      }
+   ],
+   "Unknown difficulty rating" : [
+      {
+         "context" : "            return \"Unknown difficulty rating\";",
+         "line" : 271,
+         "module" : "singles"
+      },
+      {
+         "context" : "        return \"Unknown difficulty rating\";",
+         "line" : 253,
+         "module" : "towers"
+      },
+      {
+         "context" : "    if (params->diff >= DIFFCOUNT)      return \"Unknown difficulty rating\";",
+         "line" : 219,
+         "module" : "undead"
+      },
+      {
+         "context" : "        return \"Unknown difficulty rating\";",
+         "line" : 272,
+         "module" : "unequal"
+      },
+      {
+         "context" : "        return \"Unknown difficulty rating\";",
+         "line" : 326,
+         "module" : "unruly"
+      }
+   ],
+   "Unlinking (%d,%d)." : [
+      {
+         "context" : "    debug((\"Unlinking (%d,%d).\", si%state->w, si/state->w));",
+         "line" : 1625,
+         "module" : "signpost"
+      }
+   ],
+   "Unlock" : [
+      {
+         "context" : "            return ui->cur_mode == lock_tile ? \"Unlock\" : \"Lock tile\";",
+         "line" : 601,
+         "module" : "sixteen"
+      },
+      {
+         "context" : "            return ui->cur_mode == lock_position ? \"Unlock\" : \"Lock pos\";",
+         "line" : 603,
+         "module" : "sixteen"
+      }
+   ],
+   "Unreasonable (guesswork and backtracking required)" : [
+      {
+         "context" : "\t       dlev.diff==DIFF_RECURSIVE ? \"Unreasonable (guesswork and backtracking required)\":",
+         "line" : 5783,
+         "module" : "solo"
+      }
+   ],
+   "Unruly" : [
+      {
+         "context" : "    \"Unruly\", \"games.unruly\", \"unruly\",",
+         "line" : 2024,
+         "module" : "unruly"
+      }
+   ],
+   "Unselect" : [
+      {
+         "context" : "            return button == CURSOR_SELECT2 ? \"Unselect\" : \"Remove\";",
+         "line" : 1105,
+         "module" : "samegame"
+      },
+      {
+         "context" : "        if (ui->nselected) return \"Unselect\";",
+         "line" : 1112,
+         "module" : "samegame"
+      }
+   ],
+   "Untangle" : [
+      {
+         "context" : "    \"Untangle\", \"games.untangle\", \"untangle\",",
+         "line" : 2023,
+         "module" : "untangle"
+      }
+   ],
+   "Usage: %s [--seed SEED] --soak <params> | [game_id [game_id ...]]\n" : [
+      {
+         "context" : "    fprintf(stderr, \"Usage: %s [--seed SEED] --soak <params> | [game_id [game_id ...]]\\n\", quis);",
+         "line" : 2408,
+         "module" : "unequal"
+      }
+   ],
+   "Usage: %s [-v] [--seed SEED] <params> | [game_id [game_id ...]]\n" : [
+      {
+         "context" : "            \"Usage: %s [-v] [--seed SEED] <params> | [game_id [game_id ...]]\\n\",",
+         "line" : 2083,
+         "module" : "unruly"
+      }
+   ],
+   "Vampire" : [
+      {
+         "context" : "    keys[1].label = dupstr(\"Vampire\");",
+         "line" : 1343,
+         "module" : "undead"
+      }
+   ],
+   "Victory rotation effect" : [
+      {
+         "context" : "    ret[PREF_FLASH_TYPE].name = \"Victory rotation effect\";",
+         "line" : 1451,
+         "module" : "signpost"
+      }
+   ],
+   "We can't get here" : [
+      {
+         "context" : "            assert(!\"We can't get here\");",
+         "line" : 1952,
+         "module" : "rect"
+      },
+      {
+         "context" : "            assert(!\"We can't get here\");",
+         "line" : 3917,
+         "module" : "solo"
+      }
+   ],
+   "White" : [
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Black\" : \"White\";",
+         "line" : 1276,
+         "module" : "pattern"
+      },
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"White\" : \"Grey\";",
+         "line" : 1278,
+         "module" : "pattern"
+      },
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"Black\" : \"White\";",
+         "line" : 1548,
+         "module" : "unruly"
+      },
+      {
+         "context" : "            return button == CURSOR_SELECT ? \"White\" : \"Empty\";",
+         "line" : 1550,
+         "module" : "unruly"
+      }
+   ],
+   "White cell with no escape at (%d,%d)\n" : [
+      {
+         "context" : "                debug((\"White cell with no escape at (%d,%d)\\n\", x, y));",
+         "line" : 858,
+         "module" : "singles"
+      }
+   ],
+   "Width" : [
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 128,
+         "module" : "palisade"
+      },
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 156,
+         "module" : "pattern"
+      },
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 249,
+         "module" : "pearl"
+      },
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 158,
+         "module" : "pegs"
+      },
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 179,
+         "module" : "range"
+      },
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 194,
+         "module" : "rect"
+      },
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 246,
+         "module" : "samegame"
+      },
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 399,
+         "module" : "signpost"
+      },
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 231,
+         "module" : "singles"
+      },
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 145,
+         "module" : "sixteen"
+      },
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 196,
+         "module" : "slant"
+      },
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 376,
+         "module" : "tents"
+      },
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 159,
+         "module" : "tracks"
+      },
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 164,
+         "module" : "twiddle"
+      },
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 183,
+         "module" : "undead"
+      },
+      {
+         "context" : "    ret[0].name = \"Width\";",
+         "line" : 250,
+         "module" : "unruly"
+      }
+   ],
+   "Width and height cannot both be one" : [
+      {
+         "context" : "\treturn \"Width and height cannot both be one\";",
+         "line" : 439,
+         "module" : "signpost"
+      }
+   ],
+   "Width and height must be at least 6" : [
+      {
+         "context" : "        return \"Width and height must be at least 6\";",
+         "line" : 292,
+         "module" : "unruly"
+      }
+   ],
+   "Width and height must be at least two" : [
+      {
+         "context" : "\treturn \"Width and height must be at least two\";",
+         "line" : 266,
+         "module" : "singles"
+      }
+   ],
+   "Width and height must both be at least four" : [
+      {
+         "context" : "\treturn \"Width and height must both be at least four\";",
+         "line" : 415,
+         "module" : "tents"
+      },
+      {
+         "context" : "        return \"Width and height must both be at least four\";",
+         "line" : 203,
+         "module" : "tracks"
+      }
+   ],
+   "Width and height must both be at least one" : [
+      {
+         "context" : "\treturn \"Width and height must both be at least one\";",
+         "line" : 195,
+         "module" : "pegs"
+      }
+   ],
+   "Width and height must both be at least two" : [
+      {
+         "context" : "\treturn \"Width and height must both be at least two\";",
+         "line" : 180,
+         "module" : "sixteen"
+      },
+      {
+         "context" : "\treturn \"Width and height must both be at least two\";",
+         "line" : 240,
+         "module" : "slant"
+      }
+   ],
+   "Width and height must both be even" : [
+      {
+         "context" : "        return \"Width and height must both be even\";",
+         "line" : 290,
+         "module" : "unruly"
+      }
+   ],
+   "Width and height must both be greater than three" : [
+      {
+         "context" : "\treturn \"Width and height must both be greater than three\";",
+         "line" : 193,
+         "module" : "pegs"
+      }
+   ],
+   "Width and height must both be greater than zero" : [
+      {
+         "context" : "\treturn \"Width and height must both be greater than zero\";",
+         "line" : 185,
+         "module" : "pattern"
+      },
+      {
+         "context" : "\treturn \"Width and height must both be greater than zero\";",
+         "line" : 239,
+         "module" : "rect"
+      }
+   ],
+   "Width and height must both be positive" : [
+      {
+         "context" : "\treturn \"Width and height must both be positive\";",
+         "line" : 292,
+         "module" : "samegame"
+      }
+   ],
+   "Width must be at least 3" : [
+      {
+         "context" : "    if (params->w < 3)                  return \"Width must be at least 3\";",
+         "line" : 216,
+         "module" : "undead"
+      }
+   ],
+   "Width must be at least five" : [
+      {
+         "context" : "    if (params->w < 5) return \"Width must be at least five\";",
+         "line" : 288,
+         "module" : "pearl"
+      }
+   ],
+   "Width must be at least one" : [
+      {
+         "context" : "    if (w < 1) return \"Width must be at least one\";",
+         "line" : 169,
+         "module" : "palisade"
+      },
+      {
+         "context" : "    if (params->w < 1) return \"Width must be at least one\";",
+         "line" : 432,
+         "module" : "signpost"
+      }
+   ],
+   "Width must be at least the rotating block size" : [
+      {
+         "context" : "\treturn \"Width must be at least the rotating block size\";",
+         "line" : 217,
+         "module" : "twiddle"
+      }
+   ],
+   "Width or height must be at least six for Tricky" : [
+      {
+         "context" : "\treturn \"Width or height must be at least six for Tricky\";",
+         "line" : 295,
+         "module" : "pearl"
+      }
+   ],
+   "Width times height must not be unreasonably large" : [
+      {
+         "context" : "        return \"Width times height must not be unreasonably large\";",
+         "line" : 172,
+         "module" : "palisade"
+      },
+      {
+         "context" : "        return \"Width times height must not be unreasonably large\";",
+         "line" : 291,
+         "module" : "pearl"
+      },
+      {
+         "context" : "        return \"Width times height must not be unreasonably large\";",
+         "line" : 197,
+         "module" : "pegs"
+      },
+      {
+         "context" : "        return \"Width times height must not be unreasonably large\";",
+         "line" : 241,
+         "module" : "rect"
+      },
+      {
+         "context" : "        return \"Width times height must not be unreasonably large\";",
+         "line" : 294,
+         "module" : "samegame"
+      },
+      {
+         "context" : "        return \"Width times height must not be unreasonably large\";",
+         "line" : 435,
+         "module" : "signpost"
+      },
+      {
+         "context" : "        return \"Width times height must not be unreasonably large\";",
+         "line" : 182,
+         "module" : "sixteen"
+      },
+      {
+         "context" : "        return \"Width times height must not be unreasonably large\";",
+         "line" : 242,
+         "module" : "slant"
+      },
+      {
+         "context" : "        return \"Width times height must not be unreasonably large\";",
+         "line" : 417,
+         "module" : "tents"
+      },
+      {
+         "context" : "        return \"Width times height must not be unreasonably large\";",
+         "line" : 205,
+         "module" : "tracks"
+      },
+      {
+         "context" : "        return \"Width times height must not be unreasonably large\";",
+         "line" : 221,
+         "module" : "twiddle"
+      },
+      {
+         "context" : "        return \"Width times height must not be unreasonably large\";",
+         "line" : 294,
+         "module" : "unruly"
+      }
+   ],
+   "X-type puzzle dimensions must be larger than 3" : [
+      {
+         "context" : "        return \"X-type puzzle dimensions must be larger than 3\";",
+         "line" : 527,
+         "module" : "solo"
+      }
+   ],
+   "Zombie" : [
+      {
+         "context" : "    keys[2].label = dupstr(\"Zombie\");",
+         "line" : 1346,
+         "module" : "undead"
+      }
+   ],
+   "[ no game_text_format for this size ]" : [
+      {
+         "context" : "        debug((\"[ no game_text_format for this size ]\"));",
+         "line" : 271,
+         "module" : "signpost"
+      }
+   ],
+   "above column" : [
+      {
+         "context" : "    \"above column\", \"below column\", \"left of row\", \"right of row\"",
+         "line" : 120,
+         "module" : "towers"
+      }
+   ],
+   "added solver op %s ('%s') at (%d,%d)\n" : [
+      {
+         "context" : "    debug((\"added solver op %s ('%s') at (%d,%d)\\n\",",
+         "line" : 653,
+         "module" : "singles"
+      }
+   ],
+   "adding %d%+d,%d%+d at cost %d\n" : [
+      {
+         "context" : "\t\t    printf(\"adding %d%+d,%d%+d at cost %d\\n\",",
+         "line" : 383,
+         "module" : "pegs"
+      }
+   ],
+   "adding blank cell to end of numbered region" : [
+      {
+         "context" : "                head->why = \"adding blank cell to end of numbered region\";",
+         "line" : 961,
+         "module" : "signpost"
+      }
+   ],
+   "adding blank cell to head of numbered region" : [
+      {
+         "context" : "        head->why = \"adding blank cell to head of numbered region\";",
+         "line" : 942,
+         "module" : "signpost"
+      }
+   ],
+   "adjacency failure at %d,%d\n" : [
+      {
+         "context" : "                                    printf(\"adjacency failure at %d,%d\\n\",",
+         "line" : 714,
+         "module" : "samegame"
+      }
+   ],
+   "after expansion:\n" : [
+      {
+         "context" : "            printf(\"after expansion:\\n\");",
+         "line" : 1596,
+         "module" : "rect"
+      }
+   ],
+   "after transposition:\n" : [
+      {
+         "context" : "            printf(\"after transposition:\\n\");",
+         "line" : 1627,
+         "module" : "rect"
+      }
+   ],
+   "all clues must be positive" : [
+      {
+         "context" : "                    return \"all clues must be positive\";",
+         "line" : 920,
+         "module" : "pattern"
+      }
+   ],
+   "as returned:\n" : [
+      {
+         "context" : "    printf(\"as returned:\\n\");",
+         "line" : 1206,
+         "module" : "pearl"
+      }
+   ],
+   "at least one clue is grossly excessive" : [
+      {
+         "context" : "                    return \"at least one clue is grossly excessive\";",
+         "line" : 922,
+         "module" : "pattern"
+      }
+   ],
+   "at least one column contains more numbers than will fit" : [
+      {
+         "context" : "                        return \"at least one column contains more numbers than will fit\";",
+         "line" : 927,
+         "module" : "pattern"
+      }
+   ],
+   "at least one row contains more numbers than will fit" : [
+      {
+         "context" : "                        return \"at least one row contains more numbers than will fit\";",
+         "line" : 929,
+         "module" : "pattern"
+      }
+   ],
+   "before expansion:\n" : [
+      {
+         "context" : "            printf(\"before expansion:\\n\");",
+         "line" : 1468,
+         "module" : "rect"
+      }
+   ],
+   "beginning move selection\n" : [
+      {
+         "context" : "\tprintf(\"beginning move selection\\n\");",
+         "line" : 498,
+         "module" : "pegs"
+      }
+   ],
+   "below column" : [
+      {
+         "context" : "    \"above column\", \"below column\", \"left of row\", \"right of row\"",
+         "line" : 120,
+         "module" : "towers"
+      }
+   ],
+   "button %d, cbutton %d" : [
+      {
+         "context" : "        debug((\"button %d, cbutton %d\", button, (int)((char)button)));",
+         "line" : 1650,
+         "module" : "unequal"
+      }
+   ],
+   "can't get here" : [
+      {
+         "context" : "\t    assert(!\"can't get here\");",
+         "line" : 1316,
+         "module" : "slant"
+      }
+   ],
+   "check %s from (%d,%d): 1 loose end, 2 empty squares, forcing parallel" : [
+      {
+         "context" : "        solverdebug((\"check %s from (%d,%d): 1 loose end, 2 empty squares, forcing parallel\",",
+         "line" : 1185,
+         "module" : "tracks"
+      }
+   ],
+   "check %s from (%d,%d): more loose (%d) than empty (%d), IMPOSSIBLE" : [
+      {
+         "context" : "        solverdebug((\"check %s from (%d,%d): more loose (%d) than empty (%d), IMPOSSIBLE\",",
+         "line" : 1159,
+         "module" : "tracks"
+      }
+   ],
+   "check %s from (%d,%d): nloose = empty (%d), forcing loners out." : [
+      {
+         "context" : "        solverdebug((\"check %s from (%d,%d): nloose = empty (%d), forcing loners out.\",",
+         "line" : 1164,
+         "module" : "tracks"
+      }
+   ],
+   "check_adj error (%d,%d):%d not > (%d,%d):%d" : [
+      {
+         "context" : "                debug((\"check_adj error (%d,%d):%d not > (%d,%d):%d\",",
+         "line" : 371,
+         "module" : "unequal"
+      }
+   ],
+   "check_adj error (%d,%d):%d should be | (%d,%d):%d" : [
+      {
+         "context" : "                debug((\"check_adj error (%d,%d):%d should be | (%d,%d):%d\",",
+         "line" : 357,
+         "module" : "unequal"
+      }
+   ],
+   "check_adj error (%d,%d):%d should not be | (%d,%d):%d" : [
+      {
+         "context" : "                debug((\"check_adj error (%d,%d):%d should not be | (%d,%d):%d\",",
+         "line" : 363,
+         "module" : "unequal"
+      }
+   ],
+   "check_num_error (%d,%d) duplicate %d" : [
+      {
+         "context" : "        debug((\"check_num_error (%d,%d) duplicate %d\", x, y, val));",
+         "line" : 404,
+         "module" : "unequal"
+      }
+   ],
+   "check_nums: (%d,%d) copy=%d, orig=%d." : [
+      {
+         "context" : "            debug((\"check_nums: (%d,%d) copy=%d, orig=%d.\",",
+         "line" : 303,
+         "module" : "signpost"
+      }
+   ],
+   "check_single from (%d,%d): 1 match from (%d,%d)" : [
+      {
+         "context" : "    solverdebug((\"check_single from (%d,%d): 1 match from (%d,%d)\",",
+         "line" : 1102,
+         "module" : "tracks"
+      }
+   ],
+   "circ outline: x=%.2f -> %.2f, thick=%.2f\n" : [
+      {
+         "context" : "        debug((\"circ outline: x=%.2f -> %.2f, thick=%.2f\\n\",",
+         "line" : 2631,
+         "module" : "tracks"
+      }
+   ],
+   "clue array:\n" : [
+      {
+         "context" : "\tprintf(\"clue array:\\n\");",
+         "line" : 1302,
+         "module" : "pearl"
+      },
+      {
+         "context" : "\tprintf(\"clue array:\\n\");",
+         "line" : 1404,
+         "module" : "pearl"
+      }
+   ],
+   "clue point at %d,%d implies %d,%d == %d,%d\n" : [
+      {
+         "context" : "\t\t\t    printf(\"clue point at %d,%d implies %d,%d == %d,\"\n\t\t\t\t   \"%d\\n\", x, y, mj1%w, mj1/w, mj2%w, mj2/w);",
+         "line" : 736,
+         "module" : "slant"
+      }
+   ],
+   "col %d error: target %d, track %d, notrack %d, pathret %d, trackcomplete %d" : [
+      {
+         "context" : "                debug((\"col %d error: target %d, track %d, notrack %d, \"\n                       \"pathret %d, trackcomplete %d\",",
+         "line" : 1963,
+         "module" : "tracks"
+      }
+   ],
+   "col count" : [
+      {
+         "context" : "        did += solve_count_clues_sub(state, x, w, h, target, \"col count\");",
+         "line" : 1064,
+         "module" : "tracks"
+      }
+   ],
+   "connect_numbers: chain forms a loop." : [
+      {
+         "context" : "                debug((\"connect_numbers: chain forms a loop.\"));",
+         "line" : 1033,
+         "module" : "signpost"
+      }
+   ],
+   "contains cell with immutable number" : [
+      {
+         "context" : "                head->why = \"contains cell with immutable number\";",
+         "line" : 925,
+         "module" : "signpost"
+      }
+   ],
+   "contradicts known edge at (%d,%d)" : [
+      {
+         "context" : "                                      \"contradicts known edge at (%d,%d)\",x,y);",
+         "line" : 899,
+         "module" : "slant"
+      },
+      {
+         "context" : "                                      \"contradicts known edge at (%d,%d)\",x,y);",
+         "line" : 903,
+         "module" : "slant"
+      },
+      {
+         "context" : "                                      \"contradicts known edge at (%d,%d)\",x,y);",
+         "line" : 907,
+         "module" : "slant"
+      },
+      {
+         "context" : "                                      \"contradicts known edge at (%d,%d)\",x,y);",
+         "line" : 911,
+         "module" : "slant"
+      }
+   ],
+   "corner clue at (%d,%d) forces square (%d,%d) into state %d\n" : [
+      {
+         "context" : "                                    printf(\"corner clue at (%d,%d) forces \"\n                                           \"square (%d,%d) into state %d\\n\",",
+         "line" : 517,
+         "module" : "pearl"
+      }
+   ],
+   "corner clue at (%d,%d), plus square (%d,%d) not being state %d, disconnects edge (%d,%d)-(%d,%d)\n" : [
+      {
+         "context" : "                                    printf(\"corner clue at (%d,%d), plus \"\n                                           \"square (%d,%d) not being state %d, \"\n                                           \"disconnects edge (%d,%d)-(%d,%d)\\n\",",
+         "line" : 536,
+         "module" : "pearl"
+      }
+   ],
+   "correcting %d%+d,%d%+d at cost %d\n" : [
+      {
+         "context" : "\t\t    printf(\"correcting %d%+d,%d%+d at cost %d\\n\",",
+         "line" : 367,
+         "module" : "pegs"
+      }
+   ],
+   "dead end avoidance" : [
+      {
+         "context" : "\t\t    reason = \"dead end avoidance\";",
+         "line" : 810,
+         "module" : "slant"
+      },
+      {
+         "context" : "\t\t    reason = \"dead end avoidance\";",
+         "line" : 837,
+         "module" : "slant"
+      }
+   ],
+   "deduced clues" : [
+      {
+         "context" : "\t\t\t\t\t     , \"deduced clues\"",
+         "line" : 2076,
+         "module" : "solo"
+      }
+   ],
+   "edge (%d,%d)-(%d,%d) rules out state %d for square (%d,%d)\n" : [
+      {
+         "context" : "                                    printf(\"edge (%d,%d)-(%d,%d) rules out \"\n                                           \"state %d for square (%d,%d)\\n\",",
+         "line" : 404,
+         "module" : "pearl"
+      }
+   ],
+   "edge (%d,%d)-(%d,%d) would create a shortcut loop, hence must be disconnected\n" : [
+      {
+         "context" : "                                        printf(\"edge (%d,%d)-(%d,%d) would \"\n                                               \"create a shortcut loop, hence \"\n                                               \"must be disconnected\\n\",",
+         "line" : 786,
+         "module" : "pearl"
+      }
+   ],
+   "edge (%d,%d)/%c -> %s: %s" : [
+      {
+         "context" : "    solverdebug((\"edge (%d,%d)/%c -> %s: %s\", x, y,",
+         "line" : 945,
+         "module" : "tracks"
+      }
+   ],
+   "edge check at (%d,%d): inconsistency\n" : [
+      {
+         "context" : "                        printf(\"edge check at (%d,%d): inconsistency\\n\", x, y);",
+         "line" : 422,
+         "module" : "pearl"
+      }
+   ],
+   "edges around NOTRACK" : [
+      {
+         "context" : "                    did += solve_set_eflag(state, x, y, d, E_NOTRACK, \"edges around NOTRACK\");",
+         "line" : 966,
+         "module" : "tracks"
+      }
+   ],
+   "eliminating number for rect %d at %d,%d\n" : [
+      {
+         "context" : "                        printf(\"eliminating number for rect %d at %d,%d\\n\",",
+         "line" : 865,
+         "module" : "rect"
+      }
+   ],
+   "employing %s\n" : [
+      {
+         "context" : "\t\t\tprintf(\"employing %s\\n\", reason);",
+         "line" : 861,
+         "module" : "slant"
+      },
+      {
+         "context" : "\t\t\tprintf(\"employing %s\\n\", reason);",
+         "line" : 869,
+         "module" : "slant"
+      }
+   ],
+   "ensuring number for rect %d is within rect %d's placement at %d,%d w=%d h=%d\n" : [
+      {
+         "context" : "                printf(\"ensuring number for rect %d is within\"\n                       \" rect %d's placement at %d,%d w=%d h=%d\\n\",",
+         "line" : 853,
+         "module" : "rect"
+      }
+   ],
+   "equivalence to an already filled square" : [
+      {
+         "context" : "\t\t    reason = \"equivalence to an already filled square\";",
+         "line" : 816,
+         "module" : "slant"
+      },
+      {
+         "context" : "\t\t    reason = \"equivalence to an already filled square\";",
+         "line" : 843,
+         "module" : "slant"
+      }
+   ],
+   "execute_move: %s" : [
+      {
+         "context" : "    debug((\"execute_move: %s\", move));",
+         "line" : 1710,
+         "module" : "unequal"
+      }
+   ],
+   "execute_move: move not valid: %s" : [
+      {
+         "context" : "            debug((\"execute_move: move not valid: %s\", valid));",
+         "line" : 1659,
+         "module" : "signpost"
+      }
+   ],
+   "expand[] = {" : [
+      {
+         "context" : "            printf(\"expand[] = {\");",
+         "line" : 1493,
+         "module" : "rect"
+      }
+   ],
+   "extending down\n" : [
+      {
+         "context" : "                            printf(\"extending down\\n\");",
+         "line" : 1386,
+         "module" : "rect"
+      }
+   ],
+   "extending left\n" : [
+      {
+         "context" : "                            printf(\"extending left\\n\");",
+         "line" : 1372,
+         "module" : "rect"
+      }
+   ],
+   "extending right\n" : [
+      {
+         "context" : "                            printf(\"extending right\\n\");",
+         "line" : 1344,
+         "module" : "rect"
+      }
+   ],
+   "extending up\n" : [
+      {
+         "context" : "                            printf(\"extending up\\n\");",
+         "line" : 1358,
+         "module" : "rect"
+      }
+   ],
+   "failed to read enough bitmap data\n" : [
+      {
+         "context" : "\t    fprintf(stderr, \"failed to read enough bitmap data\\n\");",
+         "line" : 2356,
+         "module" : "pattern"
+      }
+   ],
+   "failed to read width and height\n" : [
+      {
+         "context" : "\t\t    printf(\"failed to read width and height\\n\");",
+         "line" : 2313,
+         "module" : "pattern"
+      }
+   ],
+   "final grid:\n" : [
+      {
+         "context" : "        printf(\"final grid:\\n\");",
+         "line" : 874,
+         "module" : "samegame"
+      }
+   ],
+   "finished move selection\n" : [
+      {
+         "context" : "\tprintf(\"finished move selection\\n\");",
+         "line" : 502,
+         "module" : "pegs"
+      }
+   ],
+   "game_assemble: done, %d solver iterations:\n%s\n" : [
+      {
+         "context" : "        printf(\"game_assemble: done, %d solver iterations:\\n%s\\n\", gg_solved, dbg);",
+         "line" : 1128,
+         "module" : "unequal"
+      }
+   ],
+   "game_assemble: puzzle as generated is too easy.\n" : [
+      {
+         "context" : "                printf(\"game_assemble: puzzle as generated is too easy.\\n\");",
+         "line" : 1243,
+         "module" : "unequal"
+      }
+   ],
+   "game_strip: clue was redundant." : [
+      {
+         "context" : "                printf(\"game_strip: clue was redundant.\");",
+         "line" : 1156,
+         "module" : "unequal"
+      }
+   ],
+   "game_strip: done, %d solver iterations." : [
+      {
+         "context" : "        debug((\"game_strip: done, %d solver iterations.\", gg_solved));",
+         "line" : 1164,
+         "module" : "unequal"
+      }
+   ],
+   "gen:  ... adding clue at (%d,%d), new progress %d" : [
+      {
+         "context" : "            debug((\"gen:  ... adding clue at (%d,%d), new progress %d\", i%w, i/w, progress));",
+         "line" : 678,
+         "module" : "tracks"
+      }
+   ],
+   "gen:  ... removing clue at (%d,%d), still soluble without it" : [
+      {
+         "context" : "            debug((\"gen:  ... removing clue at (%d,%d), still soluble without it\", i%w, i/w));",
+         "line" : 711,
+         "module" : "tracks"
+      }
+   ],
+   "gen:  ...adding clue at (%d,%d), now soluble" : [
+      {
+         "context" : "            debug((\"gen:  ...adding clue at (%d,%d), now soluble\", i%w, i/w));",
+         "line" : 671,
+         "module" : "tracks"
+      }
+   ],
+   "gen:  ...already too easy, need new board." : [
+      {
+         "context" : "        debug((\"gen:  ...already too easy, need new board.\"));",
+         "line" : 634,
+         "module" : "tracks"
+      }
+   ],
+   "gen:  ...soluble without clues, nothing to do." : [
+      {
+         "context" : "        debug((\"gen:  ...soluble without clues, nothing to do.\"));",
+         "line" : 642,
+         "module" : "tracks"
+      }
+   ],
+   "gen: Adding clues..." : [
+      {
+         "context" : "    debug((\"gen: Adding clues...\"));",
+         "line" : 618,
+         "module" : "tracks"
+      }
+   ],
+   "gen: Finished stripping clues." : [
+      {
+         "context" : "    debug((\"gen: Finished stripping clues.\"));",
+         "line" : 715,
+         "module" : "tracks"
+      }
+   ],
+   "gen: Initial board" : [
+      {
+         "context" : "    debug_state(state, \"gen: Initial board\");",
+         "line" : 616,
+         "module" : "tracks"
+      }
+   ],
+   "gen: Initial part-solved state: " : [
+      {
+         "context" : "    debug_state(scratch, \"gen: Initial part-solved state: \");",
+         "line" : 645,
+         "module" : "tracks"
+      }
+   ],
+   "gen: Initial solve progress is %d" : [
+      {
+         "context" : "    debug((\"gen: Initial solve progress is %d\", progress));",
+         "line" : 647,
+         "module" : "tracks"
+      }
+   ],
+   "gen: Stripping clues." : [
+      {
+         "context" : "    debug((\"gen: Stripping clues.\"));",
+         "line" : 693,
+         "module" : "tracks"
+      }
+   ],
+   "gen: Unable to make soluble with clues, need new board." : [
+      {
+         "context" : "    debug((\"gen: Unable to make soluble with clues, need new board.\"));",
+         "line" : 688,
+         "module" : "tracks"
+      }
+   ],
+   "generator made impossible, restarting...\n" : [
+      {
+         "context" : "            debug((\"generator made impossible, restarting...\\n\"));",
+         "line" : 1377,
+         "module" : "singles"
+      }
+   ],
+   "generator skipping (%d,%d): %s\n" : [
+      {
+         "context" : "            debug((\"generator skipping (%d,%d): %s\\n\", i%w, i/w,",
+         "line" : 1360,
+         "module" : "singles"
+      }
+   ],
+   "gg_best_clue: b%d (%d,%d) new best [%d poss, %d clues].\n" : [
+      {
+         "context" : "                printf(\"gg_best_clue: b%d (%d,%d) new best [%d poss, %d clues].\\n\",",
+         "line" : 1075,
+         "module" : "unequal"
+      }
+   ],
+   "gg_remove_clue: removing %c at (%d,%d)" : [
+      {
+         "context" : "               printf(\"gg_remove_clue: removing %c at (%d,%d)\",",
+         "line" : 1037,
+         "module" : "unequal"
+      }
+   ],
+   "gg_remove_clue: removing %d at (%d,%d)" : [
+      {
+         "context" : "                printf(\"gg_remove_clue: removing %d at (%d,%d)\",",
+         "line" : 1024,
+         "module" : "unequal"
+      }
+   ],
+   "got to end of coloured region" : [
+      {
+         "context" : "        head->why = \"got to end of coloured region\";",
+         "line" : 990,
+         "module" : "signpost"
+      }
+   ],
+   "grid array:\n" : [
+      {
+         "context" : "\tprintf(\"grid array:\\n\");",
+         "line" : 1243,
+         "module" : "pearl"
+      }
+   ],
+   "grid with diagonal coords?!" : [
+      {
+         "context" : "                assert(!\"grid with diagonal coords?!\");",
+         "line" : 1199,
+         "module" : "pearl"
+      }
+   ],
+   "head_number: chain with non-sequential numbers!" : [
+      {
+         "context" : "                debug((\"head_number: chain with non-sequential numbers!\"));",
+         "line" : 927,
+         "module" : "signpost"
+      }
+   ],
+   "highlight old (%d,%d), new (%d,%d)" : [
+      {
+         "context" : "    debug((\"highlight old (%d,%d), new (%d,%d)\", ds->hx, ds->hy, ui->hx, ui->hy));",
+         "line" : 2047,
+         "module" : "unequal"
+      }
+   ],
+   "incomplete grid:\n" : [
+      {
+         "context" : "                    printf(\"incomplete grid:\\n\");",
+         "line" : 849,
+         "module" : "samegame"
+      }
+   ],
+   "inconsistency for (%d,%d): state %d latin %d\n" : [
+      {
+         "context" : "                printf(\"inconsistency for (%d,%d): state %d latin %d\\n\",",
+         "line" : 973,
+         "module" : "unequal"
+      }
+   ],
+   "initial grid:\n" : [
+      {
+         "context" : "            printf(\"initial grid:\\n\");",
+         "line" : 408,
+         "module" : "samegame"
+      }
+   ],
+   "insufficient extent; trying again\n" : [
+      {
+         "context" : "\tprintf(\"insufficient extent; trying again\\n\");",
+         "line" : 522,
+         "module" : "pegs"
+      }
+   ],
+   "intersectional analysis, %d in /-diagonal vs block %s" : [
+      {
+         "context" : "                                          , \"intersectional analysis,\"\n                                          \" %d in /-diagonal vs block %s\",",
+         "line" : 2328,
+         "module" : "solo"
+      }
+   ],
+   "intersectional analysis, %d in \\-diagonal vs block %s" : [
+      {
+         "context" : "                                          , \"intersectional analysis,\"\n                                          \" %d in \\\\-diagonal vs block %s\",",
+         "line" : 2295,
+         "module" : "solo"
+      }
+   ],
+   "intersectional analysis, %d in block %s vs /-diagonal" : [
+      {
+         "context" : "                                          , \"intersectional analysis,\"\n                                          \" %d in block %s vs /-diagonal\",",
+         "line" : 2336,
+         "module" : "solo"
+      }
+   ],
+   "intersectional analysis, %d in block %s vs \\-diagonal" : [
+      {
+         "context" : "                                          , \"intersectional analysis,\"\n                                          \" %d in block %s vs \\\\-diagonal\",",
+         "line" : 2303,
+         "module" : "solo"
+      }
+   ],
+   "intersectional analysis, %d in block %s vs column %d" : [
+      {
+         "context" : "                                          , \"intersectional analysis,\"\n                                          \" %d in block %s vs column %d\",",
+         "line" : 2269,
+         "module" : "solo"
+      }
+   ],
+   "intersectional analysis, %d in block %s vs row %d" : [
+      {
+         "context" : "                                          , \"intersectional analysis,\"\n                                          \" %d in block %s vs row %d\",",
+         "line" : 2235,
+         "module" : "solo"
+      }
+   ],
+   "intersectional analysis, %d in column %d vs block %s" : [
+      {
+         "context" : "                                          , \"intersectional analysis,\"\n                                          \" %d in column %d vs block %s\",",
+         "line" : 2261,
+         "module" : "solo"
+      }
+   ],
+   "intersectional analysis, %d in row %d vs block %s" : [
+      {
+         "context" : "                                          , \"intersectional analysis,\"\n                                          \" %d in row %d vs block %s\",",
+         "line" : 2227,
+         "module" : "solo"
+      }
+   ],
+   "invalid char in aux" : [
+      {
+         "context" : "                *error = \"invalid char in aux\";",
+         "line" : 1824,
+         "module" : "pearl"
+      }
+   ],
+   "invalid direction" : [
+      {
+         "context" : "                            assert(!\"invalid direction\");",
+         "line" : 1398,
+         "module" : "rect"
+      }
+   ],
+   "joining two coloured regions, swapping to larger colour" : [
+      {
+         "context" : "                    head->why = \"joining two coloured regions, swapping to larger colour\";",
+         "line" : 971,
+         "module" : "signpost"
+      }
+   ],
+   "joining two coloured regions, taking largest" : [
+      {
+         "context" : "                    head->why = \"joining two coloured regions, taking largest\";",
+         "line" : 975,
+         "module" : "signpost"
+      }
+   ],
+   "joins start to end but misses tracks" : [
+      {
+         "context" : "                                           \"joins start to end but misses tracks\");",
+         "line" : 1347,
+         "module" : "tracks"
+      }
+   ],
+   "joins start to end with incomplete clues" : [
+      {
+         "context" : "                                       \"joins start to end with incomplete clues\");",
+         "line" : 1362,
+         "module" : "tracks"
+      }
+   ],
+   "junk at column top (%d,%d)\n" : [
+      {
+         "context" : "                                    printf(\"junk at column top (%d,%d)\\n\",",
+         "line" : 743,
+         "module" : "samegame"
+      }
+   ],
+   "killer minmax analysis" : [
+      {
+         "context" : "\t\t\t       solver_recurse_depth*4, \"killer minmax analysis\",",
+         "line" : 1460,
+         "module" : "solo"
+      },
+      {
+         "context" : "\t\t\t       solver_recurse_depth*4, \"killer minmax analysis\",",
+         "line" : 1470,
+         "module" : "solo"
+      }
+   ],
+   "killer single-square cage" : [
+      {
+         "context" : "\t\t\t       solver_recurse_depth*4, \"killer single-square cage\",",
+         "line" : 1912,
+         "module" : "solo"
+      }
+   ],
+   "killer single-square deduced cage" : [
+      {
+         "context" : "\t\t\t\t   solver_recurse_depth*4, \"killer single-square deduced cage\",",
+         "line" : 1975,
+         "module" : "solo"
+      }
+   ],
+   "killer sums analysis" : [
+      {
+         "context" : "\t\t\t   solver_recurse_depth*4, \"killer sums analysis\",",
+         "line" : 1603,
+         "module" : "solo"
+      }
+   ],
+   "left of row" : [
+      {
+         "context" : "    \"above column\", \"below column\", \"left of row\", \"right of row\"",
+         "line" : 120,
+         "module" : "towers"
+      }
+   ],
+   "loop detected, not complete" : [
+      {
+         "context" : "        debug((\"loop detected, not complete\"));",
+         "line" : 1895,
+         "module" : "tracks"
+      }
+   ],
+   "loop found in grid!\n" : [
+      {
+         "context" : "                    printf(\"loop found in grid!\\n\");",
+         "line" : 708,
+         "module" : "pearl"
+      }
+   ],
+   "loose on col" : [
+      {
+         "context" : "        did += solve_check_loose_sub(state, x, w, h, target, R|L, \"loose on col\");",
+         "line" : 1206,
+         "module" : "tracks"
+      }
+   ],
+   "loose on row" : [
+      {
+         "context" : "        did += solve_check_loose_sub(state, y*w, 1, w, target, U|D, \"loose on row\");",
+         "line" : 1210,
+         "module" : "tracks"
+      }
+   ],
+   "lowest available colour group" : [
+      {
+         "context" : "        head->why = \"lowest available colour group\";",
+         "line" : 950,
+         "module" : "signpost"
+      }
+   ],
+   "marking %d,%d as known for rect %d (intersection of all placements)\n" : [
+      {
+         "context" : "                        printf(\"marking %d,%d as known for rect %d\"\n                               \" (intersection of all placements)\\n\",",
+         "line" : 608,
+         "module" : "rect"
+      }
+   ],
+   "marking %d,%d as known for rect %d (sole remaining number position)\n" : [
+      {
+         "context" : "                    printf(\"marking %d,%d as known for rect %d\"\n                           \" (sole remaining number position)\\n\", x, y, i);",
+         "line" : 563,
+         "module" : "rect"
+      }
+   ],
+   "matching failure at %d,%d vs %d,%d\n" : [
+      {
+         "context" : "                                printf(\"matching failure at %d,%d vs %d,%d\\n\",",
+         "line" : 726,
+         "module" : "samegame"
+      }
+   ],
+   "memory corruption" : [
+      {
+         "context" : "    if (m > n) fatal(\"memory corruption\");",
+         "line" : 42,
+         "module" : "palisade"
+      }
+   ],
+   "merged two equivalence classes with different slash values!\n" : [
+      {
+         "context" : "\t\t\t\tprintf(\"merged two equivalence classes with\"\n\t\t\t\t       \" different slash values!\\n\");",
+         "line" : 746,
+         "module" : "slant"
+      }
+   ],
+   "move: %s" : [
+      {
+         "context" : "    debug((\"move: %s\", move));",
+         "line" : 1646,
+         "module" : "signpost"
+      }
+   ],
+   "move: %s\n" : [
+      {
+         "context" : "    debug((\"move: %s\\n\", move));",
+         "line" : 2365,
+         "module" : "pearl"
+      },
+      {
+         "context" : "    debug((\"move: %s\\n\", move));",
+         "line" : 1590,
+         "module" : "singles"
+      }
+   ],
+   "multiple solutions" : [
+      {
+         "context" : "\t       diff == DIFF_AMBIGUOUS ? \"multiple solutions\" :",
+         "line" : 2645,
+         "module" : "solo"
+      }
+   ],
+   "n %d, h (%d,%d) p %d flags 0x%x nums %d" : [
+      {
+         "context" : "        debug((\"n %d, h (%d,%d) p %d flags 0x%x nums %d\",",
+         "line" : 1652,
+         "module" : "unequal"
+      }
+   ],
+   "need %d / %d lines around clue point at %d,%d!\n" : [
+      {
+         "context" : "\t\t\tprintf(\"need %d / %d lines around clue point at %d,%d!\\n\",",
+         "line" : 663,
+         "module" : "slant"
+      }
+   ],
+   "need the 3x3 trick\n" : [
+      {
+         "context" : "                        printf(\"need the 3x3 trick\\n\");",
+         "line" : 1428,
+         "module" : "rect"
+      }
+   ],
+   "new_game failed to unpick" : [
+      {
+         "context" : "    if (!state) assert(!\"new_game failed to unpick\");",
+         "line" : 1232,
+         "module" : "signpost"
+      },
+      {
+         "context" : "    if (!state) assert(!\"new_game failed to unpick\");",
+         "line" : 1450,
+         "module" : "singles"
+      }
+   ],
+   "new_game_desc: %s" : [
+      {
+         "context" : "    debug((\"new_game_desc: %s\", desc));",
+         "line" : 819,
+         "module" : "tracks"
+      }
+   ],
+   "new_game_desc: generated %s puzzle; %d attempts (%d solver).\n" : [
+      {
+         "context" : "        printf(\"new_game_desc: generated %s puzzle; %d attempts (%d solver).\\n\",",
+         "line" : 1260,
+         "module" : "unequal"
+      }
+   ],
+   "new_game_desc: generating %s puzzle, ntries so far %d\n" : [
+      {
+         "context" : "        printf(\"new_game_desc: generating %s puzzle, ntries so far %d\\n\",",
+         "line" : 1213,
+         "module" : "unequal"
+      }
+   ],
+   "new_game_fill: headi=%d, taili=%d." : [
+      {
+         "context" : "    debug((\"new_game_fill: headi=%d, taili=%d.\", headi, taili));",
+         "line" : 629,
+         "module" : "signpost"
+      }
+   ],
+   "new_game_strip: %ssuccessful." : [
+      {
+         "context" : "    debug((\"new_game_strip: %ssuccessful.\", ret ? \"\" : \"not \"));",
+         "line" : 807,
+         "module" : "signpost"
+      }
+   ],
+   "new_game_strip: OK, removing number" : [
+      {
+         "context" : "                debug((\"new_game_strip: OK, removing number\"));",
+         "line" : 796,
+         "module" : "signpost"
+      }
+   ],
+   "new_game_strip: cannot solve, putting IMMUTABLE back." : [
+      {
+         "context" : "                debug((\"new_game_strip: cannot solve, putting IMMUTABLE back.\"));",
+         "line" : 799,
+         "module" : "signpost"
+      }
+   ],
+   "new_game_strip: now solved." : [
+      {
+         "context" : "    debug((\"new_game_strip: now solved.\"));",
+         "line" : 780,
+         "module" : "signpost"
+      }
+   ],
+   "new_game_strip: soluble immediately after strip." : [
+      {
+         "context" : "        debug((\"new_game_strip: soluble immediately after strip.\"));",
+         "line" : 745,
+         "module" : "signpost"
+      }
+   ],
+   "new_game_strip: testing add IMMUTABLE number %d at square (%d,%d)." : [
+      {
+         "context" : "        debug((\"new_game_strip: testing add IMMUTABLE number %d at square (%d,%d).\",",
+         "line" : 766,
+         "module" : "signpost"
+      }
+   ],
+   "new_game_strip: testing remove IMMUTABLE number %d at square (%d,%d)." : [
+      {
+         "context" : "            debug((\"new_game_strip: testing remove IMMUTABLE number %d at square (%d,%d).\",",
+         "line" : 789,
+         "module" : "signpost"
+      }
+   ],
+   "new_ui found nowhere for cursor" : [
+      {
+         "context" : "    assert(!\"new_ui found nowhere for cursor\");",
+         "line" : 805,
+         "module" : "pegs"
+      }
+   ],
+   "no solution" : [
+      {
+         "context" : "\t       diff == DIFF_IMPOSSIBLE ? \"no solution\" :",
+         "line" : 2644,
+         "module" : "solo"
+      }
+   ],
+   "non-blank square (%d,%d) found outside loop!\n" : [
+      {
+         "context" : "                                    printf(\"non-blank square (%d,%d) found \"\n                                           \"outside loop!\\n\", x, y);",
+         "line" : 723,
+         "module" : "pearl"
+      }
+   ],
+   "not " : [
+      {
+         "context" : "\t\tprintf(\"%sdeleting %d%+d,%d%+d\\n\", m ? \"\" : \"not \",",
+         "line" : 405,
+         "module" : "pegs"
+      },
+      {
+         "context" : "    debug((\"new_game_strip: %ssuccessful.\", ret ? \"\" : \"not \"));",
+         "line" : 807,
+         "module" : "signpost"
+      }
+   ],
+   "not adding %d%+d,%d%+d at cost %d\n" : [
+      {
+         "context" : "\t\t    printf(\"not adding %d%+d,%d%+d at cost %d\\n\",",
+         "line" : 388,
+         "module" : "pegs"
+      }
+   ],
+   "not solved" : [
+      {
+         "context" : "           ret < 0 ? \"impossible\" : ret > 0 ? \"solved\" : \"not solved\"));",
+         "line" : 1352,
+         "module" : "signpost"
+      },
+      {
+         "context" : "               soln < 0 ? \"impossible\" : soln > 0 ? \"solved\" : \"not solved\");",
+         "line" : 2054,
+         "module" : "singles"
+      }
+   ],
+   "numeric elimination at (%d,%d)" : [
+      {
+         "context" : "\t\t\t\t      , \"numeric elimination at (%d,%d)\",",
+         "line" : 2192,
+         "module" : "solo"
+      }
+   ],
+   "one solution" : [
+      {
+         "context" : "\t       \"one solution\");",
+         "line" : 2646,
+         "module" : "solo"
+      }
+   ],
+   "only one argument for --soak" : [
+      {
+         "context" : "        if (argc != 1) usage_exit(\"only one argument for --soak\");",
+         "line" : 2440,
+         "module" : "unequal"
+      }
+   ],
+   "opposite flag already set there, marking IMPOSSIBLE" : [
+      {
+         "context" : "        solverdebug((\"opposite flag already set there, marking IMPOSSIBLE\"));",
+         "line" : 931,
+         "module" : "tracks"
+      },
+      {
+         "context" : "        solverdebug((\"opposite flag already set there, marking IMPOSSIBLE\"));",
+         "line" : 949,
+         "module" : "tracks"
+      }
+   ],
+   "outer edge" : [
+      {
+         "context" : "    solve_set_eflag(state, x, y, d, E_NOTRACK, \"outer edge\");",
+         "line" : 1427,
+         "module" : "tracks"
+      }
+   ],
+   "partially (since %d,%d == %d,%d) " : [
+      {
+         "context" : "\t\t\t    printf(\"partially (since %d,%d == %d,%d) \",",
+         "line" : 673,
+         "module" : "slant"
+      }
+   ],
+   "picked colour %d\n" : [
+      {
+         "context" : "                printf(\"picked colour %d\\n\", c);",
+         "line" : 555,
+         "module" : "samegame"
+      }
+   ],
+   "picked dir %d\n" : [
+      {
+         "context" : "                printf(\"picked dir %d\\n\", dir);",
+         "line" : 599,
+         "module" : "samegame"
+      }
+   ],
+   "points at 1 clue at (%d,%d)" : [
+      {
+         "context" : "                                      \"points at 1 clue at (%d,%d)\", x, y);",
+         "line" : 969,
+         "module" : "slant"
+      },
+      {
+         "context" : "                                      \"points at 1 clue at (%d,%d)\", x, y);",
+         "line" : 972,
+         "module" : "slant"
+      },
+      {
+         "context" : "                                      \"points at 1 clue at (%d,%d)\", x, y);",
+         "line" : 975,
+         "module" : "slant"
+      }
+   ],
+   "points away from 3 clue at (%d,%d)" : [
+      {
+         "context" : "                                      \"points away from 3 clue at (%d,%d)\", x, y);",
+         "line" : 983,
+         "module" : "slant"
+      },
+      {
+         "context" : "                                      \"points away from 3 clue at (%d,%d)\", x, y);",
+         "line" : 986,
+         "module" : "slant"
+      },
+      {
+         "context" : "                                      \"points away from 3 clue at (%d,%d)\", x, y);",
+         "line" : 989,
+         "module" : "slant"
+      }
+   ],
+   "positional elimination, %d in /-diagonal" : [
+      {
+         "context" : "\t\t\t\t      , \"positional elimination,\"\n\t\t\t\t      \" %d in /-diagonal\", n",
+         "line" : 2168,
+         "module" : "solo"
+      }
+   ],
+   "positional elimination, %d in \\-diagonal" : [
+      {
+         "context" : "\t\t\t\t      , \"positional elimination,\"\n\t\t\t\t      \" %d in \\\\-diagonal\", n",
+         "line" : 2150,
+         "module" : "solo"
+      }
+   ],
+   "positional elimination, %d in block %s" : [
+      {
+         "context" : "\t\t\t\t      , \"positional elimination,\"\n\t\t\t\t      \" %d in block %s\", n,",
+         "line" : 1844,
+         "module" : "solo"
+      }
+   ],
+   "positional elimination, %d in column %d" : [
+      {
+         "context" : "\t\t\t\t      , \"positional elimination,\"\n\t\t\t\t      \" %d in column %d\", n, 1+x",
+         "line" : 2127,
+         "module" : "solo"
+      }
+   ],
+   "positional elimination, %d in row %d" : [
+      {
+         "context" : "\t\t\t\t      , \"positional elimination,\"\n\t\t\t\t      \" %d in row %d\", n, 1+y",
+         "line" : 2105,
+         "module" : "solo"
+      }
+   ],
+   "positional set elimination, number %d" : [
+      {
+         "context" : "\t\t\t     , \"positional set elimination, number %d\", n",
+         "line" : 2466,
+         "module" : "solo"
+      }
+   ],
+   "possible states of square (%d,%d) force edge (%d,%d)-(%d,%d) to be connected\n" : [
+      {
+         "context" : "                            printf(\"possible states of square (%d,%d) force \"\n                                   \"edge (%d,%d)-(%d,%d) to be connected\\n\",",
+         "line" : 478,
+         "module" : "pearl"
+      }
+   ],
+   "possible states of square (%d,%d) force edge (%d,%d)-(%d,%d) to be disconnected\n" : [
+      {
+         "context" : "                            printf(\"possible states of square (%d,%d) force \"\n                                   \"edge (%d,%d)-(%d,%d) to be disconnected\\n\",",
+         "line" : 469,
+         "module" : "pearl"
+      }
+   ],
+   "possible tent locations for tree at %d,%d rule out tent at %d,%d\n" : [
+      {
+         "context" : "\t\t\t\tprintf(\"possible tent locations for tree at\"\n\t\t\t\t       \" %d,%d rule out tent at %d,%d\\n\",",
+         "line" : 654,
+         "module" : "tents"
+      }
+   ],
+   "propagated by 2 clue at (%d,%d)" : [
+      {
+         "context" : "                                      \"propagated by 2 clue at (%d,%d)\", x, y);",
+         "line" : 999,
+         "module" : "slant"
+      },
+      {
+         "context" : "                                      \"propagated by 2 clue at (%d,%d)\", x, y);",
+         "line" : 1003,
+         "module" : "slant"
+      },
+      {
+         "context" : "                                      \"propagated by 2 clue at (%d,%d)\", x, y);",
+         "line" : 1007,
+         "module" : "slant"
+      },
+      {
+         "context" : "                                      \"propagated by 2 clue at (%d,%d)\", x, y);",
+         "line" : 1011,
+         "module" : "slant"
+      }
+   ],
+   "rect %d [area %d]: candidate position at %d,%d w=%d h=%d\n" : [
+      {
+         "context" : "                        printf(\"rect %d [area %d]: candidate position at\"\n                               \" %d,%d w=%d h=%d\\n\",",
+         "line" : 437,
+         "module" : "rect"
+      }
+   ],
+   "rect %d has %d possible placements\n" : [
+      {
+         "context" : "        printf(\"rect %d has %d possible placements\\n\",",
+         "line" : 889,
+         "module" : "rect"
+      }
+   ],
+   "rect %d overlaps:\n" : [
+      {
+         "context" : "            printf(\"rect %d overlaps:\\n\", i);",
+         "line" : 523,
+         "module" : "rect"
+      }
+   ],
+   "rect %d placement at %d,%d w=%d h=%d contains %d,%d which is known-other\n" : [
+      {
+         "context" : "                            printf(\"rect %d placement at %d,%d w=%d h=%d \"\n                                   \"contains %d,%d which is known-other\\n\", i,",
+         "line" : 648,
+         "module" : "rect"
+      }
+   ],
+   "rect %d placement at %d,%d w=%d h=%d contains all number points for rect %d\n" : [
+      {
+         "context" : "                            printf(\"rect %d placement at %d,%d w=%d h=%d \"\n                                   \"contains all number points for rect %d\\n\",",
+         "line" : 680,
+         "module" : "rect"
+      }
+   ],
+   "rect %d placement at %d,%d w=%d h=%d contains none of its own number points\n" : [
+      {
+         "context" : "                        printf(\"rect %d placement at %d,%d w=%d h=%d \"\n                               \"contains none of its own number points\\n\",",
+         "line" : 702,
+         "module" : "rect"
+      }
+   ],
+   "rectbyplace:\n" : [
+      {
+         "context" : "        printf(\"rectbyplace:\\n\");",
+         "line" : 534,
+         "module" : "rect"
+      }
+   ],
+   "regular clues" : [
+      {
+         "context" : "\t\t\t\t\t     , \"regular clues\"",
+         "line" : 2060,
+         "module" : "solo"
+      }
+   ],
+   "right of row" : [
+      {
+         "context" : "    \"above column\", \"below column\", \"left of row\", \"right of row\"",
+         "line" : 120,
+         "module" : "towers"
+      }
+   ],
+   "row %d error: target %d, track %d, notrack %d, pathret %d, trackcomplete %d" : [
+      {
+         "context" : "                debug((\"row %d error: target %d, track %d, notrack %d, \"\n                       \"pathret %d, trackcomplete %d\",",
+         "line" : 1988,
+         "module" : "tracks"
+      }
+   ],
+   "row count" : [
+      {
+         "context" : "        did += solve_count_clues_sub(state, y*w, 1, w, target, \"row count\");",
+         "line" : 1068,
+         "module" : "tracks"
+      }
+   ],
+   "ruling out %c shape at (%d,%d)-(%d,%d) (" : [
+      {
+         "context" : "                printf(\"ruling out %c shape at (%d,%d)-(%d,%d) (\",",
+         "line" : 467,
+         "module" : "slant"
+      }
+   ],
+   "ruling out rect %d placement at %d,%d w=%d h=%d\n" : [
+      {
+         "context" : "    printf(\"ruling out rect %d placement at %d,%d w=%d h=%d\\n\", rectnum,",
+         "line" : 288,
+         "module" : "rect"
+      }
+   ],
+   "selecting move %d%+d,%d%+d at cost %d\n" : [
+      {
+         "context" : "\tprintf(\"selecting move %d%+d,%d%+d at cost %d\\n\",",
+         "line" : 465,
+         "module" : "pegs"
+      }
+   ],
+   "set elimination, /-diagonal" : [
+      {
+         "context" : "\t\t\t     , \"set elimination, /-diagonal\"",
+         "line" : 2442,
+         "module" : "solo"
+      }
+   ],
+   "set elimination, \\-diagonal" : [
+      {
+         "context" : "\t\t\t     , \"set elimination, \\\\-diagonal\"",
+         "line" : 2423,
+         "module" : "solo"
+      }
+   ],
+   "set elimination, block %s" : [
+      {
+         "context" : "\t\t\t     , \"set elimination, block %s\",",
+         "line" : 2359,
+         "module" : "solo"
+      }
+   ],
+   "set elimination, column %d" : [
+      {
+         "context" : "\t\t\t     , \"set elimination, column %d\", 1+x",
+         "line" : 2402,
+         "module" : "solo"
+      }
+   ],
+   "set elimination, row %d" : [
+      {
+         "context" : "\t\t\t     , \"set elimination, row %d\", 1+y",
+         "line" : 2381,
+         "module" : "solo"
+      }
+   ],
+   "simple loop avoidance" : [
+      {
+         "context" : "\t\t    reason = \"simple loop avoidance\";",
+         "line" : 802,
+         "module" : "slant"
+      },
+      {
+         "context" : "\t\t    reason = \"simple loop avoidance\";",
+         "line" : 829,
+         "module" : "slant"
+      }
+   ],
+   "since %d,%d == %d,%d, " : [
+      {
+         "context" : "\t\t\t\tprintf(\"since %d,%d == %d,%d, \",",
+         "line" : 728,
+         "module" : "slant"
+      }
+   ],
+   "single on col" : [
+      {
+         "context" : "        did += solve_check_single_sub(state, x, w, h, target, R|L, \"single on col\");",
+         "line" : 1127,
+         "module" : "tracks"
+      }
+   ],
+   "single on row" : [
+      {
+         "context" : "        did += solve_check_single_sub(state, y*w, 1, w, target, U|D, \"single on row\");",
+         "line" : 1131,
+         "module" : "tracks"
+      }
+   ],
+   "singleton at %d,%d\n" : [
+      {
+         "context" : "                    printf(\"singleton at %d,%d\\n\", x, y);",
+         "line" : 1292,
+         "module" : "rect"
+      }
+   ],
+   "soak takes params only.\n" : [
+      {
+         "context" : "            fprintf(stderr, \"soak takes params only.\\n\");",
+         "line" : 2935,
+         "module" : "pearl"
+      }
+   ],
+   "solve_hassinglewhite: no white squares found!\n" : [
+      {
+         "context" : "        debug((\"solve_hassinglewhite: no white squares found!\\n\"));",
+         "line" : 1021,
+         "module" : "singles"
+      }
+   ],
+   "solve_removesplits: white region is not contiguous at start!\n" : [
+      {
+         "context" : "        debug((\"solve_removesplits: white region is not contiguous at start!\\n\"));",
+         "line" : 1081,
+         "module" : "singles"
+      }
+   ],
+   "solver_state after %s %d" : [
+      {
+         "context" : "        debug((\"solver_state after %s %d\", unequal_diffnames[diff], r));",
+         "line" : 935,
+         "module" : "unequal"
+      }
+   ],
+   "square %d,%d can only be in rectangle %d\n" : [
+      {
+         "context" : "                    printf(\"square %d,%d can only be in rectangle %d\\n\",",
+         "line" : 752,
+         "module" : "rect"
+      }
+   ],
+   "square (%d,%d) -> %s: %s" : [
+      {
+         "context" : "    solverdebug((\"square (%d,%d) -> %s: %s\",",
+         "line" : 928,
+         "module" : "tracks"
+      }
+   ],
+   "square (%d,%d) -> NOTRACK: otherwise, that and (%d,%d) would make too many TRACK in %s" : [
+      {
+         "context" : "        solverdebug((\"square (%d,%d) -> NOTRACK: otherwise, that and (%d,%d) \"\n                     \"would make too many TRACK in %s\", x, y, X, Y, what));",
+         "line" : 1269,
+         "module" : "tracks"
+      }
+   ],
+   "square (%d,%d) -> TRACK: otherwise, that and (%d,%d) would make too many NOTRACK in %s" : [
+      {
+         "context" : "        solverdebug((\"square (%d,%d) -> TRACK: otherwise, that and (%d,%d) \"\n                     \"would make too many NOTRACK in %s\", X, Y, x, y, what));",
+         "line" : 1277,
+         "module" : "tracks"
+      }
+   ],
+   "square (%d,%d) would create a shortcut loop in state %d, hence cannot be\n" : [
+      {
+         "context" : "                                            printf(\"square (%d,%d) would \"\n                                                   \"create a shortcut loop in \"\n                                                   \"state %d, hence cannot \"\n                                                   \"be\\n\", x/2, y/2, b);",
+         "line" : 851,
+         "module" : "pearl"
+      }
+   ],
+   "square check at (%d,%d): inconsistency\n" : [
+      {
+         "context" : "                        printf(\"square check at (%d,%d): inconsistency\\n\",",
+         "line" : 454,
+         "module" : "pearl"
+      }
+   ],
+   "square has >2 NOTRACK edges" : [
+      {
+         "context" : "                did += solve_set_sflag(state, x, y, S_NOTRACK, \"square has >2 NOTRACK edges\");",
+         "line" : 972,
+         "module" : "tracks"
+      }
+   ],
+   "square has TRACK edge" : [
+      {
+         "context" : "                did += solve_set_sflag(state, x, y, S_TRACK, \"square has TRACK edge\");",
+         "line" : 977,
+         "module" : "tracks"
+      }
+   ],
+   "starting at (%d,%d)" : [
+      {
+         "context" : "\t\t    p += 1 + sprintf(p, \"starting at (%d,%d)\",",
+         "line" : 4232,
+         "module" : "solo"
+      }
+   ],
+   "starting deduction loop\n" : [
+      {
+         "context" : "        printf(\"starting deduction loop\\n\");",
+         "line" : 520,
+         "module" : "rect"
+      }
+   ],
+   "straight clue at (%d,%d) cannot corner at (%d,%d) or (%d,%d) so is not state %d\n" : [
+      {
+         "context" : "                                printf(\"straight clue at (%d,%d) cannot \"\n                                       \"corner at (%d,%d) or (%d,%d) so is \"\n                                       \"not state %d\\n\",",
+         "line" : 571,
+         "module" : "pearl"
+      }
+   ],
+   "straight clue at (%d,%d) connecting to straight at (%d,%d) makes (%d,%d) a corner\n" : [
+      {
+         "context" : "                                printf(\"straight clue at (%d,%d) connecting \"\n                                       \"to straight at (%d,%d) makes (%d,%d) \"\n                                       \"a corner\\n\",",
+         "line" : 599,
+         "module" : "pearl"
+      }
+   ],
+   "string too long" : [
+      {
+         "context" : "        return \"string too long\";",
+         "line" : 1476,
+         "module" : "pearl"
+      }
+   ],
+   "string too short" : [
+      {
+         "context" : "        return \"string too short\";",
+         "line" : 1478,
+         "module" : "pearl"
+      }
+   ],
+   "tent at %d,%d can only link to tree at %d,%d\n" : [
+      {
+         "context" : "\t\t\t    printf(\"tent at %d,%d can only link to tree at\"\n\t\t\t\t   \" %d,%d\\n\", x, y, x2, y2);",
+         "line" : 516,
+         "module" : "tents"
+      }
+   ],
+   "tent at %d,%d cannot link to anything\n" : [
+      {
+         "context" : "\t\t\t    printf(\"tent at %d,%d cannot link to anything\\n\",",
+         "line" : 507,
+         "module" : "tents"
+      }
+   ],
+   "terminating deduction loop\n" : [
+      {
+         "context" : "            printf(\"terminating deduction loop\\n\");",
+         "line" : 879,
+         "module" : "rect"
+      }
+   ],
+   "testing move (new, old):\n" : [
+      {
+         "context" : "                        printf(\"testing move (new, old):\\n\");",
+         "line" : 679,
+         "module" : "samegame"
+      }
+   ],
+   "too easy" : [
+      {
+         "context" : "               sret <= 0 ? \"insoluble\" : \"too easy\",",
+         "line" : 1270,
+         "module" : "singles"
+      }
+   ],
+   "too few row/column specifications" : [
+      {
+         "context" : "                return \"too few row/column specifications\";",
+         "line" : 941,
+         "module" : "pattern"
+      }
+   ],
+   "too little data in clue-squares section" : [
+      {
+         "context" : "                return \"too little data in clue-squares section\";",
+         "line" : 964,
+         "module" : "pattern"
+      }
+   ],
+   "too many row/column specifications" : [
+      {
+         "context" : "                return \"too many row/column specifications\";",
+         "line" : 938,
+         "module" : "pattern"
+      }
+   ],
+   "too much data in clue-squares section" : [
+      {
+         "context" : "                    return \"too much data in clue-squares section\";",
+         "line" : 961,
+         "module" : "pattern"
+      },
+      {
+         "context" : "            return \"too much data in clue-squares section\";",
+         "line" : 970,
+         "module" : "pattern"
+      }
+   ],
+   "tree at %d,%d can only link to tent at %d,%d\n" : [
+      {
+         "context" : "\t\t\t    printf(\"tree at %d,%d can only link to tent at\"\n\t\t\t\t   \" %d,%d\\n\", x, y, x2, y2);",
+         "line" : 630,
+         "module" : "tents"
+      }
+   ],
+   "tree at %d,%d cannot link to anything\n" : [
+      {
+         "context" : "\t\t\t    printf(\"tree at %d,%d cannot link to anything\\n\",",
+         "line" : 621,
+         "module" : "tents"
+      }
+   ],
+   "trying at n=%d (%d,%d)\n" : [
+      {
+         "context" : "                printf(\"trying at n=%d (%d,%d)\\n\", n, x, y);",
+         "line" : 466,
+         "module" : "samegame"
+      }
+   ],
+   "two loops found in grid!\n" : [
+      {
+         "context" : "                                        printf(\"two loops found in grid!\\n\");",
+         "line" : 673,
+         "module" : "pearl"
+      }
+   ],
+   "unable to place number under black cell." : [
+      {
+         "context" : "    assert(!\"unable to place number under black cell.\");",
+         "line" : 1306,
+         "module" : "singles"
+      }
+   ],
+   "unrecognised character in clue-squares section" : [
+      {
+         "context" : "                return \"unrecognised character in clue-squares section\";",
+         "line" : 966,
+         "module" : "pattern"
+      }
+   ],
+   "unrecognised character in game specification" : [
+      {
+         "context" : "            return \"unrecognised character in game specification\";",
+         "line" : 943,
+         "module" : "pattern"
+      }
+   ],
+   "unrecognised character in string" : [
+      {
+         "context" : "            return \"unrecognised character in string\";",
+         "line" : 1472,
+         "module" : "pearl"
+      }
+   ],
+   "unrecognised option" : [
+      {
+         "context" : "            usage_exit(\"unrecognised option\");",
+         "line" : 2433,
+         "module" : "unequal"
+      },
+      {
+         "context" : "            usage_exit(\"unrecognised option\");",
+         "line" : 2110,
+         "module" : "unruly"
+      }
+   ],
+   "usage: %s <game_id>\n" : [
+      {
+         "context" : "        fprintf(stderr, \"usage: %s <game_id>\\n\", argv[0]);",
+         "line" : 2153,
+         "module" : "pattern"
+      }
+   ],
+   "usage: %s <params>\n" : [
+      {
+         "context" : "    fprintf(out, \"usage: %s <params>\\n\", quis);",
+         "line" : 2848,
+         "module" : "pearl"
+      }
+   ],
+   "usage: %s [--stdin] [--soak] [--seed SEED] <params>|<game id>\n" : [
+      {
+         "context" : "    fprintf(out, \"usage: %s [--stdin] [--soak] [--seed SEED] <params>|<game id>\\n\", quis);",
+         "line" : 2362,
+         "module" : "signpost"
+      }
+   ],
+   "usage: %s [-g | -v] <game_id>\n" : [
+      {
+         "context" : "        fprintf(stderr, \"usage: %s [-g | -v] <game_id>\\n\", argv[0]);",
+         "line" : 2994,
+         "module" : "pearl"
+      },
+      {
+         "context" : "        fprintf(stderr, \"usage: %s [-g | -v] <game_id>\\n\", argv[0]);",
+         "line" : 2373,
+         "module" : "slant"
+      },
+      {
+         "context" : "        fprintf(stderr, \"usage: %s [-g | -v] <game_id>\\n\", argv[0]);",
+         "line" : 5753,
+         "module" : "solo"
+      },
+      {
+         "context" : "        fprintf(stderr, \"usage: %s [-g | -v] <game_id>\\n\", argv[0]);",
+         "line" : 2701,
+         "module" : "tents"
+      },
+      {
+         "context" : "        fprintf(stderr, \"usage: %s [-g | -v] <game_id>\\n\", argv[0]);",
+         "line" : 2199,
+         "module" : "towers"
+      }
+   ],
+   "usage: %s [-v | -g] <game_id>\n" : [
+      {
+         "context" : "        fprintf(stderr, \"usage: %s [-v | -g] <game_id>\\n\", argv[0]);",
+         "line" : 3121,
+         "module" : "tracks"
+      }
+   ],
+   "usage: %s [-v] [--soak] <params> | <game_id>\n" : [
+      {
+         "context" : "        fprintf(stderr, \"usage: %s [-v] [--soak] <params> | <game_id>\\n\", argv[0]);",
+         "line" : 2012,
+         "module" : "singles"
+      }
+   ],
+   "using deduced cages" : [
+      {
+         "context" : "\t\t\t\t\t       , \"using deduced cages\"",
+         "line" : 2033,
+         "module" : "solo"
+      }
+   ],
+   "vert line: x=%.2f, thick=%.2f" : [
+      {
+         "context" : "        debug((\"vert line: x=%.2f, thick=%.2f\", ox + t3, thick_track));",
+         "line" : 2662,
+         "module" : "tracks"
+      }
+   ],
+   "would close loop" : [
+      {
+         "context" : "            return solve_set_eflag(state, x, y, dir, E_NOTRACK, \"would close loop\");",
+         "line" : 1335,
+         "module" : "tracks"
+      }
+   ]
+}

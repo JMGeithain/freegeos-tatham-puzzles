@@ -1,0 +1,39 @@
+Slant
+
+Slant
+
+Zeichnen Sie in jedes Feld des Rasters eine Diagonale. Wählen Sie deren Richtung so, dass die folgenden Regeln erfüllt sind:
+
+Die Diagonalen dürfen keine geschlossene Schleife bilden.
+
+An jedem Rasterpunkt mit einer eingekreisten Zahl müssen genau so viele Linien zusammentreffen, wie die Zahl angibt. Eine 4 liegt also in der Mitte eines Kreuzes. Eine 0 liegt in der Mitte einer Raute oder eines Teils davon. Im Inneren des Rasters kann keine 0 vorkommen, weil dort sofort eine geschlossene Schleife entstehen würde.
+Dieses Rätsel stammt von Nikoli.
+
+https://www.nikoli.co.jp/ja/puzzles/gokigen_naname/ (auf Japanisch)
+
+Slant: Steuerung
+
+Ein Linksklick in ein leeres Feld setzt eine Diagonale \ von oben links nach unten rechts. Ein Rechtsklick setzt eine Diagonale / von oben rechts nach unten links.
+Wiederholtes Klicken durchläuft die drei möglichen Feldinhalte. Mit der linken Maustaste lautet die Folge leer, \, /, leer; mit der rechten Maustaste leer, /, \, leer. Bei Bedarf können Sie deshalb das ganze Spiel mit nur einer Maustaste bedienen.
+Mit den Pfeiltasten bewegen Sie den Cursor durch das Raster. Die Eingabetaste setzt zunächst eine Diagonale \, die Leertaste eine Diagonale /. Weitere Tastendrücke durchlaufen die Zustände wie die entsprechenden Maustasten. Mit den Tasten / und \ setzen Sie unabhängig vom bisherigen Feldinhalt direkt die entsprechende Diagonale. Die Rücktaste entfernt die Linie im aktuellen Feld.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfügung.
+
+Slant: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Menü Typ.
+
+Breite, Höhe
+
+Größe des Rasters in Feldern.
+
+Schwierigkeit
+
+Bestimmt den Schwierigkeitsgrad der erzeugten Aufgabe. Auf der Stufe Schwer müssen Sie Beziehungen zwischen mehreren Feldern berücksichtigen, statt stets den Inhalt eines einzelnen Feldes direkt bestimmen zu können. Beispielsweise wissen Sie vielleicht, dass zwei Felder dieselbe Diagonalrichtung haben, ohne diese Richtung bereits zu kennen. Daraus können sich Schlüsse für weitere Felder ergeben. Auch auf Schwer sollten Raten und das Zurückverfolgen falscher Annahmen niemals nötig sein.
+
+Slant: Einstellungen
+Auf Plattformen mit Benutzereinstellungen können Sie über Einstellungen die Funktionen der beiden Maustasten vertauschen. In PC/GEOS finden Sie Einstellungen im Menü Typ.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim Ändern der Fenstergröße an den verfügbaren Platz an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Veröffentlicht unter der MIT-Lizenz.

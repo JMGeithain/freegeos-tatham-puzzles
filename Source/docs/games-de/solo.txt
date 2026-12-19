@@ -1,0 +1,46 @@
+Solo
+
+Solo
+
+Das quadratische Raster ist in gleich große Blöcke unterteilt. Es gibt ebenso viele Blöcke wie Zeilen. Tragen Sie in jedes Feld eine Zahl von 1 bis zur Seitenlänge des Rasters ein, sodass folgende Regeln erfüllt sind:
+
+Jede Zahl kommt in jeder Zeile genau einmal vor.
+
+Jede Zahl kommt in jeder Spalte genau einmal vor.
+
+Jede Zahl kommt in jedem Block genau einmal vor.
+
+Optional muss jede Zahl auch auf jeder der beiden Hauptdiagonalen genau einmal vorkommen. Diese Zusatzregel ist standardmäßig ausgeschaltet.
+Einige Zahlen sind als Hinweise vorgegeben. Ergänzen Sie die übrigen Zahlen richtig.
+Standardmäßig sind die Blöcke quadratisch oder rechteckig. Die Vorgabe 3x3 erzeugt ein Raster mit 9x9 Feldern und neun Blöcken von je 3x3 Feldern. Sie können auch rechteckige Blöcke wählen, etwa 2x3 für ein Raster mit 6x6 Feldern und sechs Blöcken von je 3x2 Feldern. Im Jigsaw-Modus haben die Blöcke stattdessen unregelmäßige Formen, die sich von Aufgabe zu Aufgabe unterscheiden.
+Eine weitere Variante ist Killer. Hier werden keine Zahlen in einzelnen Feldern vorgegeben. Stattdessen unterteilen farbige Linien das Raster in Käfige. Für jeden Käfig ist die Summe seiner Zahlen angegeben. Innerhalb eines Käfigs darf keine Zahl mehrfach vorkommen, auch wenn er die Grenzen der normalen Blöcke überschreitet.
+Bei Rastergrößen mit mehr als neun Zahlen werden zusätzliche Werte durch Buchstaben dargestellt. Für 3x4 sind dies beispielsweise 1 bis 9 sowie a, b und c. Solche Größen stehen für Killer-Aufgaben nicht zur Verfügung.
+Das Rätsel ist auch als Sudoku oder Su Doku bekannt. Als Erfinder seiner modernen Form gilt Howard Garns; erstmals veröffentlicht wurde es in Dell Pencil Puzzles and Word Games. Simon Tatham lernte es bei Nikoli kennen.
+
+https://www.nikoli.co.jp/en/puzzles/sudoku/
+http://en.wikipedia.org/wiki/Sudoku
+
+Solo: Steuerung
+Klicken Sie mit der linken Maustaste in ein leeres Feld und geben Sie eine Ziffer oder einen Buchstaben ein. Um einen Fehler zu löschen, klicken Sie das betreffende Feld an und drücken Sie die Leertaste. Sie können auch Rückgängig verwenden.
+Nach einem Rechtsklick wird eine eingegebene Zahl als kleine Bleistiftnotiz eingetragen. Ein Feld kann Notizen für mehrere Zahlen enthalten. In einem Feld mit einer fest eingetragenen Zahl sind keine Bleistiftnotizen möglich.
+Das Spiel wertet die Notizen nicht aus. Sie können damit mögliche Zahlen auflisten oder sich merken, welche Felder Sie später nochmals prüfen möchten.
+Um eine einzelne Notiz zu entfernen, klicken Sie das Feld rechts an und geben dieselbe Zahl erneut ein.
+Ein Linksklick mit anschließender Zahleneingabe oder Leertaste löscht alle Notizen des Feldes. Auch ein Rechtsklick mit anschließender Leertaste entfernt alle Notizen.
+Alternativ bewegen Sie die Markierung mit den Pfeiltasten. Die Eingabetaste wechselt zwischen normaler Eingabe und Bleistiftnotizen. Zahlen werden dann im gewählten Modus eingetragen. Mit 0 oder der Leertaste löschen Sie ein ausgefülltes Feld.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfügung.
+
+Solo: Parameter
+Im Menü Typ können Sie getrennt festlegen, in wie viele Spalten und Zeilen von Blöcken das Raster aufgeteilt wird. Die Abmessungen eines einzelnen Blocks sind dazu vertauscht: Bei 2 Spalten und 3 Zeilen hat jeder Block 3 Spalten und 2 Zeilen von Feldern.
+Die Option X aktiviert die Zusatzregel für die beiden Hauptdiagonalen. Jede muss dann jede Zahl genau einmal enthalten. Die Diagonalfelder werden leicht schattiert. Diese Variante heißt auch Sudoku-X.
+Mit Jigsaw erzeugt Solo unregelmäßig geformte Blöcke. Die Seitenlänge des gesamten Rasters ist dann das Produkt der Werte für Spalten und Zeilen. Beide Werte müssen nicht größer als 1 sein. Im Jigsaw-Modus gibt es keine entsprechende Beschränkung der Rastergröße; auch eine Primzahl ist möglich.
+Mit Killer erzeugt Solo zusätzlich zufällig geformte Käfige mit andersfarbigen Umrissen. In jedem Käfig steht als kleiner Hinweis die Summe aller Zahlen in seinen Feldern.
+Sie können auch die Symmetrie der vorgegebenen Zahlen wählen. Stärkere Symmetrie ergibt oft ein schöneres Bild, kann die Aufgabe aber leichter machen, weil dafür mehr Hinweise als nötig gesetzt werden müssen. Vollständig unsymmetrische Aufgaben können mit möglichst wenigen Hinweisen auskommen.
+Die Schwierigkeit richtet sich nach der Komplexität der nötigen logischen Schlussfolgerungen. Jede Stufe verlangt eine Denkweise, die auf der vorherigen noch nicht erforderlich war. Bei Trivial und Einfach gibt es stets ein Feld, dessen Zahl sich direkt eindeutig bestimmen lässt. Ab Mittel müssen Sie auch Teilergebnisse über mögliche Positionen einer Zahl oder mögliche Zahlen eines Feldes ableiten.
+Auf der Stufe Unvernünftig reicht auch das nicht immer aus. Dort müssen Sie irgendwann eine Annahme treffen und sie gegebenenfalls zurücknehmen, wenn sie zu einem Widerspruch führt.
+Das Erzeugen schwieriger Aufgaben kann aufwendig sein. Für hohe Schwierigkeitsgrade muss Solo unter Umständen viele Versuche unternehmen, bis eine ausreichend schwere Aufgabe gefunden ist. Besonders bei großen Rastern müssen Sie deshalb mit längeren Wartezeiten rechnen.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim Ändern der Fenstergröße an den verfügbaren Platz an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Veröffentlicht unter der MIT-Lizenz.

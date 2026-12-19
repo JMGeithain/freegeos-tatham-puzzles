@@ -1,0 +1,41 @@
+report	game	status	peak_bytes	peak_handles	elapsed_ticks	slowest_phase	slowest_phase_ticks	final_live_bytes	final_live_handles	allocations	releases	largest_free_raw	note	errors
+LM00.TXT	blackbox	PASS	24576	3	19	save_load_restart	8	0	0	7	7	3595		
+LM01.TXT	bridges	PASS	24576	3	18	save_load_restart	8	0	0	4	4	3336		
+LM02.TXT	cube	PASS	8192	1	92	input_history	47	0	0	1	1	845		
+LM03.TXT	dominosa	PASS	16384	2	31	generation	19	0	0	2	2	2733		
+LM04.TXT	fifteen	PASS	8192	1	58	report	40	0	0	1	1	1960		
+LM05.TXT	filling	PASS	8192	1	281	generation	220	0	0	1	1	2063		
+LM06.TXT	flip	PASS	8192	1	23	input_history	8	0	0	1	1	1708		
+LM07.TXT	flood	PASS	8192	1	228	generation	213	0	0	1	1	230		
+LM08.TXT	galaxies	PASS	57344	7	59	generation	33	0	0	15	15	3945		
+LM09.TXT	guess	PASS	8192	1	63	report	34	0	0	1	1	2808		
+LM10.TXT	inertia	PASS	8192	1	16	save_load_restart	10	0	0	1	1	1935		
+LM11.TXT	keen	PASS	8192	1	38	generation	19	0	0	1	1	2818		
+LM12.TXT	lightup	PASS	8192	1	22	save_load_restart	14	0	0	1	1	848		
+LM13.TXT	loopy	PASS	65536	8	1088	save_load_restart	617	0	0	18	18	4345		
+LM14.TXT	magnets	PASS	8192	1	22	save_load_restart	10	0	0	1	1	3989		
+LM15.TXT	map	PASS	16384	2	95	report	42	0	0	3	3	4040		
+LM16.TXT	mines	INCOMPLETE	0	0	3	report	3	0	0	0	0	2601		
+LM17.TXT	mosaic	PASS	8192	1	39	generation	24	0	0	1	1	3860		
+LM18.TXT	net	PASS	8192	1	433	input_history	390	0	0	1	1	4175		
+LM19.TXT	netslide	PASS	8192	1	38	input_history	13	0	0	1	1	2782		
+LM20.TXT	palisade	PASS	8192	1	41	generation	21	0	0	1	1	3785		
+LM21.TXT	pattern	PASS	16384	2	35	save_load_restart	17	0	0	3	3	5268		
+LM22.TXT	pearl	PASS	24576	3	370	generation	348	0	0	19	19	3096		
+LM23.TXT	pegs	PASS	8192	1	53	report	35	0	0	1	1	5398		
+LM24.TXT	range	FAIL	8192	1	27	save_load_restart	13	8192	1	1	0	2796		engine arenas remain after engine free
+LM25.TXT	rect	PASS	16384	2	36	save_load_restart	14	0	0	12	12	4154		
+LM26.TXT	samegame	PASS	8192	1	25	save_load_restart	17	0	0	1	1	3287		
+LM27.TXT	signpost	PASS	8192	1	58	save_load_restart	20	0	0	1	1	1299		
+LM28.TXT	singles	PASS	8192	1	22	save_load_restart	15	0	0	1	1	4377		
+LM29.TXT	sixteen	PASS	8192	1	24	save_load_restart	16	0	0	1	1	2414		
+LM30.TXT	slant	PASS	16384	2	42	generation	17	0	0	10	10	5618		
+LM31.TXT	solo	PASS	24576	3	44	save_load_restart	25	0	0	5	5	4603		
+LM32.TXT	tents	PASS	16384	2	38	save_load_restart	21	0	0	5	5	4893		
+LM33.TXT	towers	PASS	8192	1	42	save_load_restart	23	0	0	1	1	5381		
+LM34.TXT	tracks	FAIL	8192	1	59	save_load_restart	33	8192	1	1	0	4118		engine arenas remain after engine free
+LM35.TXT	twiddle	PASS	8192	1	62	input_history	38	0	0	1	1	6375		
+LM36.TXT	undead	PASS	16384	2	133	generation	99	0	0	2	2	5128		
+LM37.TXT	unequal	PASS	8192	1	34	save_load_restart	23	0	0	1	1	5904		
+LM38.TXT	unruly	FAIL	8192	1	56	save_load_restart	30	8192	1	1	0	869		engine arenas remain after engine free
+LM39.TXT	untangle	PASS	8192	1	25	save_load_restart	13	0	0	1	1	1549		

@@ -1,0 +1,34 @@
+Unruly
+
+Unruly
+
+Färben Sie jedes Feld des Rasters schwarz oder weiß. Einige Felder sind als Hinweise bereits vorgegeben. Jede Zeile und jede Spalte muss gleich viele schwarze wie weiße Felder enthalten. Außerdem dürfen weder in einer Zeile noch in einer Spalte drei gleichfarbige Felder direkt aufeinanderfolgen.
+Diese Rätselart wurde von Adolfo Zanellati unter dem Namen Tohu wa Vohu erfunden. Unruly wurde von Lennard Sprong zu dieser Sammlung beigetragen.
+
+http://www.janko.at/Raetsel/Tohu-Wa-Vohu/index.htm
+
+Unruly: Steuerung
+Klicken Sie ein Feld an, um seine Farbe zu ändern. Ein Linksklick färbt ein leeres Feld schwarz, ein Rechtsklick weiß. Weitere Klicks mit derselben Taste durchlaufen die drei Zustände des Feldes. Ein Klick mit der mittleren Maustaste setzt ein Feld direkt auf leer zurück.
+Mit den Pfeiltasten bewegen Sie den Cursor durch das Raster. Die Eingabetaste färbt ein leeres Feld schwarz, die Leertaste weiß. Weitere Tastendrücke durchlaufen die Zustände wie die entsprechenden Maustasten. Die Rücktaste setzt ein Feld auf leer zurück.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfügung.
+
+Unruly: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Menü Typ.
+
+Breite, Höhe
+
+Größe des Rasters in Feldern. Nach den Spielregeln müssen sowohl Breite als auch Höhe gerade Zahlen sein.
+
+Schwierigkeit
+
+Bestimmt den Schwierigkeitsgrad der erzeugten Aufgabe.
+
+Unterschiedliche Zeilen und Spalten
+
+Ist diese Option aktiviert, dürfen keine zwei Zeilen dasselbe Farbmuster haben. Dasselbe gilt für Spalten. Eine Zeile und eine Spalte dürfen jedoch übereinstimmen.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim Ändern der Fenstergröße an den verfügbaren Platz an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Veröffentlicht unter der MIT-Lizenz.

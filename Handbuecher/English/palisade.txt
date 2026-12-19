@@ -1,0 +1,34 @@
+Palisade
+
+Palisade
+
+You're given a grid of squares, some of which contain numbers. Your goal is to subdivide the grid into contiguous regions, all of the same (given) size, such that each square containing a number is adjacent to exactly that many edges (including those between the inside and the outside of the grid).
+Credit for this puzzle goes to Nikoli, who call it Five Cells. nikoli-palisade.
+Palisade was contributed to this collection by Jonas Koelker.
+
+https://www.nikoli.co.jp/en/puzzles/five_cells/ https://www.nikoli.co.jp/en/puzzles/five_cells/
+
+Palisade controls
+Left-click to place an edge. Right-click to indicate no edge.
+Alternatively, the arrow keys will move a keyboard cursor. Depending on the Cursor mode preference (see palisade-prefs), the cursor will either navigate among the grid squares, or along their borders. In Full-grid mode, hold Control while pressing an arrow key to place an edge, and press Shift-arrowkey to switch off an edge. In Half-grid mode, press Enter to place an edge, and Space to switch off an edge. In either mode, you can repeat an action to perform its inverse.
+(All the actions described in common-actions are also available.)
+
+Palisade parameters
+These parameters are available from the Custom... option on the Type menu.
+
+Width, Height
+
+Size of grid in squares.
+
+Region size
+
+The size of the regions into which the grid must be subdivided.
+
+Palisade user preferences
+On platforms that support user preferences, the Preferences option on the Game menu will let you configure the behavior of the cursor keys to either navigate among full grid squares, or along the borders of the grid squares.
+
+PC/GEOS controls
+
+The board grows with the window and fits its available area. File contains New, Open, Save, Save As, Restart, Game ID and Random Seed. Edit contains Undo, Redo and Solve. Type contains Presets, Custom and Preferences. View contains Full Screen: F11 switches between normal size and full screen, and Esc leaves full screen and closes dialogs. The keyboard controls described above also work in the puzzle view. F3 exits; F1 opens these instructions. Very large custom puzzles that this system cannot generate safely are refused with a message instead of ending the game.
+
+Copyright Simon Tatham and contributors. Distributed under the MIT licence.

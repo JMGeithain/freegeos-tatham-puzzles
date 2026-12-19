@@ -1,0 +1,80 @@
+Black Box      x2 w10h10m5M5 -> w14h14m5M5  Black Box	custom	w14h14m5M5	peak=9442 maxblock=3072 blocks=14 time=0.00
+Black Box      x4 w10h10m5M5 -> w20h20m5M5  Black Box	custom	w20h20m5M5	peak=13282 maxblock=3872 blocks=14 time=0.00
+Bridges        x2 15x15i30e10m2d0 -> 21x21i30e10m2d0  Bridges	custom	21x21i30e10m2d0	peak=38486 maxblock=14112 blocks=25 time=0.01
+Bridges        x4 15x15i30e10m2d0 -> 30x30i30e10m2d0  Bridges	custom	30x30i30e10m2d0	peak=67526 maxblock=28448 blocks=25 time=1.28
+Cube           x2 c4x4 -> c6x6  Cube	custom	c6x6	peak=7978 maxblock=3072 blocks=14 time=0.00
+Cube           x4 c4x4 -> c8x8  Cube	custom	c8x8	peak=10337 maxblock=5376 blocks=14 time=0.00
+Dominosa       x2 9db -> 13db  Dominosa	custom	13db	peak=71526 maxblock=40664 blocks=17 time=0.09
+Dominosa       x4 9db -> 18db  Dominosa	custom	18db	peak=130606 maxblock=74984 blocks=17 time=5.58
+Fifteen        x2 4x4 -> 6x6  Fifteen	custom	6x6	peak=5273 maxblock=3072 blocks=13 time=0.00
+Fifteen        x4 4x4 -> 8x8  Fifteen	custom	8x8	peak=5581 maxblock=3072 blocks=13 time=0.00
+Filling        x2 17x13 -> 24x18  Filling	custom	24x18	peak=20009 maxblock=3072 blocks=17 time=6.98
+Filling        x4 17x13 -> 34x26  TIMEOUT
+Flip           x2 5x5c -> 7x7c  Flip	custom	7x7c	peak=7932 maxblock=3072 blocks=15 time=0.00
+Flip           x4 5x5c -> 10x10c  Flip	custom	10x10c	peak=17544 maxblock=10000 blocks=15 time=0.00
+Flood          x2 16x16c6m2 -> 23x23c6m2  Flood	custom	23x23c6m2	peak=10098 maxblock=3072 blocks=13 time=0.32
+Flood          x4 16x16c6m2 -> 32x32c6m2  Flood	custom	32x32c6m2	peak=19008 maxblock=4096 blocks=13 time=1.41
+Galaxies       x2 15x15dn -> 21x21dn  Galaxies	custom	21x21dn	peak=158616 maxblock=51772 blocks=18 time=0.20
+Galaxies       x4 15x15dn -> 30x30dn  TIMEOUT
+Guess          x2 c8p5g12Bm -> c11p7g12Bm  Guess	custom	c11p7g12Bm	INVALID Too many colours
+Guess          x4 c8p5g12Bm -> c16p10g12Bm  Guess	custom	c16p10g12Bm	INVALID Too many colours
+Inertia        x2 20x16 -> 28x23  Inertia	custom	28x23	peak=32053 maxblock=20608 blocks=13 time=0.01
+Inertia        x4 20x16 -> 40x32  Inertia	custom	40x32	peak=63217 maxblock=40960 blocks=13 time=0.21
+Keen           x2 9dn -> 13dn  Keen	custom	13dn	INVALID Grid size must be between 3 and 9
+Keen           x4 9dn -> 18dn  Keen	custom	18dn	INVALID Grid size must be between 3 and 9
+Light Up       x2 14x14b20s2d0 -> 20x20b20s2d0  Light Up	custom	20x20b20s2d0	peak=10122 maxblock=3072 blocks=14 time=0.12
+Light Up       x4 14x14b20s2d0 -> 28x28b20s2d0  Light Up	custom	28x28b20s2d0	peak=16256 maxblock=3136 blocks=14 time=0.62
+Loopy          x2 12x10t1dh -> 17x14t1dh  Loopy	custom	17x14t1dh	peak=160590 maxblock=8400 blocks=3090 time=1.39
+Loopy          x4 12x10t1dh -> 24x20t1dh  Loopy	custom	24x20t1dh	peak=313840 maxblock=15680 blocks=6082 time=9.49
+Magnets        x2 10x9dt -> 14x13dt  Magnets	custom	14x13dt	peak=10143 maxblock=3072 blocks=22 time=0.04
+Magnets        x4 10x9dt -> 20x18dt  TIMEOUT
+Map            x2 30x25n75dn -> 42x35n75dn  Map	custom	42x35n75dn	peak=80563 maxblock=23520 blocks=24 time=0.01
+Map            x4 30x25n75dn -> 60x50n75dn  Map	custom	60x50n75dn	peak=130213 maxblock=48000 blocks=24 time=0.19
+Mines          x2 30x16n99 -> 42x23n99  Mines	custom	42x23n99	peak=453458 maxblock=30912 blocks=8987 time=0.28
+Mines          x4 30x16n99 -> 60x32n99  Mines	custom	60x32n99	peak=883776 maxblock=61440 blocks=17681 time=0.29
+Mosaic         x2 50x50h0 -> 71x71h0  Mosaic	custom	71x71h0	peak=176917 maxblock=40328 blocks=15 time=0.30
+Mosaic         x4 50x50h0 -> 100x100h0  Mosaic	custom	100x100h0	peak=350482 maxblock=80000 blocks=15 time=0.33
+Net            x2 13x11 -> 18x16  Net	custom	18x16	peak=24205 maxblock=8064 blocks=18 time=0.01
+Net            x4 13x11 -> 26x22  Net	custom	26x22	peak=47705 maxblock=16016 blocks=18 time=0.02
+Netslide       x2 5x5b1 -> 7x7b1  Netslide	custom	7x7b1	peak=5195 maxblock=3072 blocks=15 time=0.00
+Netslide       x4 5x5b1 -> 10x10b1  Netslide	custom	10x10b1	peak=5552 maxblock=3072 blocks=15 time=0.00
+Palisade       x2 15x12n10 -> 21x17n10  Palisade	custom	21x17n10	INVALID Region size must divide grid area
+Palisade       x4 15x12n10 -> 30x24n10  TIMEOUT
+Pattern        x2 30x30 -> 42x42  Pattern	custom	42x42	peak=28016 maxblock=14112 blocks=20 time=6.19
+Pattern        x4 30x30 -> 60x60  TIMEOUT
+Pearl          x2 10x10de -> 14x14de  TIMEOUT
+Pearl          x4 10x10de -> 20x20de  TIMEOUT
+Pegs           x2 9x9cross -> 13x13cross  Pegs	custom	13x13cross	INVALID This board type is only supported at 5x7, 5x9, 7x7, 7x9, and 9x9
+Pegs           x4 9x9cross -> 18x18cross  Pegs	custom	18x18cross	INVALID This board type is only supported at 5x7, 5x9, 7x7, 7x9, and 9x9
+Range          x2 16x11 -> 23x16  Range	custom	23x16	peak=7200 maxblock=3072 blocks=13 time=0.98
+Range          x4 16x11 -> 32x22  Range	custom	32x22	peak=13372 maxblock=3072 blocks=13 time=2.80
+Rectangles     x2 19x19 -> 27x27  Rectangles	custom	27x27	peak=1609228 maxblock=755064 blocks=17 time=0.48
+Rectangles     x4 19x19 -> 38x38  Rectangles	custom	38x38	peak=1580180 maxblock=508288 blocks=17 time=0.41
+Same Game      x2 20x15c4s2 -> 28x21c4s2  Same Game	custom	28x21c4s2	peak=13086 maxblock=3072 blocks=14 time=0.00
+Same Game      x4 20x15c4s2 -> 40x30c4s2  Same Game	custom	40x30c4s2	peak=21654 maxblock=4960 blocks=14 time=0.00
+Signpost       x2 7x7c -> 10x10c  Signpost	custom	10x10c	peak=12404 maxblock=3072 blocks=22 time=0.08
+Signpost       x4 7x7c -> 14x14c  Signpost	custom	14x14c	peak=23540 maxblock=4704 blocks=22 time=2.12
+Singles        x2 12x12de -> 17x17de  Singles	custom	17x17de	peak=29696 maxblock=12240 blocks=14 time=4.43
+Singles        x4 12x12de -> 24x24de  Singles	custom	24x24de	peak=58460 maxblock=24528 blocks=14 time=14.11
+Sixteen        x2 5x5 -> 7x7  Sixteen	custom	7x7	peak=5360 maxblock=3072 blocks=13 time=0.00
+Sixteen        x4 5x5 -> 10x10  Sixteen	custom	10x10	peak=5922 maxblock=3072 blocks=13 time=0.00
+Slant          x2 12x10de -> 17x14de  Slant	custom	17x14de	peak=16730 maxblock=7560 blocks=19 time=0.11
+Slant          x4 12x10de -> 24x20de  Slant	custom	24x20de	peak=29198 maxblock=14700 blocks=19 time=0.50
+Solo           x2 9jdb -> 13jdb  TIMEOUT
+Solo           x4 9jdb -> 18jdb  TIMEOUT
+Tents          x2 15x15de -> 21x21de  Tents	custom	21x21de	peak=16076 maxblock=3520 blocks=17 time=8.21
+Tents          x4 15x15de -> 30x30de  TIMEOUT
+Towers         x2 6de -> 8de  Towers	custom	8de	peak=9835 maxblock=3200 blocks=21 time=0.02
+Towers         x4 6de -> 12de  Towers	custom	12de	INVALID Grid size must be between 3 and 9
+Train Tracks   x2 15x15de -> 21x21de  Train Tracks	custom	21x21de	peak=25840 maxblock=12348 blocks=18 time=0.19
+Train Tracks   x4 15x15de -> 30x30de  Train Tracks	custom	30x30de	peak=51760 maxblock=25200 blocks=18 time=0.91
+Twiddle        x2 6x6n4 -> 8x8n4  Twiddle	custom	8x8n4	peak=5545 maxblock=3072 blocks=13 time=0.00
+Twiddle        x4 6x6n4 -> 12x12n4  Twiddle	custom	12x12n4	peak=6470 maxblock=3072 blocks=13 time=0.00
+Undead         x2 7x7de -> 10x10de  Undead	custom	10x10de	INVALID Grid is too big
+Undead         x4 7x7de -> 14x14de  Undead	custom	14x14de	INVALID Grid is too big
+Unequal        x2 7dk -> 10dk  Unequal	custom	10dk	peak=13324 maxblock=5100 blocks=18 time=1.58
+Unequal        x4 7dk -> 14dk  TIMEOUT
+Unruly         x2 14x14de -> 20x20de  Unruly	custom	20x20de	peak=9322 maxblock=3072 blocks=17 time=0.49
+Unruly         x4 14x14de -> 28x28de  Unruly	custom	28x28de	peak=13578 maxblock=3136 blocks=17 time=2.60
+Untangle       x2 25 -> 35  Untangle	custom	35	peak=10615 maxblock=3072 blocks=114 time=0.01
+Untangle       x4 25 -> 50  Untangle	custom	50	peak=13032 maxblock=3072 blocks=156 time=0.01

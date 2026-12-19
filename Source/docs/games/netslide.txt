@@ -1,0 +1,21 @@
+Netslide
+
+Netslide
+
+This game combines the grid generation of Net (see net) with the movement of Sixteen (see sixteen): you have a Net grid, but instead of rotating tiles back into place you have to slide them into place by moving a whole row at a time.
+As in Sixteen, control is with the mouse or cursor keys. See sixteen-controls.
+The available game parameters have similar meanings to those in Net (see net-params) and Sixteen (see sixteen-params).
+Netslide was contributed to this collection by Richard Boulton.
+
+Netslide controls and parameters
+
+Slide rows or columns until every wire is connected to the central source. Click an arrow at the edge of the board to slide that row or column. The central row and column cannot move. Right-clicking an arrow slides in the opposite direction. Cursor keys move the selection around the edge arrows; Return operates the selected arrow.
+
+Custom provides Width, Height, Wrapping, Barrier probability and a shuffle-moves limit. Wrapping connects opposite edges. Barriers prevent connections across selected edges. A limited shuffle starts from a solved board and makes that many moves; zero selects a full shuffle.
+
+
+PC/GEOS controls
+
+The board grows with the window and fits its available area. File contains New, Open, Save, Save As, Restart, Game ID and Random Seed. Edit contains Undo, Redo and Solve. Type contains Presets, Custom and Preferences. View contains Full Screen: F11 switches between normal size and full screen, and Esc leaves full screen and closes dialogs. The keyboard controls described above also work in the puzzle view. F3 exits; F1 opens these instructions. Very large custom puzzles that this system cannot generate safely are refused with a message instead of ending the game.
+
+Copyright Simon Tatham and contributors. Distributed under the MIT licence.

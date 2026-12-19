@@ -1,0 +1,23 @@
+Pattern
+
+Pattern
+
+Färben Sie alle Felder des Rasters schwarz oder weiß. Neben jeder Zeile stehen der Reihe nach die Längen ihrer zusammenhängenden schwarzen Feldgruppen; über jeder Spalte stehen entsprechend die Längen der schwarzen Gruppen in dieser Spalte. Zwischen zwei schwarzen Gruppen liegt mindestens ein weißes Feld.
+Diese Rätselart ist auch als Nonogramm bekannt. Bei handgefertigten Rätseln entsteht oft ein erkennbares Bild. Die automatisch erzeugten Aufgaben dieser Version zeigen dagegen zufällige Muster. So können Sie keine Farben aus einem vermuteten Bild erraten, sondern müssen logisch vorgehen. Dafür gibt es unbegrenzt viele Aufgaben.
+
+Pattern: Steuerung
+Sie können mit der Maus oder der Tastatur spielen.
+Ein Linksklick färbt ein Feld schwarz, ein Rechtsklick weiß. Mit der mittleren Maustaste oder einem Klick bei gedrückter Umschalttaste setzen Sie ein Feld auf das ursprüngliche Grau zurück. Grau bedeutet unentschieden.
+Ziehen Sie bei gedrückter linker oder rechter Maustaste, um eine waagerechte oder senkrechte Reihe von Feldern schwarz beziehungsweise weiß zu färben. Mit der mittleren Maustaste oder bei gedrückter Umschalttaste können Sie ein ganzes Rechteck grau färben.
+Die Pfeiltasten bewegen den Cursor durch das Raster. Die Eingabetaste schaltet das aktuelle Feld von leer zu schwarz, dann zu weiß und wieder zu leer. Die Leertaste durchläuft diese Folge rückwärts.
+Bewegen Sie den Cursor bei gedrückter Strg-Taste, werden die überquerten Felder schwarz. Mit Umschalt werden sie weiß; mit Strg und Umschalt werden sie grau.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfügung.
+
+Pattern: Parameter
+Unter Benutzerdefiniert im Menü Typ können Sie Breite und Höhe des Rasters in Feldern einstellen.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim Ändern der Fenstergröße an den verfügbaren Platz an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Veröffentlicht unter der MIT-Lizenz.

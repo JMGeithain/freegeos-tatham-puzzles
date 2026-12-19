@@ -1,0 +1,34 @@
+Tracks
+
+Tracks
+
+Einige Felder des Rasters enthalten bereits Eisenbahngleise. Ergänzen Sie die Strecke von A nach B. Jede Zeile und Spalte muss genau so viele Gleisfelder enthalten, wie der zugehörige Hinweis oben oder rechts am Raster angibt.
+Es gibt nur gerade Gleise und Kurven mit 90 Grad. Die Strecke darf sich nicht selbst kreuzen.
+Tracks wurde von James Harvey zu dieser Sammlung beigetragen.
+
+Tracks: Steuerung
+Ein Linksklick auf die Grenze zwischen zwei Feldern legt dort ein verbindendes Gleisstück. Ein Rechtsklick auf eine Feldgrenze setzt ein Kreuz als Hinweis darauf, dass dort kein Gleis verlaufen kann.
+Ein Linksklick in ein Feld markiert es farbig: Dort muss ein Gleis liegen, auch wenn noch nicht bekannt ist, welche Feldgrenzen es überquert. Ein Rechtsklick in ein Feld setzt ein Kreuz und markiert, dass es kein Gleis enthält.
+Durch Ziehen mit der linken oder rechten Maustaste über mehrere Felder können Sie eine gerade Reihe mit Gleis- oder Kein-Gleis-Markierungen versehen. Das hilft beim Ausfüllen ganzer Zeilen oder Spalten nach ihren Hinweisen.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfügung.
+
+Tracks: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Menü Typ.
+
+Breite, Höhe
+
+Größe des Rasters in Feldern.
+
+Schwierigkeit
+
+Bestimmt den Schwierigkeitsgrad der erzeugten Aufgabe. Auf der Stufe Knifflig müssen Sie mehr Schlüsse ziehen, um Züge auszuschließen, die später zu unmöglichen Kreuzungen führen würden.
+
+Aufeinanderfolgende 1-Hinweise verbieten
+
+Bestimmt, ob zwei benachbarte Zeilen oder Spalten beide den Hinweis 1 haben dürfen und ob die Zeile oder Spalte eines Streckenendpunkts eine 1 haben darf. Standardmäßig ist beides verboten, um lange, wenig abwechslungsreiche Geraden zu vermeiden und kurvenreichere Aufgaben zu erzeugen. Schalten Sie die Option aus, wenn Sie diese Fälle wieder zulassen möchten.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim Ändern der Fenstergröße an den verfügbaren Platz an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Veröffentlicht unter der MIT-Lizenz.

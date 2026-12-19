@@ -1,0 +1,49 @@
+Loopy
+
+Loopy – eine geschlossene Linie
+
+Gelbe Linien zwischen Gitterpunkten zeigen, welche Punkte Sie direkt verbinden dürfen. Wählen Sie daraus Linien aus, die zusammen genau einen durchgehenden geschlossenen Rundweg bilden.
+Manche Flächen zwischen den Linien tragen Zahlen. Jede Zahl gibt an, wie viele ihrer umgebenden Kanten zum Rundweg gehören. Die Lösung muss alle diese Vorgaben erfüllen.
+Standardmäßig bilden die Punkte ein quadratisches Gitter. Es stehen auch Dreiecks- und Sechseckgitter sowie ungewöhnlichere Gitterformen zur Verfügung.
+Die Grundidee stammt von Nikoli, wo das Rätsel Slitherlink heißt. Mike Pinna steuerte Loopy zur Sammlung bei; Lambros Lambrou ergänzte die verschiedenen nicht quadratischen Gitter.
+https://www.nikoli.co.jp/en/puzzles/slitherlink/
+
+Bedienung
+
+Ein Linksklick auf eine gelbe Linie färbt sie schwarz: Sie gehört Ihrer Ansicht nach zum Rundweg. Ein weiterer Linksklick setzt sie wieder auf gelb, also unentschieden.
+Mit einem Rechtsklick schließen Sie eine Linie aus dem Rundweg aus. Ein weiterer Rechtsklick setzt sie wieder auf gelb. Je nach Einstellung bleibt eine ausgeschlossene Linie blass sichtbar oder verschwindet ganz.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfügung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Breite, Höhe
+
+Größe des Gitters, gemessen in der Anzahl der Flächen waagerecht und senkrecht. Beim Quadratgitter ist die Zählweise unmittelbar erkennbar; bei anderen Gittern muss man gegebenenfalls genauer hinsehen.
+
+Gittertyp
+
+Wählt die Art der Flächenaufteilung. Manche Typen besitzen nur eine Flächenform, aber verschiedene Arten von Knotenpunkten, etwa „Kairo“ oder „Drachen“. Andere haben gleichartige Knotenpunkte, aber unterschiedliche Flächenformen, etwa „Großes Sechseckgitter“. Quadrat-, Dreiecks- und Wabengitter sind vollständig regelmäßig: Sowohl Flächen als auch Knotenpunkte sind jeweils gleichartig. Sie sind deshalb am übersichtlichsten.
+
+Schwierigkeit
+
+Schwierigkeit des erzeugten Rätsels.
+
+Einstellungen
+Unter Typ > Einstellungen können Sie Folgendes festlegen:
+
+Ausgeschlossene Gitterlinien blass zeichnen
+
+Standardmäßig eingeschaltet. Durch Rechtsklick ausgeschlossene Linien bleiben blassgrau sichtbar. Bei ausgeschalteter Option werden sie gar nicht gezeichnet.
+
+Eindeutige Kantenwege automatisch verfolgen
+
+Standardmäßig ausgeschaltet. Bei eingeschalteter Option kann ein Klick mehrere aufeinanderfolgende Linien ändern, wenn an einem oder beiden Enden jeweils nur eine weitere mögliche Linie anschließt. Treffen an einem Knotenpunkt genau zwei mögliche Linien zusammen, müssen entweder beide zum Rundweg gehören oder beide ausgeschlossen sein; sie müssen daher nicht einzeln angeklickt werden.
+Im Modus „Nur anhand des Gitters“ werden Änderungen nur durch Knotenpunkte fortgesetzt, an denen schon das zugrunde liegende Gitter genau zwei Kanten hat. Beim Quadratgitter gilt dies nur für die vier Außenecken.
+Im Modus „Anhand von Gitter und Spielstand“ werden auch bereits ausgeschlossene Kanten berücksichtigt. Dadurch kann das Spiel längere eindeutige Wege automatisch ändern.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld wächst mit dem Fenster und passt sich der verfügbaren Fläche an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

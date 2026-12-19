@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="30" viewBox="0 0 48 30" shape-rendering="crispEdges">
+<rect x="12.5" y="2.5" width="10" height="25" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="25.5" y="4.5" width="10" height="23" fill="#ffff55" stroke="#000000" stroke-width="1"/>
+<line x1="12.5" y1="14.5" x2="22.5" y2="14.5" stroke="#000000" stroke-width="1"/>
+<line x1="25.5" y1="16.5" x2="35.5" y2="16.5" stroke="#000000" stroke-width="1"/>
+<ellipse cx="15.5" cy="6.5" rx="1" ry="1" fill="#000000" stroke="#000000" stroke-width="1"/>
+<ellipse cx="19.5" cy="10.5" rx="1" ry="1" fill="#000000" stroke="#000000" stroke-width="1"/>
+<ellipse cx="15.5" cy="19.5" rx="1" ry="1" fill="#000000" stroke="#000000" stroke-width="1"/>
+<ellipse cx="19.5" cy="23.5" rx="1" ry="1" fill="#000000" stroke="#000000" stroke-width="1"/>
+<ellipse cx="28.5" cy="8.5" rx="1" ry="1" fill="#000000" stroke="#000000" stroke-width="1"/>
+<ellipse cx="32.5" cy="8.5" rx="1" ry="1" fill="#000000" stroke="#000000" stroke-width="1"/>
+<ellipse cx="30.5" cy="12.5" rx="1" ry="1" fill="#000000" stroke="#000000" stroke-width="1"/>
+<ellipse cx="28.5" cy="20.5" rx="1" ry="1" fill="#000000" stroke="#000000" stroke-width="1"/>
+<ellipse cx="32.5" cy="24.5" rx="1" ry="1" fill="#000000" stroke="#000000" stroke-width="1"/>
+</svg>

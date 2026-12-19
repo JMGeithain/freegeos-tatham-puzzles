@@ -1,0 +1,40 @@
+Singles
+
+Singles
+
+Alle weißen Felder des Rasters enthalten Zahlen. Färben Sie einige Felder schwarz und verdecken Sie damit ihre Zahlen, sodass alle folgenden Regeln erfüllt sind:
+
+In jeder Zeile und jeder Spalte darf jede Zahl höchstens einmal vorkommen.
+
+Zwei schwarze Felder dürfen weder waagerecht noch senkrecht aneinandergrenzen.
+
+Alle übrigen weißen Felder müssen ein zusammenhängendes Gebiet bilden. Sie müssen über gemeinsame Kanten verbunden sein; eine Berührung an den Ecken genügt nicht.
+Das Rätsel stammt von Nikoli und heißt dort Hitori. Singles wurde von James Harvey zu dieser Sammlung beigetragen.
+
+https://www.nikoli.co.jp/en/puzzles/hitori/
+
+Singles: Steuerung
+
+Ein Linksklick auf ein noch nicht markiertes Feld färbt es schwarz. Ein weiterer Linksklick stellt die Zahl wieder her. Ein Rechtsklick setzt einen Kreis als Hinweis darauf, dass dieses Feld sicher weiß bleiben soll. Durch Klicken außerhalb des Rasters wechseln Sie zwischen vollständig verdeckten Zahlen in schwarzen Feldern und einer Darstellung dieser Zahlen in Dunkelgrau.
+Mit den Pfeiltasten bewegen Sie den Cursor durch das Raster. Die Eingabetaste färbt ein Feld schwarz, die Leertaste setzt einen Kreis. Ein erneuter Druck auf dieselbe Taste stellt die Zahl wieder her beziehungsweise entfernt den Kreis.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfügung.
+
+Singles: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Menü Typ.
+
+Breite, Höhe
+
+Größe des Rasters in Feldern.
+
+Schwierigkeit
+
+Bestimmt den Schwierigkeitsgrad der erzeugten Aufgabe.
+
+Singles: Einstellungen
+Auf Plattformen mit Benutzereinstellungen können Sie über Einstellungen festlegen, ob Zahlen in schwarzen Feldern sichtbar bleiben. Anders als beim Klicken außerhalb des Rasters bleibt diese Einstellung auch für spätere Spiele erhalten. In PC/GEOS finden Sie Einstellungen im Menü Typ.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim Ändern der Fenstergröße an den verfügbaren Platz an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Veröffentlicht unter der MIT-Lizenz.

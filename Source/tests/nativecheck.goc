@@ -1,0 +1,266 @@
+/* Native 16-bit engine integration runner. No drawing window is required. */
+@include <stdapp.goh>
+#include <file.h>
+#include <vm.h>
+#include <thread.h>
+#include <Ansi/string.h>
+#include <Ansi/stdio.h>
+#include "puzzles.h"
+#include "save.h"
+@include "nativecfg.h"
+
+@class NativeCheckProcessClass, GenProcessClass;
+@message void MSG_NATIVE_CHECK_RUN();
+@endc
+@classdecl NativeCheckProcessClass, neverSaved;
+@start AppResource;
+@include "nativetitle.goh"
+@object GenApplicationClass NativeCheckApp = {
+    GI_visMoniker = @NativeCheckTitle;
+    GI_comp = @NativeCheckPrimary;
+    gcnList(MANUFACTURER_ID_GEOWORKS, GAGCNLT_WINDOWS) = @NativeCheckPrimary;
+}
+@end AppResource;
+@start Interface;
+@object GenPrimaryClass NativeCheckPrimary = {
+    GI_comp = @NativeCheckLabel;
+}
+@object GenGlyphClass NativeCheckLabel = {
+    GI_visMoniker = "Running native engine checks. Reports are written to Documents.";
+}
+@end Interface;
+
+struct frontend { int colours; Boolean timer; dword draws; int clips; };
+struct blitter { Boolean saved; };
+static frontend fe;
+static FileHandle reportH;
+static VMFileHandle saveH;
+static midend *engine;
+static Boolean failed;
+static char lineBuffer[256];
+static char *savedID;
+
+static void _pascal Report(const char *text)
+{
+    if (reportH) {
+        FileWrite(reportH, text, strlen(text), FALSE);
+        FileWrite(reportH, "\r\n", 2, FALSE);
+        FileCommit(reportH, FALSE);
+    }
+}
+static void _pascal Quit(void)
+{
+    @call NativeCheckApp::MSG_GEN_APPLICATION_SET_STATE(
+        AS_QUITTING | AS_QUIT_DETACHING, 0);
+    @send process::MSG_META_DETACH(0, (optr)0);
+}
+void fatal(const char *message, ...)
+{
+    QueueHandle q;
+    EventHandle event;
+    failed=TRUE;
+    Report("FAIL native engine check");
+    Report(message);
+    Quit();
+    q=ThreadGetInfo((ThreadHandle)0, TGIT_QUEUE_HANDLE);
+    for (;;) {
+        event=QueueGetMessage(q);
+        CMessageDispatch(event, (MessageFlags)0, 0);
+    }
+}
+static void Check(Boolean value, const char *message)
+{
+    if (!value) fatal(message);
+}
+void frontend_request_newgame(frontend *f) { fatal("Unexpected new-game shortcut"); }
+void frontend_request_quit(frontend *f) { fatal("Unexpected quit shortcut"); }
+void frontend_default_colour(frontend *f, float *out)
+{ out[0]=out[1]=out[2]=0.75F; }
+void activate_timer(frontend *f) { f->timer=TRUE; }
+void deactivate_timer(frontend *f) { f->timer=FALSE; }
+void get_random_seed(void **seed, int *size)
+{
+    *seed=dupstr("PCGEOS deterministic native check");
+    *size=strlen(*seed);
+}
+static void CheckColour(int colour)
+{
+    Check(colour >= 0 && colour < fe.colours, "Invalid drawing palette index");
+    fe.draws++;
+}
+static void TText(drawing *dr, int x, int y, int font, int size,
+                  int align, int colour, const char *text)
+{ CheckColour(colour); Check(size>0 && text!=(char *)0, "Invalid drawing text"); }
+static void TRect(drawing *dr, int x, int y, int w, int h, int colour)
+{ CheckColour(colour); Check(w>=0 && h>=0, "Negative drawing rectangle"); }
+static void TLine(drawing *dr, int a, int b, int c, int d, int colour)
+{ CheckColour(colour); }
+static void TPolygon(drawing *dr, const int *xy, int n, int fill, int outline)
+{
+    Check(n>0 && xy!=(int *)0, "Invalid polygon");
+    if (fill>=0) CheckColour(fill);
+    if (outline>=0) CheckColour(outline);
+}
+static void TCircle(drawing *dr, int x, int y, int radius, int fill, int outline)
+{
+    Check(radius>=0, "Negative circle radius");
+    if (fill>=0) CheckColour(fill);
+    if (outline>=0) CheckColour(outline);
+}
+static void TUpdate(drawing *dr, int x, int y, int w, int h)
+{ Check(w>=0 && h>=0, "Invalid update region"); }
+static void TClip(drawing *dr, int x, int y, int w, int h)
+{ Check(!fe.clips && w>=0 && h>=0, "Invalid drawing clip"); fe.clips++; }
+static void TUnclip(drawing *dr)
+{ Check(fe.clips==1, "Unbalanced drawing clip"); fe.clips--; }
+static void TStart(drawing *dr) { Check(!fe.clips, "Clip survived previous draw"); }
+static void TEnd(drawing *dr) { Check(!fe.clips, "Unclosed drawing clip"); }
+static void TStatus(drawing *dr, const char *text) { Check(text!=(char *)0, "Invalid status"); }
+static blitter *TNew(drawing *dr, int w, int h)
+{
+    blitter *b;
+    Check(w>0 && h>0, "Invalid blitter dimensions");
+    b=snew(blitter); b->saved=FALSE; return b;
+}
+static void TFree(drawing *dr, blitter *b) { sfree(b); }
+static void TSave(drawing *dr, blitter *b, int x, int y) { b->saved=TRUE; }
+static void TLoad(drawing *dr, blitter *b, int x, int y)
+{ Check(b->saved, "Blitter loaded before save"); }
+static void TThick(drawing *dr, float width, float x1, float y1,
+                   float x2, float y2, int colour)
+{ CheckColour(colour); Check(width>=0, "Negative line thickness"); }
+static const drawing_api testDrawing = {
+    1, TText, TRect, TLine, TPolygon, TCircle, TUpdate, TClip, TUnclip,
+    TStart, TEnd, TStatus, TNew, TFree, TSave, TLoad,
+    (void *)0, (void *)0, (void *)0, (void *)0, (void *)0, (void *)0,
+    (void *)0, (void *)0, (void *)0, TThick
+};
+static void Size(int width, int height, int *rw, int *rh)
+{
+    int w, h;
+    w=width; h=height;
+    midend_size(engine, &w, &h, true, 1.0);
+    Check(w>0 && h>0 && w<=width && h<=height, "Board does not fit viewport");
+    midend_force_redraw(engine);
+    *rw=w; *rh=h;
+}
+
+@method NativeCheckProcessClass, MSG_GEN_PROCESS_OPEN_APPLICATION
+{
+    @callsuper();
+    @send process::MSG_NATIVE_CHECK_RUN();
+}
+@method NativeCheckProcessClass, MSG_NATIVE_CHECK_RUN
+{
+    int sw, sh, lw, lh, i, j, undoCount, redoCount;
+    float *colours;
+    const char *error;
+    const char *keys;
+    PuzzleSaveResult result;
+    GeodeLoadError launchError;
+    GeodeHandle next;
+#if TEST_SIGNPOST_UNLINK
+    game_params *unlinkParams;
+    game_state *linkedState, *unlinkedState;
+#endif
+
+    FilePushDir(); FileSetCurrentPath(SP_DOCUMENT, "");
+    reportH=FileCreate(TEST_REPORT, FCF_NATIVE | FILE_CREATE_TRUNCATE |
+        FILE_ACCESS_W | FILE_DENY_NONE, 0);
+    if (!reportH) { FilePopDir(); Quit(); return; }
+    Report(TEST_TITLE);
+    Report("BEGIN native Watcom 16-bit deterministic generation");
+    engine=midend_new(&fe, &thegame, &testDrawing, &fe);
+    midend_new_game(engine);
+    Report("PASS generation");
+    colours=midend_colours(engine, &fe.colours); sfree(colours);
+    Size(320, 200, &sw, &sh); Size(640, 480, &lw, &lh);
+    Check(lw>sw && lh>sh, "Board did not grow with viewport");
+    sprintf(lineBuffer, "PASS scaling %dx%d to %dx%d", sw, sh, lw, lh);
+    Report(lineBuffer);
+    for (i=0; i<4; i++) {
+        midend_process_key(engine, 0, 0, CURSOR_UP+i);
+        midend_process_key(engine, 0, 0, CURSOR_SELECT);
+    }
+    keys="1234567890abcdef \b";
+    for (i=0; keys[i]; i++) midend_process_key(engine, 0, 0, keys[i]);
+    for (i=1; i<=3; i++) for (j=1; j<=3; j++) {
+        midend_process_key(engine, lw*i/4, lh*j/4, LEFT_BUTTON);
+        midend_process_key(engine, lw*i/4+3, lh*j/4+3, LEFT_DRAG);
+        midend_process_key(engine, lw*i/4+3, lh*j/4+3, LEFT_RELEASE);
+        midend_process_key(engine, lw*i/4, lh*j/4, RIGHT_BUTTON);
+        midend_process_key(engine, lw*i/4, lh*j/4, RIGHT_RELEASE);
+        midend_timer(engine, 0.1F);
+    }
+    midend_stop_anim(engine); undoCount=redoCount=0;
+    while (midend_can_undo(engine)) {
+        midend_process_key(engine, 0, 0, UI_UNDO); midend_stop_anim(engine);
+        Check(++undoCount<1000, "Undo did not terminate");
+    }
+    while (midend_can_redo(engine)) {
+        midend_process_key(engine, 0, 0, UI_REDO); midend_stop_anim(engine);
+        Check(++redoCount<1000, "Redo did not terminate");
+    }
+    Check(redoCount>=undoCount, "Redo history lost");
+    Check(!TEST_REQUIRE_UNDO || undoCount>0, "Expected input moves were not accepted");
+    Report("PASS keyboard mouse drag timer undo redo");
+    savedID=midend_get_game_id(engine);
+    saveH=VMOpen(TEST_SAVE, VMAF_FORCE_READ_WRITE, VMO_CREATE_TRUNCATE, 0);
+    Check(saveH!=0, "Could not create native VM test file");
+    result=PuzzleSaveGame(saveH, engine);
+    Check(result==PUZZLE_SAVE_OK, "Native VM serialization failed");
+    Check(VMUpdate(saveH)==0, "Native VM update failed");
+    midend_free(engine); engine=(midend *)0;
+    engine=midend_new(&fe, &thegame, &testDrawing, &fe);
+    result=PuzzleLoadGame(saveH, engine, &error);
+    Check(result==PUZZLE_SAVE_OK, "Native VM deserialization failed");
+    colours=(float *)midend_get_game_id(engine);
+    Check(!strcmp(savedID, (char *)colours), "Game ID changed on native save roundtrip");
+    sfree(colours); sfree(savedID); savedID=(char *)0;
+    Size(640, 480, &lw, &lh);
+    midend_restart_game(engine); midend_stop_anim(engine);
+    midend_force_redraw(engine);
+    midend_free(engine); engine=(midend *)0;
+#if TEST_SIGNPOST_UNLINK
+    unlinkParams=GAMECALL_default_params(&thegame);
+    GAMECALL_decode_params(&thegame, unlinkParams, "2x2");
+    Check(GAMECALL_validate_desc(&thegame, unlinkParams, "1c2e4a3g")==0,
+        "Invalid Signpost unlink fixture");
+    linkedState=GAMECALL_new_game(&thegame, (midend *)0, unlinkParams, "1c2e4a3g");
+    Check(linkedState!=(game_state *)0, "Could not create Signpost unlink fixture");
+    unlinkedState=GAMECALL_execute_move(&thegame, linkedState, "C0,0");
+    Check(unlinkedState!=(game_state *)0, "Signpost C0,0 unlink move was rejected");
+    GAMECALL_free_game(&thegame, unlinkedState);
+    GAMECALL_free_game(&thegame, linkedState);
+    GAMECALL_free_params(&thegame, unlinkParams);
+#endif
+    VMClose(saveH, FALSE); saveH=0; FileDelete(TEST_SAVE);
+#if TEST_SIGNPOST_UNLINK
+    Report("PASS native VM save load identity restart Signpost unlink C0,0");
+#else
+    Report("PASS native VM save load identity restart");
+#endif
+    sprintf(lineBuffer, "PASS COMPLETE draws=%lu undo=%d", fe.draws, undoCount);
+    Report(lineBuffer);
+    FileClose(reportH, FALSE); reportH=0; FilePopDir();
+    if (TEST_NEXT[0]) {
+        next=UserLoadApplication(0, 0, 0, TEST_NEXT, SP_APPLICATION, &launchError);
+        if (next==0xffff) {
+            FilePushDir(); FileSetCurrentPath(SP_DOCUMENT, "");
+            reportH=FileOpen(TEST_REPORT, FILE_ACCESS_W | FILE_DENY_NONE);
+            if (reportH) {
+                FilePos(reportH, 0, FILE_POS_END);
+                Report("CHAIN STOP: next test could not be loaded");
+                FileClose(reportH, FALSE); reportH=0;
+            }
+            FilePopDir();
+        }
+    }
+    Quit();
+}
+@method NativeCheckProcessClass, MSG_GEN_PROCESS_CLOSE_APPLICATION
+{
+    if (reportH) { FileClose(reportH, FALSE); reportH=0; }
+    if (saveH) { VMClose(saveH, FALSE); saveH=0; }
+    return 0;
+}

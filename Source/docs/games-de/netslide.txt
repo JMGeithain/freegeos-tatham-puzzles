@@ -1,0 +1,38 @@
+Netslide
+
+Netslide – ein Netzwerk verschieben
+
+Netslide verbindet das Netzwerk von Net mit der Schiebebewegung aus Sixteen. Bringen Sie die Kacheln durch Verschieben ganzer Zeilen oder Spalten so an ihre Plätze, dass ein einziges zusammenhängendes Netzwerk ohne geschlossene Kreise entsteht. Die Kacheln werden dabei nicht gedreht. Eine Kachel, die an einem Rand hinausgeschoben wird, erscheint am anderen Ende derselben Zeile oder Spalte wieder.
+Die mittlere Zeile und die mittlere Spalte können nicht verschoben werden; an diesen Positionen fehlen die entsprechenden Pfeile. Alle Kacheln, die mit dem Mittelpunkt verbunden sind, werden hervorgehoben.
+Richard Boulton steuerte Netslide zur Sammlung bei.
+
+Bedienung
+
+Ein Linksklick auf einen Pfeil am Rand verschiebt die zugehörige Zeile oder Spalte in Pfeilrichtung. Ein Rechtsklick verschiebt sie in die Gegenrichtung.
+Mit den Pfeiltasten bewegen Sie den Positionszeiger am Gitterrand. Die Eingabetaste verschiebt die gewählte Zeile oder Spalte in die angezeigte Richtung.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfügung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert. Sie entsprechen den jeweiligen Parametern von Net und Sixteen.
+
+Breite, Höhe
+
+Größe des Gitters in Kacheln. Beide Werte müssen größer als 1 sein.
+
+Gegenüberliegende Ränder verbinden
+
+Erlaubt Netzwerkverbindungen vom linken zum rechten Rand sowie vom oberen zum unteren Rand und jeweils umgekehrt. Das Umlaufen der Kacheln beim Verschieben ist davon unabhängig.
+
+Wahrscheinlichkeit für Sperren
+
+Eine Zahl zwischen 0.0 und 1.0 steuert die Anzahl fester Sperren zwischen Kacheln. Sperren verhindern Netzwerkverbindungen und dienen als Hinweise. Höhere Werte ergeben mehr Sperren. Wie bei Net lässt sich bei gleichem Zufallsstartwert die Zahl der Sperren ändern, ohne das gemischte Ausgangsgitter zu verändern.
+
+Anzahl der Mischzüge
+
+Eine positive Zahl begrenzt die Zahl der Züge, mit denen das fertige Netzwerk gemischt wird. Versuchen Sie, es mit ebenso wenigen Zügen wiederherzustellen. Es kann jedoch eine noch kürzere Lösung geben, besonders bei vielen Mischzügen. Der Wert 0 verwendet die normale Mischung.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld wächst mit dem Fenster und passt sich der verfügbaren Fläche an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

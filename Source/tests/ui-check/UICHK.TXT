@@ -1,0 +1,22 @@
+START Fifteen production UI integration check
+STEP request native New
+INITIAL view=400,280 tile=54
+PASS native board drawn
+STEP native Up through production Key/draw
+PASS directional key created undo history
+STEP native Undo through production Key/draw
+MAXIMIZED view=796,492 tile=97
+PASS maximize grew view and board tiles
+RESTORED view=400,280 tile=54
+PASS restore shrank view and board tiles
+SAVE_AS carry=0 result=22048
+PASS native document Save As returned success
+PASS saved document has native token PZUT
+NATIVE_DOCUMENT_NAME Puzzle UI Check
+PASS native saved filename has no extension
+PASS saved document is named and clean
+PASS production VM file loaded into fresh engine
+PASS native saved game identity round trip
+PIXELS first tile width=64 height=16 compact=0 type=3 bytes=3088
+PASS captured real native view=796,492 tiles=403 in UIPIX.BIN
+PASS COMPLETE

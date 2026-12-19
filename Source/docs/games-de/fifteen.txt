@@ -1,0 +1,27 @@
+Fifteen
+
+Fifteen – das Fünfzehnerspiel
+
+Dieses klassische Schiebepuzzle stammt aus den 1870er-Jahren. Auf einem Gitter von 4 × 4 Feldern liegen 15 nummerierte Plättchen; das sechzehnte Feld ist leer. Schieben Sie jeweils ein benachbartes Plättchen in die Lücke. Ziel ist die aufsteigende Reihenfolge mit der Lücke rechts unten: Die oberste Reihe lautet 1, 2, 3, 4 und die unterste 13, 14, 15, leer.
+
+Bedienung
+
+Sie können mit Maus oder Tastatur spielen.
+Ein Linksklick in der Zeile oder Spalte der Lücke verschiebt so viele Plättchen wie nötig, um die Lücke an die angeklickte Position zu bewegen.
+Standardmäßig verschieben die Pfeiltasten ein benachbartes Plättchen in die angezeigte Richtung; die Lücke bewegt sich entsprechend in die Gegenrichtung.
+Mit h führen Sie einen vorgeschlagenen Zug aus. Wiederholtes Drücken von h löst das Spiel, kann dabei aber bereits geordnete Teile zunächst wieder durcheinanderbringen.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfügung.
+
+Parameter
+
+Unter Typ > Benutzerdefiniert können Sie Breite und Höhe des Gitters einstellen. Mit anderen Abmessungen ist es natürlich kein Fünfzehnerspiel mehr.
+
+Einstellungen
+
+Unter Typ > Einstellungen können Sie die Bedeutung der Pfeiltasten ändern. In der Standardeinstellung „Plättchen bewegen“ gibt die Taste die Bewegungsrichtung des Plättchens an: Um das Plättchen links von der Lücke nach rechts hineinzuschieben, drücken Sie Rechts. Mit „Lücke bewegen“ ist die Wirkung umgekehrt: Sie drücken Links, damit die Lücke um ein Feld nach links wandert und dasselbe Plättchen in sie hineingleitet.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld wächst mit dem Fenster und passt sich der verfügbaren Fläche an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

@@ -1,0 +1,50 @@
+Unequal
+
+Unequal
+
+In jedes Feld des quadratischen Rasters gehört eine Zahl von 1 bis zur Seitenlänge des Rasters. Zwischen manchen Feldern stehen Hinweiszeichen. Füllen Sie das gesamte Raster aus und erfüllen Sie alle folgenden Regeln:
+
+Jede Zahl kommt in jeder Zeile genau einmal vor.
+
+Jede Zahl kommt in jeder Spalte genau einmal vor.
+
+Alle Hinweiszeichen müssen erfüllt sein.
+Es gibt die beiden Spielmodi Ungleich und Benachbart.
+Im Modus Ungleich zeigen Größer-als-Zeichen an, dass die Zahl auf einer Seite größer sein muss als die des Nachbarfeldes. Besonders bei höheren Schwierigkeitsgraden werden nicht alle möglichen Hinweise angezeigt.
+Im Modus Benachbart zeigt ein Balken an, dass die beiden benachbarten Zahlen sich genau um eins unterscheiden. In diesem Modus sind immer alle solchen Hinweise vorhanden. Fehlt ein Balken, dürfen sich die benachbarten Zahlen also gerade nicht um eins unterscheiden.
+Auf der Stufe Trivial, die Sie unter Benutzerdefiniert auswählen können, gibt es im Modus Ungleich keine Größer-als-Zeichen. Dann müssen Sie nur das lateinische Quadrat vervollständigen.
+Die Unequal-Variante ist auch als Futoshiki bekannt. Unequal wurde von James Harvey zu dieser Sammlung beigetragen.
+
+Unequal: Steuerung
+
+Die Bedienung ähnelt Solo.
+Klicken Sie mit der linken Maustaste in ein leeres Feld und geben Sie eine Ziffer oder einen Buchstaben ein. Um einen Fehler zu löschen, klicken Sie das Feld an und drücken Sie die Leertaste. Sie können auch Rückgängig verwenden.
+Nach einem Rechtsklick wird eine eingegebene Zahl als kleine Bleistiftnotiz eingetragen. Ein Feld kann Notizen für mehrere Zahlen enthalten. In einem Feld mit einer fest eingetragenen Zahl sind keine Notizen möglich.
+Das Spiel wertet die Notizen nicht aus. Sie können damit mögliche Zahlen auflisten oder sich merken, welche Felder Sie später nochmals prüfen möchten.
+Um eine einzelne Notiz zu entfernen, klicken Sie das Feld rechts an und geben dieselbe Zahl erneut ein.
+Ein Linksklick mit anschließender Zahleneingabe oder Leertaste löscht alle Notizen des Feldes. Auch ein Rechtsklick mit anschließender Leertaste entfernt alle Notizen.
+Mit den Pfeiltasten bewegen Sie die Markierung durch das Raster. Die Eingabetaste wechselt zwischen normaler Eingabe und Bleistiftnotizen. Zahlen werden dann im gewählten Modus eingetragen. Mit 0 oder der Leertaste löschen Sie ein ausgefülltes Feld.
+M trägt alle möglichen Zahlen als Bleistiftnotizen ein, die Sie anschließend nach Bedarf entfernen können. H tut dasselbe und entfernt zusätzlich die offensichtlich ausgeschlossenen Möglichkeiten.
+Ein Linksklick auf ein Hinweiszeichen markiert es als erledigt und stellt es grau dar. Ein weiterer Linksklick hebt die Markierung auf. Mit Strg oder Umschalt und einer Pfeiltaste markieren Sie entsprechend das an den Cursor angrenzende Hinweiszeichen in der gewählten Richtung.
+Die allgemeinen Spielbefehle stehen ebenfalls zur Verfügung.
+
+Unequal: Parameter
+Diese Parameter finden Sie unter Benutzerdefiniert im Menü Typ.
+
+Modus
+
+Wählt die Spielvariante Ungleich oder Benachbart.
+
+Größe (s*s)
+
+Größe des Rasters.
+
+Schwierigkeit
+
+Bestimmt den Schwierigkeitsgrad der erzeugten Aufgabe. Auf Trivial gibt es im Modus Ungleich keine Größer-als-Zeichen; es ist nur das lateinische Quadrat zu vervollständigen. Auf Rekursiv, das nur über Benutzerdefiniert verfügbar ist, müssen Sie Annahmen ausprobieren und gegebenenfalls zurücknehmen; die Lösung sollte trotzdem eindeutig bleiben. Die dazwischenliegenden Stufen verlangen zunehmend komplexe logische Schlüsse, ohne dieses Ausprobieren zu benötigen.
+
+PC/GEOS: Bedienung
+
+Das Spielfeld passt sich beim Ändern der Fenstergröße an den verfügbaren Platz an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Veröffentlicht unter der MIT-Lizenz.

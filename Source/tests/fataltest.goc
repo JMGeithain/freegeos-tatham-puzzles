@@ -1,0 +1,50 @@
+/* Launch in Basebox, dismiss the deliberate error, and verify the desktop
+ * returns without a GEOS fatal-error screen or a stranded application. */
+@include <stdapp.goh>
+#include "errors.h"
+
+@class FatalTestProcessClass, GenProcessClass;
+@message void MSG_FATAL_TEST_RUN();
+@endc
+@classdecl FatalTestProcessClass, neverSaved;
+
+@start AppResource;
+@object GenApplicationClass FatalTestApp = {
+    GI_visMoniker = "Puzzle Failure Test";
+    GI_comp = @FatalTestPrimary;
+    gcnList(MANUFACTURER_ID_GEOWORKS, GAGCNLT_WINDOWS) = @FatalTestPrimary;
+}
+@end AppResource;
+
+@start Interface;
+@object GenPrimaryClass FatalTestPrimary = {
+    GI_comp = @FatalTestLabel;
+}
+@object GenGlyphClass FatalTestLabel = {
+    GI_visMoniker = "The deliberate error should close this window.";
+}
+@end Interface;
+
+@method FatalTestProcessClass, MSG_GEN_PROCESS_OPEN_APPLICATION
+{
+    @callsuper();
+    @send process::MSG_FATAL_TEST_RUN();
+}
+
+@method FatalTestProcessClass, MSG_FATAL_TEST_RUN
+{
+    fatal("Deliberate engine failure test.");
+}
+
+void _pascal PuzzleFatalPrepare(void)
+{
+    @call FatalTestApp::MSG_GEN_APPLICATION_SET_STATE(
+        AS_QUITTING | AS_QUIT_DETACHING, 0);
+    @call FatalTestApp::MSG_GEN_APPLICATION_IGNORE_INPUT();
+    @send process::MSG_META_DETACH(0, (optr)0);
+}
+
+@method FatalTestProcessClass, MSG_GEN_PROCESS_CLOSE_APPLICATION
+{
+    return 0;
+}

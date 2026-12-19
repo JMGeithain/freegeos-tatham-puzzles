@@ -1,0 +1,32 @@
+Cube
+
+Cube – Farben auf einem rollenden Körper
+
+Auf einem Gitter aus 16 Feldern sind sechs Felder blau. Auf einem Feld liegt ein Würfel. Rollen Sie ihn jeweils um 90 Grad auf ein benachbartes Feld. Dabei tauschen die beiden Flächen, die sich berühren, ihre Farben: Rollt eine ungefärbte Würfelfläche auf ein blaues Feld, nimmt sie dessen Farbe auf. Rollt eine blaue Würfelfläche auf ein ungefärbtes Feld, gibt sie ihre Farbe dort ab. Ziel ist, alle sechs blauen Flächen gleichzeitig auf den sechs Seiten des Würfels zu sammeln. Versuchen Sie, dafür möglichst wenige Züge zu benötigen.
+Neben dem Würfel auf einem quadratischen Gitter können Sie auch einen Tetraeder, Oktaeder oder Ikosaeder auf einem Dreiecksgitter rollen lassen.
+Vorbild war ein Java-Spiel von Paul Scott.
+http://www3.sympatico.ca/paulscott/cube/cube.htm
+
+Bedienung
+
+Sie können mit Maus oder Tastatur spielen.
+Ein Linksklick im Fenster rollt den Körper in Richtung des Mauszeigers.
+Auf dem quadratischen Gitter rollen die Pfeiltasten den Würfel in die vier Hauptrichtungen. Auf Dreiecksgittern entsprechen die Pfeiltasten den möglichen Richtungen nur näherungsweise; senkrechte Bewegung ist dort gesperrt, wo sie nicht sinnvoll möglich ist. Für diagonale Bewegungen können Sie die Tasten 7, 9, 1 und 3 des Ziffernblocks verwenden.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfügung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Körper
+
+Wählt den rollenden Körper und damit die Gitterform: Tetraeder, Würfel, Oktaeder oder Ikosaeder.
+
+Breite / oben, Höhe / unten
+
+Beim quadratischen Gitter sind dies Breite und Höhe. Beim Dreiecksgitter geben die Werte die Anzahl der Dreiecke in der obersten beziehungsweise untersten Reihe an.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld wächst mit dem Fenster und passt sich der verfügbaren Fläche an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

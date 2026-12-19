@@ -1,0 +1,53 @@
+Light Up
+
+Light Up – Licht ins Gitter bringen
+
+Einige Felder des Gitters sind schwarz; manche schwarzen Felder tragen Zahlen. Setzen Sie Lampen auf freie Felder, um alle freien Felder zu beleuchten.
+Eine Lampe beleuchtet ihr eigenes Feld sowie alle waagerecht und senkrecht sichtbaren Felder bis zur nächsten schwarzen Zelle oder zum Rand.
+Zum Gewinnen müssen folgende Bedingungen erfüllt sein:
+
+Alle nicht schwarzen Felder sind beleuchtet.
+
+Keine Lampe wird von einer anderen Lampe beleuchtet.
+
+An jedes schwarze Zahlenfeld grenzen genau so viele Lampen, wie seine Zahl angibt. Es zählen nur die vier direkten Nachbarn oben, unten, links und rechts.
+An schwarze Felder ohne Zahl dürfen beliebig viele Lampen grenzen.
+Die Rätselidee stammt von Nikoli, wo sie Akari heißt. James Harvey steuerte Light Up zur Sammlung bei.
+https://www.nikoli.co.jp/en/puzzles/akari/
+
+Bedienung
+
+Ein Linksklick auf ein nicht schwarzes Feld setzt eine Lampe oder entfernt die vorhandene. Ein Rechtsklick setzt oder entfernt eine Hilfsmarkierung. Damit können Sie beispielsweise festhalten, dass hier keine Lampe stehen soll.
+Auf einem markierten Feld lässt sich keine Lampe setzen. Auf einem Feld mit Lampe lässt sich keine Hilfsmarkierung setzen.
+Offensichtliche Fehler werden rot hervorgehoben: Lampen, die sich gegenseitig beleuchten, sowie Zahlenfelder, die nicht die richtige Anzahl benachbarter Lampen haben oder nicht mehr erreichen können.
+Das Rätsel ist gelöst, wenn alle nicht schwarzen Felder gelb beleuchtet sind und keine roten Lampen mehr angezeigt werden.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfügung.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Breite, Höhe
+
+Größe des Gitters in Feldern.
+
+Anteil schwarzer Felder (%)
+
+Ungefährer Anteil schwarzer Felder im Gitter. Der Wert ist eine Vorgabe, keine feste Zusicherung: Kann der Generator damit kein Rätsel erzeugen, erhöht er den Anteil schwarzer Felder, bis es gelingt.
+
+Symmetrie
+
+Gewünschte Symmetrie der schwarzen Felder. Sie beeinflusst die Schwierigkeit kaum.
+
+Schwierigkeit
+
+„Einfach“ soll ohne Raten oder Zurückgehen lösbar sein. Bei „Schwer“ sind vermutlich einige Annahmen nötig.
+
+Einstellungen
+
+Unter Typ > Einstellungen können Sie festlegen, ob Markierungen für „Hier keine Lampe“ auch auf bereits beleuchteten Feldern sichtbar bleiben.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld wächst mit dem Fenster und passt sich der verfügbaren Fläche an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

@@ -1,0 +1,2603 @@
+{
+   "\n%*s  ruling out %s at (%d,%d)\n" : [
+      {
+         "context" : "                                    printf(\"\\n%*s  ruling out %s at (%d,%d)\\n\",",
+         "line" : 519,
+         "module" : "latin"
+      }
+   ],
+   "\nSimon Tatham's Portable Puzzle Collection\nNative PC/GEOS edition, 0.3\nUpstream 20260923.616da16\nCopyright Simon Tatham and contributors. MIT licence.\nUse Type to choose a preset or customise the puzzle." : [
+      {
+         "context" : "        PUZZLE_TITLE \"\\nSimon Tatham's Portable Puzzle Collection\\n\"\n        \"Native PC/GEOS edition, 0.3\\nUpstream 20260923.616da16\\n\"\n        \"Copyright Simon Tatham and contributors. MIT licence.\\n\"\n        \"Use Type to choose a preset or customise the puzzle.\", 0);",
+         "line" : 768,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "    adding edge %d-%d to tree\n" : [
+      {
+         "context" : "\t\t    debug((\"    adding edge %d-%d to tree\\n\", u, w));",
+         "line" : 168,
+         "module" : "findloop"
+      }
+   ],
+   "    after: k,index = %d,%d\n" : [
+      {
+         "context" : "\tLOG((\"    after: k,index = %d,%d\\n\", (*k), (*index)));",
+         "line" : 631,
+         "module" : "tree234"
+      },
+      {
+         "context" : "\tLOG((\"    after: k,index = %d,%d\\n\", (*k), (*index)));",
+         "line" : 731,
+         "module" : "tree234"
+      },
+      {
+         "context" : "\tLOG((\"    after: k,index = %d,%d\\n\", (*k), (*index)));",
+         "line" : 842,
+         "module" : "tree234"
+      }
+   ],
+   "    before: k,index = %d,%d\n" : [
+      {
+         "context" : "\tLOG((\"    before: k,index = %d,%d\\n\", (*k), (*index)));",
+         "line" : 624,
+         "module" : "tree234"
+      },
+      {
+         "context" : "\tLOG((\"    before: k,index = %d,%d\\n\", (*k), (*index)));",
+         "line" : 723,
+         "module" : "tree234"
+      },
+      {
+         "context" : "\tLOG((\"    before: k,index = %d,%d\\n\", (*k), (*index)));",
+         "line" : 835,
+         "module" : "tree234"
+      }
+   ],
+   "    bridge: %d-%d\n" : [
+      {
+         "context" : "\t\t    debug((\"    bridge: %d-%d\\n\", u, pv[u].parent));",
+         "line" : 195,
+         "module" : "findloop"
+      }
+   ],
+   "    dest %p: %p/%d \"%s\" %p/%d \"%s\" %p/%d \"%s\" %p/%d\n" : [
+      {
+         "context" : "    LOG((\"    dest %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 589,
+         "module" : "tree234"
+      },
+      {
+         "context" : "    LOG((\"    dest %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 646,
+         "module" : "tree234"
+      },
+      {
+         "context" : "    LOG((\"    dest %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 684,
+         "module" : "tree234"
+      },
+      {
+         "context" : "    LOG((\"    dest %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 740,
+         "module" : "tree234"
+      }
+   ],
+   "    found back-edge %d-%d\n" : [
+      {
+         "context" : "\t\t    debug((\"    found back-edge %d-%d\\n\", u, w));",
+         "line" : 184,
+         "module" : "findloop"
+      }
+   ],
+   "    left %p: %p/%d \"%s\" %p/%d \"%s\" %p/%d \"%s\" %p/%d\n" : [
+      {
+         "context" : "    LOG((\"    left %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 788,
+         "module" : "tree234"
+      }
+   ],
+   "    merged %p: %p/%d \"%s\" %p/%d \"%s\" %p/%d \"%s\" %p/%d\n" : [
+      {
+         "context" : "    LOG((\"    merged %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 851,
+         "module" : "tree234"
+      }
+   ],
+   "    new component: processing %d\n" : [
+      {
+         "context" : "\t\tdebug((\"    new component: processing %d\\n\", u));",
+         "line" : 152,
+         "module" : "findloop"
+      }
+   ],
+   "    parent %p: %p/%d \"%s\" %p/%d \"%s\" %p/%d \"%s\" %p/%d\n" : [
+      {
+         "context" : "    LOG((\"    parent %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 577,
+         "module" : "tree234"
+      },
+      {
+         "context" : "    LOG((\"    parent %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 634,
+         "module" : "tree234"
+      },
+      {
+         "context" : "    LOG((\"    parent %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 678,
+         "module" : "tree234"
+      },
+      {
+         "context" : "    LOG((\"    parent %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 734,
+         "module" : "tree234"
+      },
+      {
+         "context" : "    LOG((\"    parent %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 782,
+         "module" : "tree234"
+      },
+      {
+         "context" : "    LOG((\"    parent %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 845,
+         "module" : "tree234"
+      }
+   ],
+   "    processing %d\n" : [
+      {
+         "context" : "\t\tdebug((\"    processing %d\\n\", u));",
+         "line" : 156,
+         "module" : "findloop"
+      }
+   ],
+   "    right %p: %p/%d \"%s\" %p/%d \"%s\" %p/%d \"%s\" %p/%d\n" : [
+      {
+         "context" : "    LOG((\"    right %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 794,
+         "module" : "tree234"
+      }
+   ],
+   "    src %p: %p/%d \"%s\" %p/%d \"%s\" %p/%d \"%s\" %p/%d\n" : [
+      {
+         "context" : "    LOG((\"    src %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 583,
+         "module" : "tree234"
+      },
+      {
+         "context" : "    LOG((\"    src %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 640,
+         "module" : "tree234"
+      },
+      {
+         "context" : "    LOG((\"    src %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 690,
+         "module" : "tree234"
+      },
+      {
+         "context" : "    LOG((\"    src %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 746,
+         "module" : "tree234"
+      }
+   ],
+   "    wrapping up %d. |subtree| = %d, min(reachable) = %d\n" : [
+      {
+         "context" : "\t    debug((\"    wrapping up %d. |subtree| = %d, min(reachable) = %d\\n\",",
+         "line" : 191,
+         "module" : "findloop"
+      }
+   ],
+   "  child %d is %ssize\n" : [
+      {
+         "context" : "\t\tLOG((\"  child %d is %ssize\\n\", ki,",
+         "line" : 1333,
+         "module" : "tree234"
+      }
+   ],
+   "  created root %p\n" : [
+      {
+         "context" : "\tLOG((\"  created root %p\\n\", t->root));",
+         "line" : 317,
+         "module" : "tree234"
+      }
+   ],
+   "  done\n" : [
+      {
+         "context" : "\t    LOG((\"  done\\n\"));",
+         "line" : 147,
+         "module" : "tree234"
+      },
+      {
+         "context" : "\t    LOG((\"  done\\n\"));",
+         "line" : 179,
+         "module" : "tree234"
+      }
+   ],
+   "  fell off bottom, lroot is %p, rroot is %p\n" : [
+      {
+         "context" : "    LOG((\"  fell off bottom, lroot is %p, rroot is %p\\n\",",
+         "line" : 1267,
+         "module" : "tree234"
+      }
+   ],
+   "  found element in internal node, index %d\n" : [
+      {
+         "context" : "\t    LOG((\"  found element in internal node, index %d\\n\", ki));",
+         "line" : 907,
+         "module" : "tree234"
+      }
+   ],
+   "  inserting in middle of 3-node\n" : [
+      {
+         "context" : "\t\tLOG((\"  inserting in middle of 3-node\\n\"));",
+         "line" : 163,
+         "module" : "tree234"
+      }
+   ],
+   "  inserting on left of 2-node\n" : [
+      {
+         "context" : "\t\tLOG((\"  inserting on left of 2-node\\n\"));",
+         "line" : 132,
+         "module" : "tree234"
+      }
+   ],
+   "  inserting on left of 3-node\n" : [
+      {
+         "context" : "\t\tLOG((\"  inserting on left of 3-node\\n\"));",
+         "line" : 154,
+         "module" : "tree234"
+      }
+   ],
+   "  inserting on right of 2-node\n" : [
+      {
+         "context" : "\t\tLOG((\"  inserting on right of 2-node\\n\"));",
+         "line" : 139,
+         "module" : "tree234"
+      }
+   ],
+   "  inserting on right of 3-node\n" : [
+      {
+         "context" : "\t\tLOG((\"  inserting on right of 3-node\\n\"));",
+         "line" : 170,
+         "module" : "tree234"
+      }
+   ],
+   "  join: joining %p \"%s\" %p, relative height is %d\n" : [
+      {
+         "context" : "    LOG((\"  join: joining %p \\\"%s\\\" %p, relative height is %d\\n\",",
+         "line" : 1026,
+         "module" : "tree234"
+      }
+   ],
+   "  join: same height, brand new root\n" : [
+      {
+         "context" : "\tLOG((\"  join: same height, brand new root\\n\"));",
+         "line" : 1047,
+         "module" : "tree234"
+      }
+   ],
+   "  left (%p): %p/%d \"%s\" %p/%d \"%s\" %p/%d\n" : [
+      {
+         "context" : "\t    LOG((\"  left (%p): %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\", m,",
+         "line" : 242,
+         "module" : "tree234"
+      }
+   ],
+   "  left node %p: %p/%d \"%s\" %p/%d \"%s\" %p/%d \"%s\" %p/%d\n" : [
+      {
+         "context" : "\tLOG((\"  left node %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 1244,
+         "module" : "tree234"
+      }
+   ],
+   "  moving to child %d (%p)\n" : [
+      {
+         "context" : "\tLOG((\"  moving to child %d (%p)\\n\", ki, n->kids[ki]));",
+         "line" : 371,
+         "module" : "tree234"
+      }
+   ],
+   "  moving to subtree %d\n" : [
+      {
+         "context" : "\tLOG((\"  moving to subtree %d\\n\", ki));",
+         "line" : 922,
+         "module" : "tree234"
+      }
+   ],
+   "  need to insert %p/%d \"%s\" %p/%d at position %d\n" : [
+      {
+         "context" : "\tLOG((\"  need to insert %p/%d \\\"%s\\\" %p/%d at position %d\\n\",",
+         "line" : 125,
+         "module" : "tree234"
+      }
+   ],
+   "  neighbour is %s\n" : [
+      {
+         "context" : "\t\tLOG((\"  neighbour is %s\\n\",",
+         "line" : 1335,
+         "module" : "tree234"
+      }
+   ],
+   "  new root is %p\n" : [
+      {
+         "context" : "\t    LOG((\"  new root is %p\\n\", halves[half]));",
+         "line" : 1289,
+         "module" : "tree234"
+      }
+   ],
+   "  new root is %p/%d \"%s\" %p/%d\n" : [
+      {
+         "context" : "\tLOG((\"  new root is %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 289,
+         "module" : "tree234"
+      }
+   ],
+   "  node %p: %p/%d \"%s\" %p/%d \"%s\" %p/%d \"%s\" %p/%d\n" : [
+      {
+         "context" : "\tLOG((\"  node %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 323,
+         "module" : "tree234"
+      },
+      {
+         "context" : "\t    LOG((\"  node %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 1305,
+         "module" : "tree234"
+      }
+   ],
+   "  node %p: %p/%d \"%s\" %p/%d \"%s\" %p/%d \"%s\" %p/%d index=%d\n" : [
+      {
+         "context" : "\tLOG((\"  node %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d index=%d\\n\",",
+         "line" : 876,
+         "module" : "tree234"
+      },
+      {
+         "context" : "\tLOG((\"  node %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d index=%d\\n\",",
+         "line" : 1181,
+         "module" : "tree234"
+      }
+   ],
+   "  removed last element in tree, destroying empty root\n" : [
+      {
+         "context" : "\tLOG((\"  removed last element in tree, destroying empty root\\n\"));",
+         "line" : 986,
+         "module" : "tree234"
+      }
+   ],
+   "  replacing with element \"%s\" from leaf node %p\n" : [
+      {
+         "context" : "\t    LOG((\"  replacing with element \\\"%s\\\" from leaf node %p\\n\",",
+         "line" : 912,
+         "module" : "tree234"
+      }
+   ],
+   "  rewritten -> " : [
+      {
+         "context" : "        hat_coords_debug(\"  rewritten -> \", hc_tmp, \"\\n\");",
+         "line" : 661,
+         "module" : "hat"
+      }
+   ],
+   "  right (%p): %p/%d \"%s\" %p/%d\n" : [
+      {
+         "context" : "\t    LOG((\"  right (%p): %p/%d \\\"%s\\\" %p/%d\\n\", n,",
+         "line" : 246,
+         "module" : "tree234"
+      }
+   ],
+   "  right node %p: %p/%d \"%s\" %p/%d \"%s\" %p/%d \"%s\" %p/%d\n" : [
+      {
+         "context" : "\tLOG((\"  right node %p: %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d \\\"%s\\\" %p/%d\\n\",",
+         "line" : 1250,
+         "module" : "tree234"
+      }
+   ],
+   "  root %p is undersize, throwing away\n" : [
+      {
+         "context" : "\t    LOG((\"  root %p is undersize, throwing away\\n\", halves[half]));",
+         "line" : 1285,
+         "module" : "tree234"
+      }
+   ],
+   "  root is overloaded, split into two\n" : [
+      {
+         "context" : "\tLOG((\"  root is overloaded, split into two\\n\"));",
+         "line" : 277,
+         "module" : "tree234"
+      }
+   ],
+   "  shifting root!\n" : [
+      {
+         "context" : "\t\t    LOG((\"  shifting root!\\n\"));",
+         "line" : 953,
+         "module" : "tree234"
+      },
+      {
+         "context" : "\t\t\tLOG((\"  shifting root!\\n\"));",
+         "line" : 1352,
+         "module" : "tree234"
+      }
+   ],
+   "  splitting a 4-node; created new node %p\n" : [
+      {
+         "context" : "\t    LOG((\"  splitting a 4-node; created new node %p\\n\", m));",
+         "line" : 184,
+         "module" : "tree234"
+      }
+   ],
+   "  splitting at child index %d\n" : [
+      {
+         "context" : "\tLOG((\"  splitting at child index %d\\n\", ki));",
+         "line" : 1204,
+         "module" : "tree234"
+      }
+   ],
+   "  splitting at subtree %d\n" : [
+      {
+         "context" : "\tLOG((\"  splitting at subtree %d\\n\", ki));",
+         "line" : 1201,
+         "module" : "tree234"
+      }
+   ],
+   "  subtree has only one element!\n" : [
+      {
+         "context" : "\t    LOG((\"  subtree has only one element!\\n\"));",
+         "line" : 925,
+         "module" : "tree234"
+      }
+   ],
+   "  success!     " : [
+      {
+         "context" : "        hat_coords_debug(\"  success!     \", hc_out, \"\\n\");",
+         "line" : 588,
+         "module" : "hat"
+      }
+   ],
+   "  trans234_subtree_left(%p, %d):\n" : [
+      {
+         "context" : "    LOG((\"  trans234_subtree_left(%p, %d):\\n\", n, ki));",
+         "line" : 677,
+         "module" : "tree234"
+      }
+   ],
+   "  trans234_subtree_merge(%p, %d):\n" : [
+      {
+         "context" : "    LOG((\"  trans234_subtree_merge(%p, %d):\\n\", n, ki));",
+         "line" : 781,
+         "module" : "tree234"
+      }
+   ],
+   "  trans234_subtree_right(%p, %d):\n" : [
+      {
+         "context" : "    LOG((\"  trans234_subtree_right(%p, %d):\\n\", n, ki));",
+         "line" : 576,
+         "module" : "tree234"
+      }
+   ],
+   "  try kitemap  " : [
+      {
+         "context" : "    hat_coords_debug(\"  try kitemap  \", hc_in, \"\\n\");",
+         "line" : 567,
+         "module" : "hat"
+      }
+   ],
+   "  try meta %-4d" : [
+      {
+         "context" : "    fprintf(stderr, \"  try meta %-4d\", (int)depth);",
+         "line" : 610,
+         "module" : "hat"
+      }
+   ],
+   " ... dot 0x%x (%d,%d) (was %2.2f,%2.2f)" : [
+      {
+         "context" : "        debug((\" ... dot 0x%x (%d,%d) (was %2.2f,%2.2f)\",",
+         "line" : 3216,
+         "module" : "grid"
+      }
+   ],
+   " forward left\n" : [
+      {
+         "context" : "        \" left\\n\", \" right\\n\", \" forward left\\n\", \" forward right\\n\" };",
+         "line" : 675,
+         "module" : "hat"
+      }
+   ],
+   " forward right\n" : [
+      {
+         "context" : "        \" left\\n\", \" right\\n\", \" forward left\\n\", \" forward right\\n\" };",
+         "line" : 675,
+         "module" : "hat"
+      }
+   ],
+   " left\n" : [
+      {
+         "context" : "        \" left\\n\", \" right\\n\", \" forward left\\n\", \" forward right\\n\" };",
+         "line" : 675,
+         "module" : "hat"
+      }
+   ],
+   " right\n" : [
+      {
+         "context" : "        \" left\\n\", \" right\\n\", \" forward left\\n\", \" forward right\\n\" };",
+         "line" : 675,
+         "module" : "hat"
+      }
+   ],
+   "\" style=\"fill: %s; fill-opacity: 0.2; stroke: %s\" />\n" : [
+      {
+         "context" : "            fprintf(fp, \"\\\" style=\\\"fill: %s; fill-opacity: 0.2; stroke: %s\\\" />\\n\",",
+         "line" : 214,
+         "module" : "grid"
+      }
+   ],
+   "%*s  ruling out %s at (%d,%d)\n" : [
+      {
+         "context" : "                                    printf(\"%*s  ruling out %s at (%d,%d)\\n\",",
+         "line" : 308,
+         "module" : "latin"
+      }
+   ],
+   "%*s%s found\n" : [
+      {
+         "context" : "            printf(\"%*s%s found\\n\",",
+         "line" : 998,
+         "module" : "latin"
+      }
+   ],
+   "%*sforcing chain, %s at ends of " : [
+      {
+         "context" : "                                    printf(\"%*sforcing chain, %s at ends of \",",
+         "line" : 504,
+         "module" : "latin"
+      }
+   ],
+   "%*sguessing %s at (%d,%d)\n" : [
+      {
+         "context" : "                printf(\"%*sguessing %s at (%d,%d)\\n\",",
+         "line" : 812,
+         "module" : "latin"
+      }
+   ],
+   "%*sone solution found:\n" : [
+      {
+         "context" : "            printf(\"%*sone solution found:\\n\", solver_recurse_depth*4, \"\");",
+         "line" : 986,
+         "module" : "latin"
+      }
+   ],
+   "%*srecursing on (%d,%d) [" : [
+      {
+         "context" : "            printf(\"%*srecursing on (%d,%d) [\",",
+         "line" : 788,
+         "module" : "latin"
+      }
+   ],
+   "%*sretracting %s at (%d,%d)\n" : [
+      {
+         "context" : "                printf(\"%*sretracting %s at (%d,%d)\\n\",",
+         "line" : 841,
+         "module" : "latin"
+      }
+   ],
+   "%*ssolution failed final validation!\n" : [
+      {
+         "context" : "            printf(\"%*ssolution failed final validation!\\n\",",
+         "line" : 1011,
+         "module" : "latin"
+      }
+   ],
+   "%s %s selection" : [
+      {
+         "context" : "        sprintf(titlebuf, \"%s %s selection\", me->ourgame->name,",
+         "line" : 1768,
+         "module" : "midend"
+      }
+   ],
+   "%s configuration" : [
+      {
+         "context" : "\tsprintf(titlebuf, \"%s configuration\", me->ourgame->name);",
+         "line" : 1759,
+         "module" : "midend"
+      }
+   ],
+   "%s preferences" : [
+      {
+         "context" : "\tsprintf(titlebuf, \"%s preferences\", me->ourgame->name);",
+         "line" : 1806,
+         "module" : "midend"
+      }
+   ],
+   "--- Basic Grid Data ---\n" : [
+      {
+         "context" : "    printf(\"--- Basic Grid Data ---\\n\");",
+         "line" : 272,
+         "module" : "grid"
+      }
+   ],
+   "--- Derived Grid Data ---\n" : [
+      {
+         "context" : "    printf(\"--- Derived Grid Data ---\\n\");",
+         "line" : 299,
+         "module" : "grid"
+      }
+   ],
+   "------------- new find_loops, nvertices=%d\n" : [
+      {
+         "context" : "    debug((\"------------- new find_loops, nvertices=%d\\n\", nvertices));",
+         "line" : 144,
+         "module" : "findloop"
+      }
+   ],
+   ":\n%*s  contradiction reached\n" : [
+      {
+         "context" : "\t\t    printf(\":\\n%*s  contradiction reached\\n\",",
+         "line" : 256,
+         "module" : "latin"
+      }
+   ],
+   ":\n%*s  no possibilities available\n" : [
+      {
+         "context" : "\t    printf(\":\\n%*s  no possibilities available\\n\",",
+         "line" : 131,
+         "module" : "latin"
+      }
+   ],
+   ":\n%*s  placing %s at (%d,%d)\n" : [
+      {
+         "context" : "                printf(\":\\n%*s  placing %s at (%d,%d)\\n\",",
+         "line" : 115,
+         "module" : "latin"
+      }
+   ],
+   "</svg>\n" : [
+      {
+         "context" : "    fprintf(fp, \"</svg>\\n\");",
+         "line" : 242,
+         "module" : "grid"
+      }
+   ],
+   "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 20010904//EN\"\n\"http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd\">\n\n<svg xmlns=\"http://www.w3.org/2000/svg\"\nxmlns:xlink=\"http://www.w3.org/1999/xlink\">\n\n" : [
+      {
+         "context" : "    fprintf(fp,\"\\\n<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\" standalone=\\\"no\\\"?>\\n\\\n<!DOCTYPE svg PUBLIC \\\"-//W3C//DTD SVG 20010904//EN\\\"\\n\\\n\\\"http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd\\\">\\n\\\n\\n\\\n<svg xmlns=\\\"http://www.w3.org/2000/svg\\\"\\n\\\nxmlns:xlink=\\\"http://www.w3.org/1999/xlink\\\">\\n\\n\");",
+         "line" : 196,
+         "module" : "grid"
+      }
+   ],
+   "<ellipse cx=\"%d\" cy=\"%d\" rx=\"%d\" ry=\"%d\" fill=\"%s\" />" : [
+      {
+         "context" : "            fprintf(fp, \"<ellipse cx=\\\"%d\\\" cy=\\\"%d\\\" rx=\\\"%d\\\" ry=\\\"%d\\\" fill=\\\"%s\\\" />\",",
+         "line" : 236,
+         "module" : "grid"
+      }
+   ],
+   "<line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\" style=\"stroke: %s\" />\n" : [
+      {
+         "context" : "            fprintf(fp, \"<line x1=\\\"%d\\\" y1=\\\"%d\\\" x2=\\\"%d\\\" y2=\\\"%d\\\" \"\n                        \"style=\\\"stroke: %s\\\" />\\n\",",
+         "line" : 225,
+         "module" : "grid"
+      }
+   ],
+   "<polygon points=\"" : [
+      {
+         "context" : "            fprintf(fp, \"<polygon points=\\\"\");",
+         "line" : 208,
+         "module" : "grid"
+      }
+   ],
+   "ABU" : [
+      {
+         "context" : "      case 'B': return \"ABU\";",
+         "line" : 525,
+         "module" : "penrose"
+      }
+   ],
+   "ABUV" : [
+      {
+         "context" : "    return which == PENROSE_P2 ? \"ABUV\" : \"CDXY\";",
+         "line" : 518,
+         "module" : "penrose"
+      }
+   ],
+   "ABV" : [
+      {
+         "context" : "      case 'A': return \"ABV\";",
+         "line" : 524,
+         "module" : "penrose"
+      }
+   ],
+   "AUXINFO" : [
+      {
+         "context" : "        wr(\"AUXINFO\", s2);",
+         "line" : 2303,
+         "module" : "midend"
+      },
+      {
+         "context" : "            } else if (!strcmp(key, \"AUXINFO\")) {",
+         "line" : 2514,
+         "module" : "midend"
+      }
+   ],
+   "About" : [
+      {
+         "context" : "    GI_visMoniker = \"About\";",
+         "line" : 351,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "About..." : [
+      {
+         "context" : "    GI_visMoniker = 'A', \"About...\";",
+         "line" : 156,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Angle offset out of bounds." : [
+      {
+         "context" : "        return \"Angle offset out of bounds.\";",
+         "line" : 3248,
+         "module" : "grid"
+      }
+   ],
+   "Apply" : [
+      {
+         "context" : "    GI_visMoniker = \"Apply\"; GTI_destination = process; GTI_actionMsg = MSG_PZ_CFG_APPLY;",
+         "line" : 311,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Bad dsf size" : [
+      {
+         "context" : "    assert(0 < size && size <= DSF_MAX && \"Bad dsf size\");",
+         "line" : 61,
+         "module" : "dsf"
+      }
+   ],
+   "Bad internal serialisation of preferences" : [
+      {
+         "context" : "    assert(!err && \"Bad internal serialisation of preferences\");",
+         "line" : 2958,
+         "module" : "midend"
+      }
+   ],
+   "Bitmap is too large for this display" : [
+      {
+         "context" : "        fatal(\"Bitmap is too large for this display\");",
+         "line" : 319,
+         "module" : "geos/draw.c"
+      }
+   ],
+   "CDXY" : [
+      {
+         "context" : "    return which == PENROSE_P2 ? \"ABUV\" : \"CDXY\";",
+         "line" : 518,
+         "module" : "penrose"
+      }
+   ],
+   "CPARAMS" : [
+      {
+         "context" : "        wr(\"CPARAMS\", s);",
+         "line" : 2253,
+         "module" : "midend"
+      },
+      {
+         "context" : "            } else if (!strcmp(key, \"CPARAMS\")) {",
+         "line" : 2489,
+         "module" : "midend"
+      }
+   ],
+   "CXY" : [
+      {
+         "context" : "      case 'Y': return \"CXY\";",
+         "line" : 531,
+         "module" : "penrose"
+      }
+   ],
+   "Cancel" : [
+      {
+         "context" : "    GI_visMoniker = \"Cancel\"; GTI_destination = process; GTI_actionMsg = MSG_PZ_CFG_CANCEL;",
+         "line" : 315,
+         "module" : "geos/puzzle.goc"
+      },
+      {
+         "context" : "    GI_visMoniker = \"Cancel\";",
+         "line" : 332,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Cannot handle this version of the saved game file format" : [
+      {
+         "context" : "                    ret = \"Cannot handle this version of the saved game\"\n                        \" file format\";",
+         "line" : 2476,
+         "module" : "midend"
+      },
+      {
+         "context" : "                    ret = \"Cannot handle this version of the saved game\"\n                        \" file format\";",
+         "line" : 2885,
+         "module" : "midend"
+      }
+   ],
+   "Choose New to start a puzzle." : [
+      {
+         "context" : "    GI_visMoniker = \"Choose New to start a puzzle.\";",
+         "line" : 255,
+         "module" : "geos/puzzle.goc"
+      },
+      {
+         "context" : "    @call Status::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(\"Choose New to start a puzzle.\", VUM_NOW);",
+         "line" : 1102,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Clear" : [
+      {
+         "context" : "        return dupstr(\"Clear\");",
+         "line" : 516,
+         "module" : "misc"
+      }
+   ],
+   "Click points in the window to create vertices. Pressing C resets.\n" : [
+      {
+         "context" : "\tprintf(\"Click points in the window to create vertices. Pressing C resets.\\n\");",
+         "line" : 240,
+         "module" : "draw-poly"
+      }
+   ],
+   "Copying a non-flip dsf to a flip one" : [
+      {
+         "context" : "        assert(from->flip && \"Copying a non-flip dsf to a flip one\");",
+         "line" : 113,
+         "module" : "dsf"
+      }
+   ],
+   "Copying a non-min dsf to a min one" : [
+      {
+         "context" : "        assert(from->min && \"Copying a non-min dsf to a min one\");",
+         "line" : 117,
+         "module" : "dsf"
+      }
+   ],
+   "Could not find the drawing display driver" : [
+      {
+         "context" : "        fatal(\"Could not find the drawing display driver\");",
+         "line" : 355,
+         "module" : "geos/draw.c"
+      }
+   ],
+   "Could not format puzzle number" : [
+      {
+         "context" : "            fatal(\"Could not format puzzle number\");",
+         "line" : 2327,
+         "module" : "midend"
+      }
+   ],
+   "Could not lock a drag bitmap" : [
+      {
+         "context" : "            fatal(\"Could not lock a drag bitmap\");",
+         "line" : 406,
+         "module" : "geos/draw.c"
+      }
+   ],
+   "Custom puzzle" : [
+      {
+         "context" : "    GI_visMoniker = \"Custom puzzle\"; GII_visibility = GIV_DIALOG;",
+         "line" : 289,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Custom..." : [
+      {
+         "context" : "    GI_visMoniker = 'C', \"Custom...\";",
+         "line" : 198,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "DESC" : [
+      {
+         "context" : "        wr(\"DESC\", me->desc);",
+         "line" : 2282,
+         "module" : "midend"
+      },
+      {
+         "context" : "            } else if (!strcmp(key, \"DESC\")) {",
+         "line" : 2506,
+         "module" : "midend"
+      }
+   ],
+   "DXY" : [
+      {
+         "context" : "      case 'X': return \"DXY\";",
+         "line" : 530,
+         "module" : "penrose"
+      }
+   ],
+   "Data does not appear to be a saved game file" : [
+      {
+         "context" : "    const char *ret = \"Data does not appear to be a saved game file\";",
+         "line" : 2390,
+         "module" : "midend"
+      },
+      {
+         "context" : "    const char *ret = \"Data does not appear to be a saved game file\";",
+         "line" : 2815,
+         "module" : "midend"
+      }
+   ],
+   "Data was incorrectly formatted for a saved game file" : [
+      {
+         "context" : "                ret = \"Data was incorrectly formatted for a saved game file\";",
+         "line" : 2425,
+         "module" : "midend"
+      },
+      {
+         "context" : "                    ret = \"Data was incorrectly formatted for a\"\n                    \" saved game file\";",
+         "line" : 2445,
+         "module" : "midend"
+      },
+      {
+         "context" : "                ret = \"Data was incorrectly formatted for a saved game file\";",
+         "line" : 2841,
+         "module" : "midend"
+      },
+      {
+         "context" : "                    ret = \"Data was incorrectly formatted for a\"\n                    \" saved game file\";",
+         "line" : 2861,
+         "module" : "midend"
+      }
+   ],
+   "Dot %d at (%d,%d)\n" : [
+      {
+         "context" : "        printf(\"Dot %d at (%d,%d)\\n\", i, d->x, d->y);",
+         "line" : 275,
+         "module" : "grid"
+      }
+   ],
+   "Dot %d: dots[" : [
+      {
+         "context" : "        printf(\"Dot %d: dots[\", i);",
+         "line" : 323,
+         "module" : "grid"
+      }
+   ],
+   "Down" : [
+      {
+         "context" : "        return dupstr(\"Down\");",
+         "line" : 508,
+         "module" : "misc"
+      }
+   ],
+   "Drawing API version mismatch: expected: %d, actual: %d\n" : [
+      {
+         "context" : "\tfatal(\"Drawing API version mismatch: expected: %d, actual: %d\\n\", DRAWING_API_VERSION, api->version);",
+         "line" : 69,
+         "module" : "drawing"
+      }
+   ],
+   "Edge %d: dots[%d,%d] faces[%d,%d]\n" : [
+      {
+         "context" : "        printf(\"Edge %d: dots[%d,%d] faces[%d,%d]\\n\",",
+         "line" : 302,
+         "module" : "grid"
+      }
+   ],
+   "Edit" : [
+      {
+         "context" : "    GI_visMoniker = 'E', \"Edit\"; GII_visibility = GIV_POPUP;",
+         "line" : 170,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Exit" : [
+      {
+         "context" : "    GI_visMoniker = 'x', \"Exit\";",
+         "line" : 163,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Expected '=' after keyword" : [
+      {
+         "context" : "                errmsg = \"Expected '=' after keyword\";",
+         "line" : 3153,
+         "module" : "midend"
+      }
+   ],
+   "FAIL!\n" : [
+      {
+         "context" : "\t    printf(\"FAIL!\\n\");",
+         "line" : 588,
+         "module" : "divvy"
+      }
+   ],
+   "Face %d: dots[" : [
+      {
+         "context" : "        printf(\"Face %d: dots[\", i);",
+         "line" : 279,
+         "module" : "grid"
+      }
+   ],
+   "Face %d: faces[" : [
+      {
+         "context" : "        printf(\"Face %d: faces[\", i);",
+         "line" : 311,
+         "module" : "grid"
+      }
+   ],
+   "File" : [
+      {
+         "context" : "    GI_visMoniker = 'F', \"File\";",
+         "line" : 120,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Forbidden characters in saved game file" : [
+      {
+         "context" : "                    ret = \"Forbidden characters in saved game file\";",
+         "line" : 2461,
+         "module" : "midend"
+      }
+   ],
+   "GAME" : [
+      {
+         "context" : "        wr(\"GAME\", s);",
+         "line" : 2235,
+         "module" : "midend"
+      },
+      {
+         "context" : "            } else if (!strcmp(key, \"GAME\")) {",
+         "line" : 2480,
+         "module" : "midend"
+      },
+      {
+         "context" : "            } else if (!strcmp(key, \"GAME\")) {",
+         "line" : 2889,
+         "module" : "midend"
+      }
+   ],
+   "GRID2CODE" : [
+      {
+         "context" : "#pragma code_seg(\"GRID2CODE\")",
+         "line" : 2002,
+         "module" : "grid"
+      }
+   ],
+   "GRIDBASICCODE" : [
+      {
+         "context" : "#pragma code_seg(\"GRIDBASICCODE\")",
+         "line" : 1427,
+         "module" : "grid"
+      }
+   ],
+   "GRIDCOMMONCODE" : [
+      {
+         "context" : "#pragma code_seg(\"GRIDCOMMONCODE\")",
+         "line" : 68,
+         "module" : "grid"
+      }
+   ],
+   "GRIDDISPATCHCODE" : [
+      {
+         "context" : "#pragma code_seg(\"GRIDDISPATCHCODE\")",
+         "line" : 3919,
+         "module" : "grid"
+      }
+   ],
+   "Game ID" : [
+      {
+         "context" : "    GI_visMoniker = \"Game ID\"; GII_visibility = GIV_DIALOG; GII_type = GIT_COMMAND;",
+         "line" : 319,
+         "module" : "geos/puzzle.goc"
+      },
+      {
+         "context" : "        kind == CFG_SEED ? \"Random Seed\" : \"Game ID\", VUM_NOW);",
+         "line" : 967,
+         "module" : "geos/puzzle.goc"
+      },
+      {
+         "context" : "            ret[0].name = \"Game ID\";",
+         "line" : 1778,
+         "module" : "midend"
+      }
+   ],
+   "Game ID..." : [
+      {
+         "context" : "    GI_visMoniker = 'I', \"Game ID...\";",
+         "line" : 147,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Game description in save file is invalid" : [
+      {
+         "context" : "        ret = \"Game description in save file is invalid\";",
+         "line" : 2609,
+         "module" : "midend"
+      }
+   ],
+   "Game description in save file is missing" : [
+      {
+         "context" : "        ret = \"Game description in save file is missing\";",
+         "line" : 2606,
+         "module" : "midend"
+      }
+   ],
+   "Game position in save file is out of range" : [
+      {
+         "context" : "        ret = \"Game position in save file is out of range\";",
+         "line" : 2618,
+         "module" : "midend"
+      }
+   ],
+   "Game private description in save file is invalid" : [
+      {
+         "context" : "        ret = \"Game private description in save file is invalid\";",
+         "line" : 2614,
+         "module" : "midend"
+      }
+   ],
+   "Game random seed" : [
+      {
+         "context" : "            ret[0].name = \"Game random seed\";",
+         "line" : 1776,
+         "module" : "midend"
+      }
+   ],
+   "Grid broken: bad edge-face relationship" : [
+      {
+         "context" : "            assert(!\"Grid broken: bad edge-face relationship\");",
+         "line" : 650,
+         "module" : "grid"
+      }
+   ],
+   "Grid description strings not used with this grid type" : [
+      {
+         "context" : "            return \"Grid description strings not used with this grid type\";",
+         "line" : 3957,
+         "module" : "grid"
+      }
+   ],
+   "Grid must not be unreasonably large" : [
+      {
+         "context" : "        return \"Grid must not be unreasonably large\";",
+         "line" : 3046,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Grid must not be unreasonably large\";",
+         "line" : 3155,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Grid must not be unreasonably large\";",
+         "line" : 3603,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Grid must not be unreasonably large\";",
+         "line" : 3752,
+         "module" : "grid"
+      }
+   ],
+   "Grid parameters contain an invalid final metatile" : [
+      {
+         "context" : "        return \"Grid parameters contain an invalid final metatile\";",
+         "line" : 751,
+         "module" : "hat"
+      }
+   ],
+   "Grid parameters contain an invalid hat index" : [
+      {
+         "context" : "        return \"Grid parameters contain an invalid hat index\";",
+         "line" : 763,
+         "module" : "hat"
+      }
+   ],
+   "Grid parameters contain an invalid kite index" : [
+      {
+         "context" : "        return \"Grid parameters contain an invalid kite index\";",
+         "line" : 753,
+         "module" : "hat"
+      }
+   ],
+   "Grid parameters contain an invalid metatile index" : [
+      {
+         "context" : "            return \"Grid parameters contain an invalid metatile index\";",
+         "line" : 758,
+         "module" : "hat"
+      }
+   ],
+   "Grid parameters require at least three coordinates" : [
+      {
+         "context" : "        return \"Grid parameters require at least three coordinates\";",
+         "line" : 749,
+         "module" : "hat"
+      }
+   ],
+   "Grid size must not be unreasonably large" : [
+      {
+         "context" : "        return \"Grid size must not be unreasonably large\";",
+         "line" : 1435,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Grid size must not be unreasonably large\";",
+         "line" : 1501,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Grid size must not be unreasonably large\";",
+         "line" : 1574,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Grid size must not be unreasonably large\";",
+         "line" : 1781,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Grid size must not be unreasonably large\";",
+         "line" : 1899,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Grid size must not be unreasonably large\";",
+         "line" : 2013,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Grid size must not be unreasonably large\";",
+         "line" : 2147,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Grid size must not be unreasonably large\";",
+         "line" : 2247,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Grid size must not be unreasonably large\";",
+         "line" : 2335,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Grid size must not be unreasonably large\";",
+         "line" : 2428,
+         "module" : "grid"
+      },
+      {
+         "context" : "            return \"Grid size must not be unreasonably large\";",
+         "line" : 2556,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Grid size must not be unreasonably large\";",
+         "line" : 2669,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Grid size must not be unreasonably large\";",
+         "line" : 2753,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Grid size must not be unreasonably large\";",
+         "line" : 2872,
+         "module" : "grid"
+      }
+   ],
+   "HEXSEED" : [
+      {
+         "context" : "            wr(\"HEXSEED\", hexseed);",
+         "line" : 2276,
+         "module" : "midend"
+      },
+      {
+         "context" : "            } else if (!strcmp(key, \"HEXSEED\")) {",
+         "line" : 2493,
+         "module" : "midend"
+      }
+   ],
+   "Help" : [
+      {
+         "context" : "    GI_visMoniker = 'H', \"Help\"; GII_visibility = GIV_POPUP;",
+         "line" : 206,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "How to Play" : [
+      {
+         "context" : "    GI_visMoniker = \"How to Play\";",
+         "line" : 336,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "How to Play..." : [
+      {
+         "context" : "    GI_visMoniker = 'H', \"How to Play...\"; GI_kbdAccelerator = @specificUI F1;",
+         "line" : 210,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "ImSetPtrFlags" : [
+      {
+         "context" : "#pragma aux PuzzleImSetPtrFlags \"ImSetPtrFlags\" parm [ax] value [al] modify [ax];",
+         "line" : 29,
+         "module" : "geos/draw.c"
+      }
+   ],
+   "Inconsistency in dsf_merge_flip" : [
+      {
+         "context" : "        assert((f1 ^ f2 ^ inverse) == 0 && \"Inconsistency in dsf_merge_flip\");",
+         "line" : 265,
+         "module" : "dsf"
+      }
+   ],
+   "Invalid bitmap dimensions" : [
+      {
+         "context" : "        fatal(\"Invalid bitmap dimensions\");",
+         "line" : 311,
+         "module" : "geos/draw.c"
+      }
+   ],
+   "Invalid format grid description string." : [
+      {
+         "context" : "        return \"Invalid format grid description string.\";",
+         "line" : 3243,
+         "module" : "grid"
+      }
+   ],
+   "Invalid grid description." : [
+      {
+         "context" : "            assert(!\"Invalid grid description.\");",
+         "line" : 3295,
+         "module" : "grid"
+      },
+      {
+         "context" : "    if (err) assert(!\"Invalid grid description.\");",
+         "line" : 3965,
+         "module" : "grid"
+      }
+   ],
+   "Invalid puzzle memory pointer" : [
+      {
+         "context" : "    if (!arenaP) fatal(\"Invalid puzzle memory pointer\");",
+         "line" : 85,
+         "module" : "geos/alloc.c"
+      }
+   ],
+   "Invalid value for enumeration" : [
+      {
+         "context" : "                errmsg = \"Invalid value for enumeration\";",
+         "line" : 3253,
+         "module" : "midend"
+      }
+   ],
+   "Keyboard shortcuts without Ctrl" : [
+      {
+         "context" : "    all_prefs[pos].name = \"Keyboard shortcuts without Ctrl\";",
+         "line" : 2988,
+         "module" : "midend"
+      }
+   ],
+   "Left" : [
+      {
+         "context" : "        return dupstr(\"Left\");",
+         "line" : 510,
+         "module" : "misc"
+      }
+   ],
+   "Long-term parameters in save file are invalid" : [
+      {
+         "context" : "        ret = \"Long-term parameters in save file are invalid\";",
+         "line" : 2584,
+         "module" : "midend"
+      }
+   ],
+   "Long-term parameters in save file are missing" : [
+      {
+         "context" : "        ret = \"Long-term parameters in save file are missing\";",
+         "line" : 2579,
+         "module" : "midend"
+      }
+   ],
+   "MIDENDCONFIGCODE" : [
+      {
+         "context" : "#pragma code_seg(\"MIDENDCONFIGCODE\")",
+         "line" : 1469,
+         "module" : "midend"
+      }
+   ],
+   "MIDENDCORECODE" : [
+      {
+         "context" : "#pragma code_seg(\"MIDENDCORECODE\")",
+         "line" : 330,
+         "module" : "midend"
+      }
+   ],
+   "MIDENDFREECODE" : [
+      {
+         "context" : "#pragma code_seg(\"MIDENDFREECODE\")",
+         "line" : 258,
+         "module" : "midend"
+      }
+   ],
+   "MIDENDINPUTCODE" : [
+      {
+         "context" : "#pragma code_seg(\"MIDENDINPUTCODE\")",
+         "line" : 987,
+         "module" : "midend"
+      }
+   ],
+   "MIDENDSERIALCODE" : [
+      {
+         "context" : "#pragma code_seg(\"MIDENDSERIALCODE\")",
+         "line" : 2192,
+         "module" : "midend"
+      }
+   ],
+   "MOVE" : [
+      {
+         "context" : "            wr(\"MOVE\", me->states[i].movestr);",
+         "line" : 2356,
+         "module" : "midend"
+      },
+      {
+         "context" : "            } else if (!strcmp(key, \"MOVE\") ||",
+         "line" : 2549,
+         "module" : "midend"
+      },
+      {
+         "context" : "                if (!strcmp(key, \"MOVE\"))",
+         "line" : 2562,
+         "module" : "midend"
+      }
+   ],
+   "Mismatch in dsf_copy" : [
+      {
+         "context" : "    assert(to->size == from->size && \"Mismatch in dsf_copy\");",
+         "line" : 109,
+         "module" : "dsf"
+      }
+   ],
+   "Missing grid description string." : [
+      {
+         "context" : "        return \"Missing grid description string.\";",
+         "line" : 3236,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Missing grid description string.\";",
+         "line" : 3475,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Missing grid description string.\";",
+         "line" : 3684,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"Missing grid description string.\";",
+         "line" : 3830,
+         "module" : "grid"
+      }
+   ],
+   "NSTATES" : [
+      {
+         "context" : "        wr(\"NSTATES\", buf);",
+         "line" : 2340,
+         "module" : "midend"
+      },
+      {
+         "context" : "            } else if (!strcmp(key, \"NSTATES\")) {",
+         "line" : 2531,
+         "module" : "midend"
+      }
+   ],
+   "New" : [
+      {
+         "context" : "    GI_visMoniker = \"New\";",
+         "line" : 223,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "No Game" : [
+      {
+         "context" : "    GDCI_noNameText = \"No Game\";",
+         "line" : 127,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "No game position provided in save file" : [
+      {
+         "context" : "                    ret = \"No game position provided in save file\";",
+         "line" : 2557,
+         "module" : "midend"
+      }
+   ],
+   "No game set up to print" : [
+      {
+         "context" : "\treturn \"No game set up to print\";/* _shouldn't_ happen! */",
+         "line" : 2910,
+         "module" : "midend"
+      }
+   ],
+   "No game set up to solve" : [
+      {
+         "context" : "\treturn \"No game set up to solve\";   /* _shouldn't_ happen! */",
+         "line" : 2093,
+         "module" : "midend"
+      }
+   ],
+   "No random seed is available for this game. Use Game ID to share it." : [
+      {
+         "context" : "        Notice(\"No random seed is available for this game. Use Game ID to share it.\");",
+         "line" : 963,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "No state count provided in save file" : [
+      {
+         "context" : "                    ret = \"No state count provided in save file\";",
+         "line" : 2553,
+         "module" : "midend"
+      },
+      {
+         "context" : "        ret = \"No state count provided in save file\";",
+         "line" : 2623,
+         "module" : "midend"
+      }
+   ],
+   "Not enough memory for a drag bitmap" : [
+      {
+         "context" : "                fatal(\"Not enough memory for a drag bitmap\");",
+         "line" : 382,
+         "module" : "geos/draw.c"
+      }
+   ],
+   "Not enough memory for this puzzle" : [
+      {
+         "context" : "    if (!arenaH) fatal(\"Not enough memory for this puzzle\");",
+         "line" : 58,
+         "module" : "geos/alloc.c"
+      }
+   ],
+   "Not enough memory to save or load the puzzle." : [
+      {
+         "context" : "        return \"Not enough memory to save or load the puzzle.\";",
+         "line" : 339,
+         "module" : "geos/save.c"
+      }
+   ],
+   "Number of states in save file was negative" : [
+      {
+         "context" : "                    ret = \"Number of states in save file was negative\";",
+         "line" : 2538,
+         "module" : "midend"
+      }
+   ],
+   "Overrun in dsf_canonify" : [
+      {
+         "context" : "    assert(0 <= n && n < dsf->size && \"Overrun in dsf_canonify\");",
+         "line" : 154,
+         "module" : "dsf"
+      }
+   ],
+   "Overrun in dsf_canonify_flip" : [
+      {
+         "context" : "    assert(0 <= n && n < dsf->size && \"Overrun in dsf_canonify_flip\");",
+         "line" : 241,
+         "module" : "dsf"
+      }
+   ],
+   "Overrun in dsf_merge" : [
+      {
+         "context" : "    assert(0 <= n1 && n1 < dsf->size && \"Overrun in dsf_merge\");",
+         "line" : 165,
+         "module" : "dsf"
+      },
+      {
+         "context" : "    assert(0 <= n2 && n2 < dsf->size && \"Overrun in dsf_merge\");",
+         "line" : 166,
+         "module" : "dsf"
+      }
+   ],
+   "Overrun in dsf_merge_flip" : [
+      {
+         "context" : "    assert(0 <= n1 && n1 < dsf->size && \"Overrun in dsf_merge_flip\");",
+         "line" : 255,
+         "module" : "dsf"
+      },
+      {
+         "context" : "    assert(0 <= n2 && n2 < dsf->size && \"Overrun in dsf_merge_flip\");",
+         "line" : 256,
+         "module" : "dsf"
+      }
+   ],
+   "PARAMS" : [
+      {
+         "context" : "        wr(\"PARAMS\", s);",
+         "line" : 2244,
+         "module" : "midend"
+      },
+      {
+         "context" : "            } else if (!strcmp(key, \"PARAMS\")) {",
+         "line" : 2485,
+         "module" : "midend"
+      }
+   ],
+   "PRIVDESC" : [
+      {
+         "context" : "        wr(\"PRIVDESC\", me->privdesc);",
+         "line" : 2284,
+         "module" : "midend"
+      },
+      {
+         "context" : "            } else if (!strcmp(key, \"PRIVDESC\")) {",
+         "line" : 2510,
+         "module" : "midend"
+      }
+   ],
+   "PUZZLES_SVG_GRID" : [
+      {
+         "context" : "    char *svg = getenv(\"PUZZLES_SVG_GRID\");",
+         "line" : 251,
+         "module" : "grid"
+      }
+   ],
+   "Partial line at end of preferences file" : [
+      {
+         "context" : "                errmsg = \"Partial line at end of preferences file\";",
+         "line" : 3149,
+         "module" : "midend"
+      }
+   ],
+   "Patch coordinates do not identify a usable grid fragment" : [
+      {
+         "context" : "        return \"Patch coordinates do not identify a usable grid fragment\";",
+         "line" : 3256,
+         "module" : "grid"
+      }
+   ],
+   "Patch offset out of bounds." : [
+      {
+         "context" : "        return \"Patch offset out of bounds.\";",
+         "line" : 3246,
+         "module" : "grid"
+      }
+   ],
+   "Play" : [
+      {
+         "context" : "    GI_visMoniker = \"Play\"; GTI_destination = process; GTI_actionMsg = MSG_PZ_ID_APPLY;",
+         "line" : 328,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Polygon Drawing Test" : [
+      {
+         "context" : "    window = SDL_CreateWindow(\"Polygon Drawing Test\", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_SHOWN);",
+         "line" : 221,
+         "module" : "draw-poly"
+      }
+   ],
+   "Preferences..." : [
+      {
+         "context" : "    GI_visMoniker = 'r', \"Preferences...\";",
+         "line" : 202,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Presets..." : [
+      {
+         "context" : "    GI_visMoniker = 'P', \"Presets...\";",
+         "line" : 194,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Probability overflow!" : [
+      {
+         "context" : "    assert(false && \"Probability overflow!\");",
+         "line" : 512,
+         "module" : "penrose"
+      }
+   ],
+   "Puzzle allocation exceeds 32 KB" : [
+      {
+         "context" : "    if (size > MAX_BLOCK_BYTES) fatal(\"Puzzle allocation exceeds 32 KB\");",
+         "line" : 35,
+         "module" : "geos/alloc.c"
+      }
+   ],
+   "Puzzle array exceeds 32 KB" : [
+      {
+         "context" : "        fatal(\"Puzzle array exceeds 32 KB\");",
+         "line" : 126,
+         "module" : "geos/compat.c"
+      },
+      {
+         "context" : "        fatal(\"Puzzle array exceeds 32 KB\");",
+         "line" : 133,
+         "module" : "geos/compat.c"
+      }
+   ],
+   "Puzzle memory freed twice" : [
+      {
+         "context" : "    if (blockP->free) fatal(\"Puzzle memory freed twice\");",
+         "line" : 87,
+         "module" : "geos/alloc.c"
+      }
+   ],
+   "Puzzle type" : [
+      {
+         "context" : "    GI_visMoniker = \"Puzzle type\"; GII_visibility = GIV_DIALOG; GII_type = GIT_PROPERTIES;",
+         "line" : 277,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "RESTART" : [
+      {
+         "context" : "            wr(\"RESTART\", me->states[i].movestr);",
+         "line" : 2362,
+         "module" : "midend"
+      },
+      {
+         "context" : "                       !strcmp(key, \"RESTART\")) {",
+         "line" : 2551,
+         "module" : "midend"
+      }
+   ],
+   "Random Seed" : [
+      {
+         "context" : "        kind == CFG_SEED ? \"Random Seed\" : \"Game ID\", VUM_NOW);",
+         "line" : 967,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Random Seed..." : [
+      {
+         "context" : "    GI_visMoniker = 'S', \"Random Seed...\";",
+         "line" : 152,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Redo" : [
+      {
+         "context" : "    GI_visMoniker = 'R', \"Redo\"; GI_kbdAccelerator = @specificUI ctrl 'y';",
+         "line" : 178,
+         "module" : "geos/puzzle.goc"
+      },
+      {
+         "context" : "    GI_visMoniker = \"Redo\"; GTI_destination = process; GTI_actionMsg = MSG_PZ_REDO;",
+         "line" : 236,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Renderer could not be created! SDL_Error: %s\n" : [
+      {
+         "context" : "        printf(\"Renderer could not be created! SDL_Error: %s\\n\", SDL_GetError());",
+         "line" : 231,
+         "module" : "draw-poly"
+      }
+   ],
+   "Restart" : [
+      {
+         "context" : "    GI_visMoniker = \"Restart\"; GTI_destination = process; GTI_actionMsg = MSG_PZ_RESTART;",
+         "line" : 239,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Restart Game" : [
+      {
+         "context" : "    GI_visMoniker = 'R', \"Restart Game\";",
+         "line" : 142,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Right" : [
+      {
+         "context" : "        return dupstr(\"Right\");",
+         "line" : 512,
+         "module" : "misc"
+      }
+   ],
+   "SAVEFILE" : [
+      {
+         "context" : "    wr(\"SAVEFILE\", SERIALISE_MAGIC);",
+         "line" : 2227,
+         "module" : "midend"
+      },
+      {
+         "context" : "            if (strcmp(key, \"SAVEFILE\") || strcmp(val, SERIALISE_MAGIC)) {",
+         "line" : 2466,
+         "module" : "midend"
+      },
+      {
+         "context" : "            if (strcmp(key, \"SAVEFILE\") || strcmp(val, SERIALISE_MAGIC)) {",
+         "line" : 2875,
+         "module" : "midend"
+      }
+   ],
+   "SDL could not initialize! SDL_Error: %s\n" : [
+      {
+         "context" : "        printf(\"SDL could not initialize! SDL_Error: %s\\n\", SDL_GetError());",
+         "line" : 216,
+         "module" : "draw-poly"
+      }
+   ],
+   "SEED" : [
+      {
+         "context" : "            wr(\"SEED\", me->seedstr);",
+         "line" : 2279,
+         "module" : "midend"
+      },
+      {
+         "context" : "        if (strcmp(key, \"SEED\"))",
+         "line" : 2458,
+         "module" : "midend"
+      },
+      {
+         "context" : "            } else if (!strcmp(key, \"SEED\")) {",
+         "line" : 2502,
+         "module" : "midend"
+      }
+   ],
+   "SOLVE" : [
+      {
+         "context" : "            wr(\"SOLVE\", me->states[i].movestr);",
+         "line" : 2359,
+         "module" : "midend"
+      },
+      {
+         "context" : "                       !strcmp(key, \"SOLVE\") ||",
+         "line" : 2550,
+         "module" : "midend"
+      },
+      {
+         "context" : "                else if (!strcmp(key, \"SOLVE\"))",
+         "line" : 2564,
+         "module" : "midend"
+      }
+   ],
+   "STATEPOS" : [
+      {
+         "context" : "        wr(\"STATEPOS\", buf);",
+         "line" : 2343,
+         "module" : "midend"
+      },
+      {
+         "context" : "            } else if (!strcmp(key, \"STATEPOS\")) {",
+         "line" : 2547,
+         "module" : "midend"
+      }
+   ],
+   "SUCCESS! Final grid:\n" : [
+      {
+         "context" : "\tprintf(\"SUCCESS! Final grid:\\n\");",
+         "line" : 598,
+         "module" : "divvy"
+      }
+   ],
+   "Save file contained an invalid move" : [
+      {
+         "context" : "                ret = \"Save file contained an invalid move\";",
+         "line" : 2644,
+         "module" : "midend"
+      }
+   ],
+   "Save file contained an invalid restart move" : [
+      {
+         "context" : "                ret = \"Save file contained an invalid restart move\";",
+         "line" : 2651,
+         "module" : "midend"
+      }
+   ],
+   "Save file is from a different game" : [
+      {
+         "context" : "                    ret = \"Save file is from a different game\";",
+         "line" : 2482,
+         "module" : "midend"
+      }
+   ],
+   "Saved data ended unexpectedly" : [
+      {
+         "context" : "            ret = \"Saved data ended unexpectedly\";",
+         "line" : 2471,
+         "module" : "midend"
+      },
+      {
+         "context" : "            ret = \"Saved data ended unexpectedly\";",
+         "line" : 2880,
+         "module" : "midend"
+      }
+   ],
+   "Select" : [
+      {
+         "context" : "        return dupstr(\"Select\");",
+         "line" : 514,
+         "module" : "misc"
+      }
+   ],
+   "Short-term parameters in save file are invalid" : [
+      {
+         "context" : "        ret = \"Short-term parameters in save file are invalid\";",
+         "line" : 2594,
+         "module" : "midend"
+      }
+   ],
+   "Short-term parameters in save file are missing" : [
+      {
+         "context" : "        ret = \"Short-term parameters in save file are missing\";",
+         "line" : 2589,
+         "module" : "midend"
+      }
+   ],
+   "Should never get here" : [
+      {
+         "context" : "    assert(!\"Should never get here\");",
+         "line" : 221,
+         "module" : "drawing"
+      }
+   ],
+   "Simon Tatham's Portable Puzzle Collection" : [
+      {
+         "context" : "#define SERIALISE_MAGIC \"Simon Tatham's Portable Puzzle Collection\"",
+         "line" : 2188,
+         "module" : "midend"
+      }
+   ],
+   "Solve" : [
+      {
+         "context" : "    GI_visMoniker = 'S', \"Solve\";",
+         "line" : 185,
+         "module" : "geos/puzzle.goc"
+      },
+      {
+         "context" : "    GI_visMoniker = \"Solve\"; GTI_destination = process; GTI_actionMsg = MSG_PZ_SOLVE;",
+         "line" : 242,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Solve operation failed" : [
+      {
+         "context" : "\t    msg = \"Solve operation failed\";   /* _shouldn't_ happen, but can */",
+         "line" : 2102,
+         "module" : "midend"
+      },
+      {
+         "context" : "\tmsg = \"Solve operation failed\";/* game _should_ overwrite on error */",
+         "line" : 2919,
+         "module" : "midend"
+      }
+   ],
+   "TIME" : [
+      {
+         "context" : "        wr(\"TIME\", buf);",
+         "line" : 2331,
+         "module" : "midend"
+      },
+      {
+         "context" : "            } else if (!strcmp(key, \"TIME\")) {",
+         "line" : 2529,
+         "module" : "midend"
+      }
+   ],
+   "The preferences are too large to save." : [
+      {
+         "context" : "    if (s.failed) { Notice(\"The preferences are too large to save.\"); return; }",
+         "line" : 1136,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "The puzzle cannot continue." : [
+      {
+         "context" : "        if (!formatP) formatP = \"The puzzle cannot continue.\";",
+         "line" : 33,
+         "module" : "geos/errors.c"
+      }
+   ],
+   "The saved puzzle could not be read." : [
+      {
+         "context" : "        return \"The saved puzzle could not be read.\";",
+         "line" : 343,
+         "module" : "geos/save.c"
+      }
+   ],
+   "The saved puzzle exceeds the 1 MB history limit." : [
+      {
+         "context" : "        return \"The saved puzzle exceeds the 1 MB history limit.\";",
+         "line" : 341,
+         "module" : "geos/save.c"
+      }
+   ],
+   "The saved puzzle is damaged or has an incompatible format." : [
+      {
+         "context" : "    return \"The saved puzzle is damaged or has an incompatible format.\";",
+         "line" : 344,
+         "module" : "geos/save.c"
+      }
+   ],
+   "This game does not support the Solve operation" : [
+      {
+         "context" : "\treturn \"This game does not support the Solve operation\";",
+         "line" : 2090,
+         "module" : "midend"
+      },
+      {
+         "context" : "\t    return \"This game does not support the Solve operation\";",
+         "line" : 2917,
+         "module" : "midend"
+      }
+   ],
+   "This game has no additional preferences." : [
+      {
+         "context" : "        Notice(\"This game has no additional preferences.\"); return; }",
+         "line" : 892,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "This game has no options of this kind." : [
+      {
+         "context" : "    if (!config) { Notice(\"This game has no options of this kind.\"); return; }",
+         "line" : 887,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Top of loop. Current grid:\n" : [
+      {
+         "context" : "\t    printf(\"Top of loop. Current grid:\\n\");",
+         "line" : 320,
+         "module" : "divvy"
+      }
+   ],
+   "Trying to extend %d\n" : [
+      {
+         "context" : "\tprintf(\"Trying to extend %d\\n\", j);",
+         "line" : 387,
+         "module" : "divvy"
+      }
+   ],
+   "Two state counts provided in save file" : [
+      {
+         "context" : "                    ret = \"Two state counts provided in save file\";",
+         "line" : 2533,
+         "module" : "midend"
+      }
+   ],
+   "Type" : [
+      {
+         "context" : "    GI_visMoniker = 'T', \"Type\"; GII_visibility = GIV_POPUP;",
+         "line" : 190,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Unable to open file `%s': %s" : [
+      {
+         "context" : "            fprintf(stderr, \"Unable to open file `%s': %s\", svg, strerror(errno));",
+         "line" : 258,
+         "module" : "grid"
+      }
+   ],
+   "Unable to open game. Choose File > New or Open." : [
+      {
+         "context" : "        @call Status::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(\"Unable to open game. Choose File > New or Open.\", VUM_NOW);",
+         "line" : 1016,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Undo" : [
+      {
+         "context" : "    GI_visMoniker = 'U', \"Undo\"; GI_kbdAccelerator = @specificUI ctrl 'z';",
+         "line" : 174,
+         "module" : "geos/puzzle.goc"
+      },
+      {
+         "context" : "    GI_visMoniker = \"Undo\"; GTI_destination = process; GTI_actionMsg = MSG_PZ_UNDO;",
+         "line" : 233,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Undoing this new-game operation would change params" : [
+      {
+         "context" : "        return \"Undoing this new-game operation would change params\";",
+         "line" : 744,
+         "module" : "midend"
+      },
+      {
+         "context" : "        return \"Undoing this new-game operation would change params\";",
+         "line" : 751,
+         "module" : "midend"
+      }
+   ],
+   "Unrecognised grid description." : [
+      {
+         "context" : "    return \"Unrecognised grid description.\";",
+         "line" : 1604,
+         "module" : "grid"
+      }
+   ],
+   "Unsaved Game" : [
+      {
+         "context" : "    GDGI_untitledName = \"Unsaved Game\";",
+         "line" : 262,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "Unsaved moves lost; saved game is unchanged." : [
+      {
+         "context" : "                  \"Unsaved moves lost; saved game is unchanged.\");",
+         "line" : 42,
+         "module" : "geos/errors.c"
+      }
+   ],
+   "VERSION" : [
+      {
+         "context" : "    wr(\"VERSION\", SERIALISE_VERSION);",
+         "line" : 2228,
+         "module" : "midend"
+      },
+      {
+         "context" : "            if (!strcmp(key, \"VERSION\")) {",
+         "line" : 2474,
+         "module" : "midend"
+      },
+      {
+         "context" : "            if (!strcmp(key, \"VERSION\")) {",
+         "line" : 2883,
+         "module" : "midend"
+      }
+   ],
+   "Value for boolean was not 'true' or 'false'" : [
+      {
+         "context" : "                errmsg = \"Value for boolean was not 'true' or 'false'\";",
+         "line" : 3222,
+         "module" : "midend"
+      }
+   ],
+   "Value out of range in C_CHOICES" : [
+      {
+         "context" : "                assert(q != NULL && \"Value out of range in C_CHOICES\");",
+         "line" : 3078,
+         "module" : "midend"
+      }
+   ],
+   "We shouldn't be here" : [
+      {
+         "context" : "    assert(!\"We shouldn't be here\");",
+         "line" : 1811,
+         "module" : "midend"
+      }
+   ],
+   "Width and height must both be positive" : [
+      {
+         "context" : "        return \"Width and height must both be positive\";",
+         "line" : 3925,
+         "module" : "grid"
+      }
+   ],
+   "Window could not be created! SDL_Error: %s\n" : [
+      {
+         "context" : "        printf(\"Window could not be created! SDL_Error: %s\\n\", SDL_GetError());",
+         "line" : 223,
+         "module" : "draw-poly"
+      }
+   ],
+   "Yes" : [
+      {
+         "context" : "        @call list::MSG_GEN_DYNAMIC_LIST_REPLACE_ITEM_TEXT(item, item ? \"Yes\" : \"No\");",
+         "line" : 917,
+         "module" : "geos/puzzle.goc"
+      }
+   ],
+   "] faces[" : [
+      {
+         "context" : "        printf(\"] faces[\");",
+         "line" : 329,
+         "module" : "grid"
+      }
+   ],
+   "adding element \"%s\" to tree %p\n" : [
+      {
+         "context" : "    LOG((\"adding element \\\"%s\\\" to tree %p\\n\", e, t));",
+         "line" : 307,
+         "module" : "tree234"
+      }
+   ],
+   "b.f.s. iteration from %d\n" : [
+      {
+         "context" : "            printf(\"b.f.s. iteration from %d\\n\", i);",
+         "line" : 193,
+         "module" : "laydomino"
+      }
+   ],
+   "coordinate out of range" : [
+      {
+         "context" : "            return \"coordinate out of range\";",
+         "line" : 503,
+         "module" : "spectre"
+      }
+   ],
+   "created tree %p\n" : [
+      {
+         "context" : "    LOG((\"created tree %p\\n\", ret));",
+         "line" : 56,
+         "module" : "tree234"
+      }
+   ],
+   "cx,cy = %d,%d; w%d h%d, diff = %d" : [
+      {
+         "context" : "    debug((\"cx,cy = %d,%d; w%d h%d, diff = %d\", cx, cy, w, h, diff));",
+         "line" : 434,
+         "module" : "misc"
+      }
+   ],
+   "deleting item %d from tree %p\n" : [
+      {
+         "context" : "    LOG((\"deleting item %d from tree %p\\n\", index, t));",
+         "line" : 872,
+         "module" : "tree234"
+      }
+   ],
+   "dsf_canonify_flip on a non-flip dsf" : [
+      {
+         "context" : "    assert(dsf->flip && \"dsf_canonify_flip on a non-flip dsf\");",
+         "line" : 242,
+         "module" : "dsf"
+      }
+   ],
+   "dsf_merge on a flip dsf" : [
+      {
+         "context" : "    assert(!dsf->flip && \"dsf_merge on a flip dsf\");",
+         "line" : 167,
+         "module" : "dsf"
+      }
+   ],
+   "dsf_merge_flip on a non-flip dsf" : [
+      {
+         "context" : "    assert(dsf->flip && \"dsf_merge_flip on a non-flip dsf\");",
+         "line" : 257,
+         "module" : "dsf"
+      }
+   ],
+   "dsf_minimal on a non-min dsf" : [
+      {
+         "context" : "    assert(dsf->min && \"dsf_minimal on a non-min dsf\");",
+         "line" : 301,
+         "module" : "dsf"
+      }
+   ],
+   "empty grid description" : [
+      {
+         "context" : "        return \"empty grid description\";",
+         "line" : 3437,
+         "module" : "grid"
+      },
+      {
+         "context" : "        return \"empty grid description\";",
+         "line" : 3796,
+         "module" : "grid"
+      }
+   ],
+   "expected ',' in grid description" : [
+      {
+         "context" : "            return \"expected ',' in grid description\";",
+         "line" : 3657,
+         "module" : "grid"
+      }
+   ],
+   "expected at least one coordinate" : [
+      {
+         "context" : "        return \"expected at least one coordinate\";",
+         "line" : 784,
+         "module" : "penrose"
+      }
+   ],
+   "expected at least one numeric coordinate" : [
+      {
+         "context" : "        return \"expected at least one numeric coordinate\";",
+         "line" : 495,
+         "module" : "spectre"
+      }
+   ],
+   "expected digit as second char of grid description" : [
+      {
+         "context" : "            return \"expected digit as second char of grid description\";",
+         "line" : 3453,
+         "module" : "grid"
+      }
+   ],
+   "expected digit at start of grid description" : [
+      {
+         "context" : "            return \"expected digit at start of grid description\";",
+         "line" : 3447,
+         "module" : "grid"
+      }
+   ],
+   "expected digit in grid description" : [
+      {
+         "context" : "            return \"expected digit in grid description\";",
+         "line" : 3814,
+         "module" : "grid"
+      }
+   ],
+   "expected digit or A,B at start of grid description" : [
+      {
+         "context" : "            return \"expected digit or A,B at start of grid description\";",
+         "line" : 3808,
+         "module" : "grid"
+      }
+   ],
+   "expected tile letter in grid description" : [
+      {
+         "context" : "            return \"expected tile letter in grid description\";",
+         "line" : 3459,
+         "module" : "grid"
+      }
+   ],
+   "filling in domino %d/%d (next %d)\n" : [
+      {
+         "context" : "            printf(\"filling in domino %d/%d (next %d)\\n\", i, j, k);",
+         "line" : 278,
+         "module" : "laydomino"
+      }
+   ],
+   "fixup path completed\n" : [
+      {
+         "context" : "        printf(\"fixup path completed\\n\");",
+         "line" : 285,
+         "module" : "laydomino"
+      }
+   ],
+   "found neighbouring domino %d/%d\n" : [
+      {
+         "context" : "                    printf(\"found neighbouring domino %d/%d\\n\", k, m);",
+         "line" : 236,
+         "module" : "laydomino"
+      }
+   ],
+   "found neighbouring singleton %d\n" : [
+      {
+         "context" : "                    printf(\"found neighbouring singleton %d\\n\", k);",
+         "line" : 216,
+         "module" : "laydomino"
+      }
+   ],
+   "generated initial layout\n" : [
+      {
+         "context" : "    printf(\"generated initial layout\\n\");",
+         "line" : 100,
+         "module" : "laydomino"
+      }
+   ],
+   "grid_validate_desc_hats should have failed" : [
+      {
+         "context" : "    assert(error == NULL && \"grid_validate_desc_hats should have failed\");",
+         "line" : 3720,
+         "module" : "grid"
+      }
+   ],
+   "grid_validate_desc_penrose should have failed" : [
+      {
+         "context" : "    assert(error == NULL && \"grid_validate_desc_penrose should have failed\");",
+         "line" : 3523,
+         "module" : "grid"
+      }
+   ],
+   "grid_validate_desc_spectres should have failed" : [
+      {
+         "context" : "    assert(error == NULL && \"grid_validate_desc_spectres should have failed\");",
+         "line" : 3870,
+         "module" : "grid"
+      }
+   ],
+   "invalid character in grid description" : [
+      {
+         "context" : "        return \"invalid character in grid description\";",
+         "line" : 3672,
+         "module" : "grid"
+      }
+   ],
+   "invalid coordinate letter" : [
+      {
+         "context" : "            return \"invalid coordinate letter\";",
+         "line" : 788,
+         "module" : "penrose"
+      }
+   ],
+   "invalid cursor pos!" : [
+      {
+         "context" : "    assert(!\"invalid cursor pos!\");",
+         "line" : 405,
+         "module" : "misc"
+      }
+   ],
+   "invalid final hexagon type" : [
+      {
+         "context" : "        return \"invalid final hexagon type\";",
+         "line" : 497,
+         "module" : "spectre"
+      }
+   ],
+   "invalid pair of consecutive coordinates" : [
+      {
+         "context" : "            return \"invalid pair of consecutive coordinates\";",
+         "line" : 791,
+         "module" : "penrose"
+      }
+   ],
+   "invalid pos, huh?" : [
+      {
+         "context" : "    assert(!\"invalid pos, huh?\"); /* limited by % above! */",
+         "line" : 459,
+         "module" : "misc"
+      }
+   ],
+   "multiple solutions" : [
+      {
+         "context" : "                   \"multiple solutions\");",
+         "line" : 1002,
+         "module" : "latin"
+      }
+   ],
+   "no solution (impossible)" : [
+      {
+         "context" : "                   diff == diff_impossible ? \"no solution (impossible)\" :",
+         "line" : 1000,
+         "module" : "latin"
+      }
+   ],
+   "no solution (unfinished)" : [
+      {
+         "context" : "                   diff == diff_unfinished ? \"no solution (unfinished)\" :",
+         "line" : 1001,
+         "module" : "latin"
+      }
+   ],
+   "numeric elimination at (%d,%d)" : [
+      {
+         "context" : "\t\t\t\t\t, \"numeric elimination at (%d,%d)\",",
+         "line" : 651,
+         "module" : "latin"
+      }
+   ],
+   "penrose: %d faces total (equivalent to %d wide by %d high)" : [
+      {
+         "context" : "    debug((\"penrose: %d faces total (equivalent to %d wide by %d high)\",",
+         "line" : 3317,
+         "module" : "grid"
+      }
+   ],
+   "penrose: centre (%f, %f) xsz %f ysz %f" : [
+      {
+         "context" : "    debug((\"penrose: centre (%f, %f) xsz %f ysz %f\",",
+         "line" : 3308,
+         "module" : "grid"
+      }
+   ],
+   "penrose: new face l=%f gen=%d..." : [
+      {
+         "context" : "    debug((\"penrose: new face l=%f gen=%d...\",",
+         "line" : 3210,
+         "module" : "grid"
+      }
+   ],
+   "penrose: w%d h%d, tile size %d, start size %d, depth %d" : [
+      {
+         "context" : "    debug((\"penrose: w%d h%d, tile size %d, start size %d, depth %d\",",
+         "line" : 3278,
+         "module" : "grid"
+      }
+   ],
+   "penrose: x range (%f --> %f), y range (%f --> %f)" : [
+      {
+         "context" : "    debug((\"penrose: x range (%f --> %f), y range (%f --> %f)\",",
+         "line" : 3310,
+         "module" : "grid"
+      }
+   ],
+   "pop cxpop bxpop ax" : [
+      {
+         "context" : "    \"pop cx\" \"pop bx\" \"pop ax\" \\",
+         "line" : 21,
+         "module" : "geos/draw.c"
+      }
+   ],
+   "pop espop dspop bppop dipop sipop dx" : [
+      {
+         "context" : "    \"pop es\" \"pop ds\" \"pop bp\" \"pop di\" \"pop si\" \"pop dx\" \\",
+         "line" : 20,
+         "module" : "geos/draw.c"
+      }
+   ],
+   "positional elimination, %s in column %d" : [
+      {
+         "context" : "\t\t\t\t\t, \"positional elimination,\"\n\t\t\t\t\t\" %s in column %d\", names[n-1], x+1",
+         "line" : 636,
+         "module" : "latin"
+      }
+   ],
+   "positional elimination, %s in row %d" : [
+      {
+         "context" : "\t\t\t\t\t, \"positional elimination,\"\n\t\t\t\t\t\" %s in row %d\", names[n-1],",
+         "line" : 621,
+         "module" : "latin"
+      }
+   ],
+   "positional set elimination on %s" : [
+      {
+         "context" : "                                   , \"positional set elimination on %s\",",
+         "line" : 700,
+         "module" : "latin"
+      }
+   ],
+   "push axpush bxpush cxpush dxpush sipush di" : [
+      {
+         "context" : "    \"push ax\" \"push bx\" \"push cx\" \"push dx\" \"push si\" \"push di\" \\",
+         "line" : 18,
+         "module" : "geos/draw.c"
+      }
+   ],
+   "push bppush dspush escall dword ptr es:[bx]" : [
+      {
+         "context" : "    \"push bp\" \"push ds\" \"push es\" \"call dword ptr es:[bx]\" \\",
+         "line" : 19,
+         "module" : "geos/draw.c"
+      }
+   ],
+   "set elimination, column %d" : [
+      {
+         "context" : "                                   , \"set elimination, column %d\", x+1",
+         "line" : 687,
+         "module" : "latin"
+      }
+   ],
+   "set elimination, row %d" : [
+      {
+         "context" : "                                   , \"set elimination, row %d\", y+1",
+         "line" : 676,
+         "module" : "latin"
+      }
+   ],
+   "splitting tree %p at point %d\n" : [
+      {
+         "context" : "    LOG((\"splitting tree %p at point %d\\n\", t, index));",
+         "line" : 1160,
+         "module" : "tree234"
+      }
+   ],
+   "starting b.f.s. at singleton %d\n" : [
+      {
+         "context" : "        printf(\"starting b.f.s. at singleton %d\\n\", i);",
+         "line" : 162,
+         "module" : "laydomino"
+      }
+   ],
+   "step start     " : [
+      {
+         "context" : "    hat_coords_debug(\"step start     \", hc_in, directions[step]);",
+         "line" : 676,
+         "module" : "hat"
+      }
+   ],
+   "terminating b.f.s. loop, i = %d\n" : [
+      {
+         "context" : "                printf(\"terminating b.f.s. loop, i = %d\\n\", i);",
+         "line" : 252,
+         "module" : "laydomino"
+      }
+   ],
+   "too-large coordinate in grid description" : [
+      {
+         "context" : "            return \"too-large coordinate in grid description\";",
+         "line" : 3659,
+         "module" : "grid"
+      }
+   ],
+   "unknown generic key" : [
+      {
+         "context" : "        fatal(\"unknown generic key\");",
+         "line" : 518,
+         "module" : "misc"
+      }
+   ],
+   "usage: %s [--screensaver]\n" : [
+      {
+         "context" : "\t    printf(\"usage: %s [--screensaver]\\n\", argv[0]);",
+         "line" : 208,
+         "module" : "draw-poly"
+      }
+   ]
+}

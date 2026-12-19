@@ -1,0 +1,8 @@
+bridges /workspace/scratch/5f1d76bd1e92/port/tests/animation-check/bin-retry/ac01.geo longname=Animation check bridges report=AC01.TXT next=Animation check flip
+flip /workspace/scratch/5f1d76bd1e92/port/tests/animation-check/bin-retry/ac06.geo longname=Animation check flip report=AC06.TXT next=Animation check mines
+mines /workspace/scratch/5f1d76bd1e92/port/tests/animation-check/bin-retry/ac16.geo longname=Animation check mines report=AC16.TXT next=Animation check net
+net /workspace/scratch/5f1d76bd1e92/port/tests/animation-check/bin-retry/ac18.geo longname=Animation check net report=AC18.TXT next=Animation check netslide
+netslide /workspace/scratch/5f1d76bd1e92/port/tests/animation-check/bin-retry/ac19.geo longname=Animation check netslide report=AC19.TXT next=Animation check range
+range /workspace/scratch/5f1d76bd1e92/port/tests/animation-check/bin-retry/ac24.geo longname=Animation check range report=AC24.TXT next=Animation check undead
+undead /workspace/scratch/5f1d76bd1e92/port/tests/animation-check/bin-retry/ac36.geo longname=Animation check undead report=AC36.TXT next=Animation check untangle
+untangle /workspace/scratch/5f1d76bd1e92/port/tests/animation-check/bin-retry/ac39.geo longname=Animation check untangle report=AC39.TXT next=

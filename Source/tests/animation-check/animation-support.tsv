@@ -1,0 +1,41 @@
+game	classification	move_animation	completion_or_status_flash	animation_source	flash_source	conditions
+blackbox	animated	1	1	upstream/blackbox.c:1508	upstream/blackbox.c:1514	Animation: keyboard fires a previously unused laser (ui->flash_laser == 2); mouse firing is held feedback, not timed animation. Flash: reveal transition.
+bridges	flash-only	0	1	upstream/bridges.c:3218	upstream/bridges.c:3224	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+cube	animated	1	0	upstream/cube.c:1725	upstream/cube.c:1731	Animation: any legal roll, ROLLTIME=0.13 seconds. No completion flash.
+dominosa	flash-only	0	1	upstream/dominosa.c:3350	upstream/dominosa.c:3356	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+fifteen	animated	1	1	upstream/fifteen.c:1102	upstream/fifteen.c:1108	Animation: legal slide, ANIM_TIME=0.13 seconds. Flash: unaided completion.
+filling	flash-only	0	1	upstream/filling.c:2054	upstream/filling.c:2060	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+flip	animated	1	1	upstream/flip.c:1272	upstream/flip.c:1278	Animation: legal flip, ANIM_TIME=0.25 seconds. Flash: newly completed board.
+flood	flash-only	0	1	upstream/flood.c:1296	upstream/flood.c:1327	Flash: forward transition to victory or defeat; no move animation.
+galaxies	flash-only	0	1	upstream/galaxies.c:3877	upstream/galaxies.c:3883	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+guess	instant	0	0	upstream/guess.c:1493	upstream/guess.c:1499	Both callbacks always return zero. Do not report an animation frame rate.
+inertia	animated	1	1	upstream/inertia.c:2155	upstream/inertia.c:2167	Animation: sqrt(distance_moved)*0.1 seconds. Flash: newly dead or last gem removed.
+keen	flash-only	0	1	upstream/keen.c:2264	upstream/keen.c:2270	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+lightup	flash-only	0	1	upstream/lightup.c:2267	upstream/lightup.c:2273	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+loopy	flash-only	0	1	upstream/loopy.c:1081	upstream/loopy.c:3614	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+magnets	flash-only	0	1	upstream/magnets.c:2311	upstream/magnets.c:2317	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+map	flash-only	0	1	upstream/map.c:3133	upstream/map.c:3139	Flash: unaided completion; preference selects 0.50 or 0.30 seconds.
+mines	flash-only	0	1	upstream/mines.c:5725	upstream/mines.c:5731	Flash: forward death or victory; suppressed when either state used Solve.
+mosaic	flash-only	0	1	upstream/mosaic.c:1561	upstream/mosaic.c:1568	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+net	animated	1	1	upstream/net.c:3120	upstream/net.c:3136	Animation: nonzero last_rotate_dir, ROTATE_TIME=0.13 seconds; lock toggle has zero duration. Flash: unaided completion.
+netslide	animated	1	1	upstream/netslide.c:1792	upstream/netslide.c:1798	Animation: legal row/column shift, ANIM_TIME=0.13 seconds. Flash: unaided completion.
+palisade	flash-only	0	1	upstream/palisade.c:1425	upstream/palisade.c:1432	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+pattern	flash-only	0	1	upstream/pattern.c:1976	upstream/pattern.c:1982	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+pearl	flash-only	0	1	upstream/pearl.c:2690	upstream/pearl.c:2696	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+pegs	flash-only	0	1	upstream/pegs.c:1313	upstream/pegs.c:1319	Flash: newly completed board; no move animation.
+range	flash-only	0	1	upstream/range.c:1618	upstream/range.c:1626	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+rect	flash-only	0	1	upstream/rect.c:2878	upstream/rect.c:2884	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+samegame	flash-only	0	1	upstream/samegame.c:1603	upstream/samegame.c:1609	Flash: newly complete or newly impossible board; removal itself has no move animation.
+signpost	flash-only	0	1	upstream/signpost.c:2230	upstream/signpost.c:2236	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+singles	flash-only	0	1	upstream/singles.c:1787	upstream/singles.c:1793	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+sixteen	animated	1	1	upstream/sixteen.c:1140	upstream/sixteen.c:1146	Animation: legal row/column shift, ANIM_TIME=0.13 seconds. Flash: unaided completion.
+slant	flash-only	0	1	upstream/slant.c:2189	upstream/slant.c:2195	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+solo	flash-only	0	1	upstream/solo.c:5356	upstream/solo.c:5362	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+tents	flash-only	0	1	upstream/tents.c:2558	upstream/tents.c:2564	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+towers	flash-only	0	1	upstream/towers.c:2011	upstream/towers.c:2017	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+tracks	flash-only	0	1	upstream/tracks.c:2931	upstream/tracks.c:2937	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+twiddle	animated	1	1	upstream/twiddle.c:1068	upstream/twiddle.c:1075	Animation: legal rotation, 0.13*sqrt(blocksize-1) seconds. Flash: unaided completion.
+undead	flash-only	0	1	upstream/undead.c:2973	upstream/undead.c:2979	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+unequal	flash-only	0	1	upstream/unequal.c:2111	upstream/unequal.c:2117	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+unruly	flash-only	0	1	upstream/unruly.c:1942	upstream/unruly.c:1948	Flash: newly completed unaided board; no move animation. Solve commonly marks a cheat/solve flag and suppresses the flash.
+untangle	animated	1	1	upstream/untangle.c:1960	upstream/untangle.c:1976	Animation: Undo/Redo or Solve transition; direct point drag sets just_moved and suppresses it. Normal duration 0.13 seconds; just_solved duration 0.50 seconds. Flash: unaided completion in non-EDITOR build.

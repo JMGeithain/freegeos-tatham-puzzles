@@ -1,0 +1,25 @@
+Filling
+
+Filling – Zahlengebiete füllen
+
+Einige Felder des Gitters enthalten Ziffern, die übrigen sind leer. Füllen Sie alle leeren Felder so, dass jedes zusammenhängende Gebiet gleicher Ziffern genau so viele Felder umfasst, wie diese Ziffer angibt.
+Als verbunden gelten nur Felder mit gemeinsamer Kante, keine bloßen diagonalen Berührungen.
+Daraus folgt beispielsweise, dass keine Null vorkommen darf und zwei Einsen nicht unmittelbar nebeneinanderliegen dürfen. Kein Gebiet kann größer als neun Felder sein, denn seine Größe muss sich durch eine einzelne Ziffer ausdrücken lassen.
+Die Rätselidee stammt von Nikoli und heißt dort Fillomino. Jonas Koelker steuerte Filling zur Sammlung bei.
+https://www.nikoli.co.jp/en/puzzles/fillomino/
+
+Bedienung
+
+Klicken Sie ein leeres Feld an und geben Sie eine Ziffer ein. Durch Ziehen mit der Maus können Sie mehrere Felder auswählen und mit einem Tastendruck füllen. Zum Korrigieren wählen Sie das betreffende Feld und drücken 0, Leertaste, Rücktaste oder Eingabetaste, um es zu leeren. Sie können auch Rückgängig verwenden.
+Mit den Pfeiltasten bewegen Sie den Cursor. Eine Ziffer füllt das aktuelle Feld, 0 leert es. Mit Eingabetaste und Pfeiltasten können Sie mehrere Felder auswählen, bevor Sie diese mit einer Ziffer gemeinsam füllen oder löschen. Die Leertaste nimmt einzelne Felder in die Auswahl auf oder entfernt sie daraus. Escape hebt die gesamte Auswahl auf.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfügung.
+
+Parameter
+
+Über das Menü Typ können Sie die Anzahl der Zeilen und Spalten einstellen.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld wächst mit dem Fenster und passt sich der verfügbaren Fläche an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

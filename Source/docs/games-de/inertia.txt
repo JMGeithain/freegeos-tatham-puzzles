@@ -1,0 +1,28 @@
+Inertia
+
+Inertia – sammeln mit Schwung
+
+Sie steuern eine kleine grüne Kugel durch ein Gitter voller Hindernisse. Sammeln Sie alle Edelsteine, ohne eine Mine zu berühren.
+Die Kugel kann sich in alle acht Richtungen bewegen, also auch diagonal. Einmal angestoßen, rollt sie weiter, bis sie aufgehalten wird. Eine Wand direkt im Weg stoppt sie. Beim diagonalen Rollen kann sie jedoch durch die diagonale Lücke zwischen zwei Wänden hindurch. Manche Felder sind Stopper: Auf ihnen hält die Kugel unabhängig von ihrer Bewegungsrichtung an. Edelsteine werden im Vorbeifahren eingesammelt und bremsen nicht.
+Eine Mine ist tödlich. Auch wenn Sie im selben Zug zunächst den letzten Edelstein einsammeln und danach eine Mine treffen, zählt das als Niederlage.
+Das ursprüngliche Windows-Spiel stammt von Ben Olmstead.
+http://xn13.com/
+
+Bedienung
+
+Mit dem Ziffernblock bewegen Sie die Kugel in eine der acht Richtungen. Alternativ startet ein Linksklick auf dem Gitter eine Bewegung ungefähr in Richtung der angeklickten Stelle.
+Lösen berechnet einen Weg, der alle verbliebenen Edelsteine einsammelt und zur aktuellen Position zurückkehrt. Ein Pfeil auf der Kugel zeigt die erste Richtung an. Nach jedem passenden Zug weist der Pfeil die nächste Richtung. Mit der Leertaste können Sie den angezeigten Zug direkt ausführen. Wählen Sie eine andere Richtung, werden nur dann weitere Pfeile angezeigt, wenn das Rätsel noch lösbar ist.
+Die allgemeinen Spielaktionen stehen ebenfalls zur Verfügung. Treffen Sie eine Mine, können Sie insbesondere mit Rückgängig zum Zustand vor dem tödlichen Zug zurückkehren und weiterspielen. Das Spiel zählt mit, wie oft Sie dies tun.
+
+Parameter
+Diese Parameter finden Sie unter Typ > Benutzerdefiniert.
+
+Breite, Höhe
+
+Größe des Gitters in Feldern.
+
+PC/GEOS-Bedienung
+
+Das Spielfeld wächst mit dem Fenster und passt sich der verfügbaren Fläche an. Datei enthält Neu, Öffnen, Speichern, Speichern unter, Neustart, Spiel-ID und Zufallsstartwert. Bearbeiten enthält Rückgängig, Wiederholen und Lösen. Typ enthält Vorgaben, Benutzerdefiniert und Einstellungen. Ansicht enthält Vollbild: F11 schaltet zwischen Normalgröße und Vollbild um, ESC verlässt das Vollbild und schließt Dialoge. Die oben beschriebenen Tastaturbefehle funktionieren auch in der Spielansicht. F3 beendet das Spiel; F1 öffnet diese Anleitung. Sehr große eigene Rätsel, die dieses System nicht sicher erzeugen kann, werden mit einer Meldung abgelehnt, statt das Spiel zu beenden.
+
+Copyright Simon Tatham und Mitwirkende. Unter der MIT-Lizenz verbreitet.

@@ -1,0 +1,8 @@
+Expected 40 reports: PASS=36, INCOMPLETE=1, MISSING=0, FAIL=3
+Partial mode: incomplete/missing reports remain explicitly unpassed.
+peak_bytes max=65536 loopy (LM13.TXT) status=PASS
+peak_handles max=8 loopy (LM13.TXT) status=PASS
+elapsed_ticks max=1088 loopy (LM13.TXT) status=PASS
+slowest_phase_ticks max=617 loopy (LM13.TXT) status=PASS
+Arena bytes exclude code, UI, stack and other GEOS allocations. Timings include report I/O.
+Mines alone may retain one 8192-byte upstream corner-cache arena until process exit.
