@@ -113,7 +113,11 @@ static void _pascal SavePrefs(void);
 @include "gameicon.goh"
 
 @start Interface;
+/* GA_KBD_SEARCH_PATH: GEOS sucht Tastenkuerzel (GI_kbdAccelerator) nur in
+ * so gekennzeichneten Zweigen. Noetig, sobald ein Knopf der Werkzeugleiste
+ * den Fokus hat; sonst wertet MSG_META_KBD_CHAR die Tasten selbst aus. */
 @object PuzzlePrimaryClass PuzzlePrimary = {
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GI_comp = @FileMenu, @EditMenu, @TypeMenu, @ViewMenu, @HelpMenu, @Body, @HiddenDialogs;
     HINT_SIZE_WINDOW_AS_DESIRED;
 }
@@ -167,15 +171,18 @@ static void _pascal SavePrefs(void);
     HINT_SEEK_REPLY_BAR;
 }
 @object GenInteractionClass EditMenu = {
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GI_states = @default & ~GS_ENABLED;
     GI_visMoniker = 'E', "Edit"; GII_visibility = GIV_POPUP;
     GI_comp = @Undo, @Redo, @SolveGroup;
 }
 @object GenTriggerClass Undo = {
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GI_visMoniker = 'U', "Undo"; GI_kbdAccelerator = @specificUI ctrl 'z';
     GTI_destination = process; GTI_actionMsg = MSG_PZ_UNDO;
 }
 @object GenTriggerClass Redo = {
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GI_visMoniker = 'R', "Redo"; GI_kbdAccelerator = @specificUI ctrl 'y';
     GTI_destination = process; GTI_actionMsg = MSG_PZ_REDO;
 }
@@ -217,10 +224,12 @@ static void _pascal SavePrefs(void);
     GTI_destination = process; GTI_actionMsg = MSG_PZ_FULLSCREEN;
 }
 @object GenInteractionClass HelpMenu = {
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GI_visMoniker = 'H', "Help"; GII_visibility = GIV_POPUP;
     GI_comp = @Instructions;
 }
 @object GenTriggerClass Instructions = {
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GI_visMoniker = 'H', "How to Play..."; GI_kbdAccelerator = @specificUI F1;
     GTI_destination = process; GTI_actionMsg = MSG_PZ_HELP;
 }

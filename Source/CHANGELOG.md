@@ -27,6 +27,8 @@ Neu und behoben:
   scharf in vorhandenen Bitmap-Größen. Keine Schriftvermessung
   mehr über GrFontMetrics.
 - ESC schließt Infobox, Hilfe und alle Dialoge.
+- Strg+Z und Strg+Y wirken auch, nachdem ein Knopf der Werkzeugleiste
+  angeklickt wurde (Nachtrag vom 23. Dezember 2026).
 - Infobox nennt jetzt Version 0.4, Simon Tatham und Daniel Nesbitt.
 
 Bekannte Grenzen:
