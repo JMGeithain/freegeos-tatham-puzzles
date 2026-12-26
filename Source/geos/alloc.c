@@ -1,12 +1,34 @@
 /* Locked, coalescing GEOS arenas for the upstream engines' stable pointers. */
+/*
+ * Lesehilfe: Speicher fuer die Engine. Sie fordert viele
+ * kleine Bloecke an und haelt Zeiger darauf fest; GEOS
+ * dagegen verschiebt entsperrte Bloecke. Darum liegen die
+ * Bloecke in grossen, dauerhaft gesperrten Arenen (je ein
+ * GEOS-Block), in denen hier selbst verwaltet wird: freie
+ * Bloecke werden geteilt, Nachbarn beim Freigeben
+ * zusammengelegt, eine leere Arena geht an GEOS zurueck.
+ * Jeder Block traegt einen Kopf (Groesse, frei/belegt)
+ * direkt vor den Nutzdaten. Fehler sind fatal (errors.c),
+ * weil die Engine mit Fehlschlaegen beim Anfordern nicht
+ * rechnet; die Groessenwache in puzzle.goc soll verhindern,
+ * dass es so weit kommt.
+ */
 #include <geos.h>
 #include <heap.h>
 #include <string.h>
 #include "../upstream/puzzles.h"
 
+/* Arena-Mindestgroesse 8 KB, groesster Einzelblock knapp
+ * 32 KB: Ein Segment fasst 32768 Byte, Arena- und
+ * Blockkopf brauchen zusammen 16 Byte, darum 32752. Woher
+ * die 8 KB stammen, ist nicht dokumentiert. */
 #define ARENA_BYTES 8192
 #define MAX_BLOCK_BYTES 32752
 
+/* Arena-Kopf am Anfang jedes GEOS-Blocks: naechste Arena,
+ * eigenes Handle zum Freigeben, Gesamtgroesse und Zahl der
+ * belegten Bloecke (live). Bei live gleich 0 wird die
+ * Arena zurueckgegeben. */
 typedef struct Arena {
     struct Arena *nextP;
     MemHandle handleH;
@@ -14,13 +36,25 @@ typedef struct Arena {
     word live;
 } Arena;
 
+/* Blockkopf vor jedem Stueck Speicher: Nutzgroesse in
+ * Byte (gerade, siehe smalloc) und frei/belegt. Der
+ * naechste Block folgt direkt hinter den Nutzdaten. */
 typedef struct Block {
     word bytes;
     word free;
 } Block;
 
+/* Alle Arenen als einfache Liste, neueste zuerst. */
 static Arena *arenasP;
 
+/* Speicher anfordern, immer genullt, weil die Engine
+ * sich darauf verlaesst. Ablauf: Groesse auf gerade Byte
+ * runden, in allen Arenen den ersten passenden freien
+ * Block nehmen (und den Rest abspalten, wenn noch ein
+ * Kopf plus 2 Byte uebrig bleiben), sonst eine neue Arena
+ * holen, als einen freien Block einrichten und den
+ * Aufruf wiederholen. 0 Byte ergibt NULL, ueber der
+ * Grenze ist fatal. */
 void *smalloc(size_t size)
 {
     Arena *arenaP;
@@ -67,6 +101,14 @@ void *smalloc(size_t size)
     return smalloc(size);
 }
 
+/* Speicher freigeben: Arena ueber das Segment des
+ * Zeigers finden (jede Arena ist ein eigenes Segment),
+ * Block als frei markieren. Wird die Arena leer, wird sie
+ * aus der Liste genommen und an GEOS zurueckgegeben; sonst
+ * werden benachbarte freie Bloecke zusammengelegt, damit
+ * groessere Anforderungen wieder Platz finden. NULL ist
+ * erlaubt, ein fremder oder doppelt freigegebener Zeiger
+ * ist in diesem Stand fatal. */
 void sfree(void *ptrP)
 {
     Arena *arenaP;
@@ -106,6 +148,11 @@ void sfree(void *ptrP)
     }
 }
 
+/* Groesse aendern: 0 gibt frei, NULL fordert neu an,
+ * Schrumpfen laesst den Block wie er ist (der Rest bleibt
+ * belegt, bis er freigegeben wird). Wachsen fordert neu
+ * an, kopiert die alte Groesse und gibt den alten Block
+ * frei; der Zeiger kann sich also aendern. */
 void *srealloc(void *ptrP, size_t size)
 {
     void *newP;
@@ -124,6 +171,8 @@ void *srealloc(void *ptrP, size_t size)
     return newP;
 }
 
+/* Zeichenkette kopieren, Speicher gehoert dem Aufrufer
+ * beziehungsweise der Engine und wird mit sfree frei. */
 char *dupstr(const char *textP)
 {
     char *copyP;

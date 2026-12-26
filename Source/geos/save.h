@@ -1,6 +1,11 @@
 #ifndef GEOS_PUZZLES_SAVE_H
 #define GEOS_PUZZLES_SAVE_H
 
+/* Spielstand in der VM-Dokumentdatei (Umsetzung in
+ * save.c): Die Engine liefert einen Byte-Strom, hier wird
+ * er in Seiten verpackt. Die Ergebniswerte unterscheiden
+ * Speicher-, Grenz-, Format- und Lesefehler, damit die
+ * Oberflaeche die passende Meldung zeigen kann. */
 #include <geos.h>
 #include <vm.h>
 #include "puzzles.h"
@@ -19,6 +24,10 @@ typedef enum {
 
 /* Stage a complete new chain before replacing the VM map block. The native
  * document class must commit the VM transaction and report physical errors. */
+/* Speichern und Laden; beim Laden kann die Engine einen
+ * eigenen Fehlertext liefern (engineErrorP). Die beiden
+ * Funktionen darunter verwandeln ein Ergebnis in einen
+ * GEOS-Dateifehler beziehungsweise einen Meldungstext. */
 PuzzleSaveResult _pascal PuzzleSaveGame(VMFileHandle file, midend *me);
 PuzzleSaveResult _pascal PuzzleLoadGame(VMFileHandle file, midend *me,
                                        const char **engineErrorP);

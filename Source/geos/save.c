@@ -1,28 +1,59 @@
 /* Bounded GEOS VM save streams. The VM map points at the first 4 KB page. */
+/*
+ * Lesehilfe: Bruecke zwischen Spiel-Engine (midend, upstream) und
+ * GEOS-Dokumentdatei. Die Engine kennt nur einen Byte-Strom
+ * (SaveWrite/SaveRead); was darin steht (Spielstand samt
+ * Verlauf), weiss allein sie, hier wird er nur verpackt.
+ *
+ * Speicherformat: Kette von Seiten zu je 4096 Byte in der
+ * VM-Datei. Der Map-Block zeigt auf die erste, jede Seite mit
+ * next auf die naechste, die letzte hat next = 0. Kopf 4 Byte
+ * (next, used), Nutzlast 4092 Byte; alle Seiten ausser der
+ * letzten sind voll. Gesamtlaenge/Pruefsumme gibt es nicht: Die
+ * Laenge ist die Summe aller used, ob der Inhalt stimmt,
+ * entscheidet die Engine. Hoechstens 256 Seiten (save.h), knapp
+ * unter 1 MB. Gespeichert wird daneben: neue Kette ganz
+ * aufbauen, dann Map-Block umhaengen, alte freigeben; im
+ * Fehlerfall bleibt der alte Spielstand heil. Physisch schreibt
+ * die Dokumentklasse in puzzle.goc (VMSave/VMUpdate).
+ */
 #include "save.h"
 #include <heap.h>
 #include <file.h>
 #include <string.h>
 
+/* 4096 Byte Seite minus 4 Byte Kopf. Die Kennung landet als
+ * userId in jedem VM-Block, damit IndexChain fremde Bloecke
+ * erkennt. 0x50/0x5a sind ASCII P und Z; ob das so gemeint war,
+ * ist nirgends dokumentiert. */
 #define SAVE_DATA_BYTES 4092
 #define SAVE_BLOCK_ID 0x505a
 
+/* Eine Seite, wie sie in der Datei liegt. Reihenfolge und
+ * Groesse sind das Dateiformat und duerfen sich nicht aendern,
+ * sonst sind alte Spielstaende nicht mehr lesbar. */
 typedef struct {
     VMBlockHandle next;
     word used;
     byte data[SAVE_DATA_BYTES];
 } SaveBlock;
 
+/* Indexeintrag: gepruefte Landkarte der Kette. Gelesen und
+ * freigegeben wird nur ueber den Index, nie ueber next. */
 typedef struct {
     VMBlockHandle block;
     word used;
 } SavePage;
 
+/* Gut 1 KB gross, gehoert in den Heap statt auf den Stapel. */
 typedef struct {
     word count;
     SavePage page[PUZZLE_SAVE_MAX_PAGES];
 } SaveIndex;
 
+/* Zustand eines Schreib-/Lesevorgangs, Kontext der Rueckrufe.
+ * result ist der Fehlerkanal (SaveWrite darf nichts
+ * zurueckgeben). page/offset: Leseposition, remaining: Rest. */
 typedef struct {
     VMFileHandle file;
     SaveIndex *indexP;
@@ -31,8 +62,14 @@ typedef struct {
     PuzzleSaveResult result;
 } SaveStream;
 
+/* Wache zur Uebersetzungszeit: Ist SaveBlock nicht genau 4096
+ * Byte gross, wird die Feldgroesse negativ und der Bau bricht
+ * ab, statt ein kaputtes Format zu erzeugen. */
 typedef char SaveBlockLayoutCheck[(sizeof(SaveBlock) == 4096) ? 1 : -1];
 
+/* Index im Heap, gleich gesperrt zurueck; ReleaseIndex loest.
+ * HF_SWAPABLE: auslagerbar, solange nicht gesperrt.
+ * Nullinitialisiert (count ab 0). 0 heisst kein Speicher. */
 static MemHandle NewIndex(SaveIndex **indexPP)
 {
     MemHandle indexH;
@@ -56,6 +93,13 @@ static void ReleaseIndex(MemHandle indexH)
     }
 }
 
+/* Kette ablaufen, pruefen, Index fuellen; erst bei OK wird
+ * gelesen oder freigegeben. Geprueft: Hoechstzahl, kein Block
+ * zweimal (sonst Kreis ohne Ende), Groesse genau eine Seite,
+ * userId unsere Kennung oder 0 (warum, steht nirgends; wohl
+ * Altbestaende), used 1..4092, ausser zuletzt genau 4092.
+ * Sperrfehler ist Lese-, Rest Formatfehler. Nur next/used
+ * kopieren, sofort entsperren: nie zwei Seiten gesperrt. */
 static PuzzleSaveResult IndexChain(VMFileHandle file, VMBlockHandle block,
                                    SaveIndex *indexP)
 {
@@ -93,6 +137,10 @@ static PuzzleSaveResult IndexChain(VMFileHandle file, VMBlockHandle block,
     return PUZZLE_SAVE_OK;
 }
 
+/* Seiten nur ueber den geprueften Index freigeben, damit eine
+ * beschaedigte Kette keine fremden Bloecke mitreisst. Auch die
+ * halb aufgebaute neue Kette wird so aufgeraeumt: AppendPage
+ * traegt jede Seite sofort ein, auch die Abbruch-Seite. */
 static void FreePages(VMFileHandle file, const SaveIndex *indexP)
 {
     word i;
@@ -102,6 +150,11 @@ static void FreePages(VMFileHandle file, const SaveIndex *indexP)
         VMFree(file, indexP->page[i].block);
 }
 
+/* Leere Seite ans Kettenende haengen: erst anlegen und in den
+ * Index eintragen (damit FreePages sie im Fehlerfall findet),
+ * dann nullen, dann die Vorgaengerseite auf sie zeigen lassen.
+ * Die erste Seite hat keinen Vorgaenger; auf sie zeigt spaeter
+ * der Map-Block, aber erst nach erfolgreichem Speichern. */
 static bool AppendPage(SaveStream *streamP)
 {
     VMBlockHandle block;
@@ -145,6 +198,11 @@ static bool AppendPage(SaveStream *streamP)
     return true;
 }
 
+/* Schreib-Rueckruf: Engine-Stuecke beliebiger Laenge werden
+ * seitenweise verpackt, bei voller Seite kommt eine neue dazu.
+ * used steht im Index und im Seitenkopf (Datei), VMDirty meldet
+ * die Aenderung. Nach dem ersten Fehler schreibt die Engine ins
+ * Leere, die halbe Kette wird verworfen. */
 static void SaveWrite(void *ctxP, const void *dataP, int len)
 {
     SaveStream *streamP;
@@ -186,6 +244,10 @@ static void SaveWrite(void *ctxP, const void *dataP, int len)
     }
 }
 
+/* Lese-Rueckruf: Mehr als remaining wird sofort abgewiesen.
+ * Seitenkopf noch einmal gegen den Index pruefen (used,
+ * Nachfolger), falls sich seit IndexChain etwas geaendert
+ * haette. false heisst: Strom zu Ende oder kaputt. */
 static bool SaveRead(void *ctxP, void *dataP, int len)
 {
     SaveStream *streamP;
@@ -238,6 +300,11 @@ static bool SaveRead(void *ctxP, void *dataP, int len)
     return true;
 }
 
+/* Speichern (Einstieg aus puzzle.goc): vorhandene Kette erst
+ * indizieren und pruefen (beschaedigt heisst Abbruch, bevor
+ * etwas angefasst wird), neuen Strom in eine frische Kette
+ * daneben schreiben, erst bei Erfolg Map-Block umhaengen und
+ * alte Kette freigeben. Leerer Strom gilt als Fehler. */
 PuzzleSaveResult _pascal PuzzleSaveGame(VMFileHandle file, midend *me)
 {
     SaveIndex *oldP, *newP;
@@ -285,6 +352,10 @@ PuzzleSaveResult _pascal PuzzleSaveGame(VMFileHandle file, midend *me)
     return result;
 }
 
+/* Laden: ohne Map-Block nichts zu laden. Kette pruefen,
+ * Gesamtlaenge aufsummieren, Strom der Engine uebergeben. Ihr
+ * Fehlertext geht ueber engineErrorP hinaus; unser Ergebnis
+ * wird Formatfehler, falls der Strom fehlerfrei lief. */
 PuzzleSaveResult _pascal PuzzleLoadGame(VMFileHandle file, midend *me,
                                        const char **engineErrorP)
 {
@@ -322,6 +393,9 @@ PuzzleSaveResult _pascal PuzzleLoadGame(VMFileHandle file, midend *me,
     return result;
 }
 
+/* Ergebnis als GEOS-Dateifehler fuer die Dokumentklasse. Die
+ * 1-MB-Grenze zaehlt dort als Speichermangel, die Meldung unten
+ * nennt dem Benutzer trotzdem den genaueren Grund. */
 word _pascal PuzzleSaveFileError(PuzzleSaveResult result)
 {
     if (result == PUZZLE_SAVE_MEMORY || result == PUZZLE_SAVE_LIMIT)
@@ -333,6 +407,8 @@ word _pascal PuzzleSaveFileError(PuzzleSaveResult result)
     return 0;
 }
 
+/* Benutzertext, wenn die Engine keinen eigenen Fehlertext hat.
+ * Formatfehler ist der Auffangfall am Ende. */
 const char *_pascal PuzzleSaveMessage(PuzzleSaveResult result)
 {
     if (result == PUZZLE_SAVE_MEMORY)

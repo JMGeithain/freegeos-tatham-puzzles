@@ -1,4 +1,22 @@
 /* Native shared front end for Simon Tatham's Portable Puzzle Collection. */
+/*
+ * Lesehilfe: Diese eine Datei ist die gemeinsame Oberflaeche
+ * aller Spiele. Jedes Spiel wird als eigenes Programm gebaut;
+ * was sich je Spiel unterscheidet (Name, Symbol, Hilfetext,
+ * Groessengrenzen, die Engine selbst als thegame), kommt aus
+ * den vom Bauskript erzeugten Dateien gamecfg.h, gametext.goh
+ * und gameicon.goh. Die Spielregeln stehen nicht hier, sondern
+ * in der Engine (midend, upstream); hier wird nur uebersetzt:
+ * GEOS-Nachrichten und Objekte auf der einen Seite, Aufrufe
+ * der Engine (midend_*) und Rueckrufe der Engine
+ * (frontend_*, activate_timer und Verwandte) auf der anderen.
+ * Ablauf: Dokument oeffnen oder neu anlegen -> Engine starten
+ * (StartEngine) -> Spielfeld einpassen (FitPuzzle) -> Maus,
+ * Tasten und Timer an die Engine geben (Key, MSG_PZ_TICK) ->
+ * beim Speichern den Spielstand als Byte-Strom in die
+ * VM-Dokumentdatei schreiben (save.c). Gezeichnet wird in
+ * draw.c; diese Datei besitzt Fenster, Menues und Dialoge.
+ */
 @include <stdapp.goh>
 @include <Objects/gDListC.goh>
 #include <timer.h>
@@ -9,12 +27,25 @@
 #include <thread.h>
 #include <Ansi/string.h>
 #include <Ansi/stdio.h>
+/* puzzles.h ist die Schnittstelle zur Engine (midend, thegame,
+ * config_item, preset_menu); draw.h/save.h/errors.h sind die
+ * eigenen GEOS-Teile Zeichnen, Speichern und Fehlerweg. */
 #include "puzzles.h"
 #include "draw.h"
 #include "save.h"
 #include "errors.h"
 @include "gamecfg.h"
 
+/* Eigene Klassen, weil an mehreren Stellen Verhalten
+ * ueberschrieben wird: Der Prozess empfaengt alle eigenen
+ * Nachrichten und die Dokument-Rueckrufe, die Anwendung
+ * faengt Beenden und Hilfe ab, das Hauptfenster die Hilfe,
+ * Dialoge die ESC-Taste und die Dokumentgruppe das
+ * abgebrochene "Speichern unter" beim Ersetzen eines Spiels.
+ * MSG_PZ_* sind die eigenen Nachrichten dieser Oberflaeche;
+ * Knoepfe und Menuepunkte senden sie an den Prozess, statt
+ * selbst Logik zu enthalten. MSG_PZ_KEY ist deklariert, hat
+ * in dieser Datei aber keinen Empfaenger. */
 @class PuzzleProcessClass, GenProcessClass;
 @message void MSG_PZ_RESTART();
 @message void MSG_PZ_UNDO();
@@ -39,6 +70,10 @@
 @message void MSG_PZ_FINISH_NEW(optr closedDocument);
 @message void MSG_PZ_CANCEL_NEW();
 @message void MSG_PZ_CHECK_REPLACE(word timer = bp);
+/* Die folgenden Nachrichten kommen von dynamischen Listen
+ * (GenDynamicList): GEOS uebergibt Auswahl und Zeilennummer
+ * in Registern (cx/bp/dl beziehungsweise cx:dx fuer die Liste
+ * selbst), darum stehen die Register hier ausdruecklich. */
 @message void MSG_PZ_TYPE_APPLY(word selection = cx, word numSelections = bp,
     GenItemGroupStateFlags flags = dl);
 @message void MSG_PZ_TYPE_QUERY(optr list = cx:dx, word item = bp);
@@ -47,6 +82,9 @@
     GenItemGroupStateFlags flags = dl);
 @message void MSG_PZ_CHOICE_QUERY(optr list = cx:dx, word item = bp);
 @endc
+/* neverSaved: Der Prozess selbst wird nicht in der
+ * Dokumentdatei gespeichert; gespeichert wird nur der
+ * Spielstand der Engine. */
 @classdecl PuzzleProcessClass, neverSaved;
 
 @class PuzzleApplicationClass, GenApplicationClass;
@@ -63,6 +101,20 @@
 @endc
 @classdecl PuzzleDocumentGroupClass;
 
+/* Zustand der Oberflaeche. Es gibt genau ein Exemplar (fe),
+ * weil immer nur ein Dokument offen ist (siehe
+ * GDCF_SINGLE_DOCUMENT unten). me ist die Engine, draw ihr
+ * Zeichenzustand (draw.h), window/width/height die aktuelle
+ * Spielflaeche, timerH/timerID der Animations-Timer und
+ * lastTick sein letzter Zeitstempel fuer die verstrichene
+ * Zeit. Alle weiteren Variablen darunter sind ebenso
+ * Einzelstuecke dieses einen Spiels: aktuelles Dokument und
+ * seine Datei, der gerade offene Einstellungsdialog (config),
+ * die flach ausgebreitete Vorgabenliste, ein grosser
+ * Textpuffer fuer Dialogfelder und Einstellungen sowie der
+ * Zustand des asynchronen Neu/Oeffnen-Ablaufs (pending*,
+ * new*). engineReady sagt, ob ein Spiel wirklich laeuft;
+ * ohne Dokument bleiben Menues und Knoepfe abgeschaltet. */
 struct frontend {
     midend *me;
     PuzzleDraw draw;
@@ -78,8 +130,15 @@ static FileHandle currentFile;
 static config_item *config;
 static int configKind, configIndex, configCount, idKind;
 static struct preset_menu *pzPresets;
+/* Vorgabenliste: hoechstens 160 Eintraege. Woher die Zahl
+ * kommt, ist nicht dokumentiert; AddPresets hoert dort
+ * einfach auf, statt zu ueberlaufen. */
 static int presetIDs[160], presetCount;
 static char *presetNames[160];
+/* 4096 Zeichen plus Schlussnull, passend zur
+ * Hoechstlaenge der Textfelder in den Dialogen. Derselbe
+ * Puffer traegt auch die Einstellungen (LoadPrefs/SavePrefs);
+ * beides laeuft nie gleichzeitig. */
 static char editBuffer[4097];
 static word dragButton;
 static Boolean engineReady;
@@ -92,11 +151,21 @@ static optr newClosingDoc;
 static TimerHandle newTimerH;
 static word newTimerID;
 static Boolean updateActive;
+/* Merker fuer RefreshControls: Nur was sich geaendert hat,
+ * wird an die Oberflaeche gemeldet, damit nicht jeder
+ * Zeichenlauf Menues und Statuszeile neu setzt. */
 static Boolean controlsKnown, lastUndo, lastRedo;
 static char lastStatus[256];
 static void _pascal LoadPrefs(void);
 static void _pascal SavePrefs(void);
 
+/* Anwendungsobjekt: Symbole und Textname je Spiel aus
+ * gameicon.goh/gametext.goh, dazu die GCN-Listen, ueber die
+ * GEOS Fenster, aktives Dokument, Programmstart und
+ * Ladeoptionen an Hauptfenster beziehungsweise
+ * Dokumentsteuerung meldet. Die INI-Kategorie ist je Spiel
+ * verschieden (PUZZLE_CATEGORY), damit sich Einstellungen
+ * der Spiele nicht vermischen. */
 @start AppResource;
 @object PuzzleApplicationClass PuzzleApp = {
     GI_visMoniker = list { @PuzzleLargeIcon, @PuzzleSmallIcon,
@@ -121,12 +190,26 @@ static void _pascal SavePrefs(void);
     GI_comp = @FileMenu, @EditMenu, @TypeMenu, @ViewMenu, @HelpMenu, @Body, @HiddenDialogs;
     HINT_SIZE_WINDOW_AS_DESIRED;
 }
+/* Datei-Menue: Die Dokumentsteuerung bringt Neu/Oeffnen/
+ * Speichern selbst mit; daneben stehen Neustart, Spiel-ID,
+ * Zufalls-Seed, Info und Beenden. Die Eintraege mit
+ * GS_ENABLED aus sind erst mit offenem Spiel bedienbar;
+ * welche Objekte die Dokumentsteuerung mit dem Dokument
+ * ein- und ausschaltet, steht in PuzzleUIEnableList. */
 @object GenInteractionClass FileMenu = {
     GI_visMoniker = 'F', "File";
     GII_visibility = GIV_POPUP;
     ATTR_GEN_INTERACTION_GROUP_TYPE = (GIGT_FILE_MENU);
     GI_comp = @PuzzleDocuments, @Restart, @GameID, @RandomSeed, @About, @ExitGroup;
 }
+/* Dokumentsteuerung: Ein Spiel ist ein GEOS-Dokument mit
+ * eigenem Token (PUZZLE_TOKEN, je Spiel verschieden, damit
+ * ein Doppelklick das richtige Programm startet). Nur ein
+ * Dokument gleichzeitig; der Dateiname steht im
+ * Fenstertitel. Verboten ist alles, was fuer einen
+ * Spielstand keinen Sinn ergibt (Sicherungskopie, Kopieren,
+ * Export, Umbenennen, Notizen, Typ, Passwort, Vorlage,
+ * leeres Dokument, Standarddokument). */
 @object GenDocumentControlClass PuzzleDocuments = {
     GDCI_documentToken = { PUZZLE_TOKEN, 0 };
     GDCI_noNameText = "No Game";
@@ -164,12 +247,19 @@ static void _pascal SavePrefs(void);
 @object GenInteractionClass ExitGroup = {
     GI_comp = @Exit;
 }
+/* Beenden laeuft ueber den Interaction-Command IC_EXIT,
+ * damit GEOS vorher das Dokument ordentlich schliesst und
+ * gegebenenfalls nach Speichern fragt. */
 @object GenTriggerClass Exit = {
     GI_visMoniker = 'x', "Exit";
     GI_kbdAccelerator = @specificUI F3;
     ATTR_GEN_TRIGGER_INTERACTION_COMMAND = {IC_EXIT};
     HINT_SEEK_REPLY_BAR;
 }
+/* Bearbeiten: Rueckgaengig/Wiederholen mit Strg+Z/Strg+Y
+ * (Tastatur-Suchpfad siehe PuzzlePrimary oben) und Loesen.
+ * Menuepunkte und Werkzeugleisten-Knoepfe senden dieselben
+ * Nachrichten an den Prozess. */
 @object GenInteractionClass EditMenu = {
     GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GI_states = @default & ~GS_ENABLED;
@@ -193,6 +283,10 @@ static void _pascal SavePrefs(void);
     GI_visMoniker = 'S', "Solve";
     GTI_destination = process; GTI_actionMsg = MSG_PZ_SOLVE;
 }
+/* Typ: Vorgabenliste, benutzerdefinierte Groesse und
+ * Einstellungen. Alle drei oeffnen Dialoge weiter unten;
+ * Vorgaben und Benutzerdefiniert ersetzen das Spiel erst
+ * nach der Groessenwache (ParamsAcceptable). */
 @object GenInteractionClass TypeMenu = {
     GI_states = @default & ~GS_ENABLED;
     GI_visMoniker = 'T', "Type"; GII_visibility = GIV_POPUP;
@@ -223,6 +317,10 @@ static void _pascal SavePrefs(void);
     GI_visMoniker = 'F', "Full Screen (F11)";
     GTI_destination = process; GTI_actionMsg = MSG_PZ_FULLSCREEN;
 }
+/* Hilfe: In diesem Stand ein eigenes Fenster mit dem
+ * Hilfetext des Spiels (PUZZLE_HELP aus gamecfg.h), kein
+ * GEOS-Hilfesystem. F1 wirkt auch ohne Menue (siehe
+ * MSG_META_KBD_CHAR und die BRING_UP_HELP-Methoden). */
 @object GenInteractionClass HelpMenu = {
     GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GI_visMoniker = 'H', "Help"; GII_visibility = GIV_POPUP;
@@ -233,11 +331,18 @@ static void _pascal SavePrefs(void);
     GI_visMoniker = 'H', "How to Play..."; GI_kbdAccelerator = @specificUI F1;
     GTI_destination = process; GTI_actionMsg = MSG_PZ_HELP;
 }
+/* Fensterinhalt unter den Menues: Werkzeugleiste,
+ * Spielflaeche und Statuszeile uebereinander. Die Flaeche
+ * dehnt sich mit dem Fenster; das Spielfeld wird darin
+ * zentriert eingepasst statt gerollt. */
 @object GenInteractionClass Body = {
     GI_comp = @Toolbar, @PuzzleView, @Status;
     HINT_ORIENT_CHILDREN_VERTICALLY;
     HINT_EXPAND_WIDTH_TO_FIT_PARENT; HINT_EXPAND_HEIGHT_TO_FIT_PARENT;
 }
+/* Werkzeugleiste: "Neu" geht immer, die Spielknoepfe
+ * erst mit offenem Dokument (GameButtons startet
+ * abgeschaltet und steht in der Enable-Liste). */
 @object GenInteractionClass Toolbar = {
     GI_comp = @NewButton, @GameButtons;
     HINT_ORIENT_CHILDREN_HORIZONTALLY;
@@ -264,6 +369,14 @@ static void _pascal SavePrefs(void);
 @object GenTriggerClass SolveButton = {
     GI_visMoniker = "Solve"; GTI_destination = process; GTI_actionMsg = MSG_PZ_SOLVE;
 }
+/* Spielflaeche: Der Prozess ist ihr Inhalt (GVI_content),
+ * er empfaengt darum Expose-, Maus- und Tastennachrichten
+ * mit Fensterkoordinaten. Alle Tasten werden gemeldet, weil
+ * Spiele Buchstaben und Pfeile selbst auswerten. Keine
+ * Rollbalken-Attribute: FitPuzzle skaliert das Feld auf die
+ * Fensterflaeche. Anfangs- und Dokumentgroesse (400x280
+ * beziehungsweise 400x300) sind undokumentierte
+ * Erfahrungswerte. */
 @object GenViewClass PuzzleView = {
     GI_states = @default & ~GS_ENABLED;
     GVI_content = process;
@@ -274,12 +387,17 @@ static void _pascal SavePrefs(void);
     HINT_EXPAND_WIDTH_TO_FIT_PARENT; HINT_EXPAND_HEIGHT_TO_FIT_PARENT;
     HINT_INITIAL_SIZE = {400, 280, 0};
 }
+/* Statuszeile: Die Engine meldet ihren Text ueber
+ * draw.status, RefreshControls uebernimmt Aenderungen. */
 @object GenGlyphClass Status = {
     GI_visMoniker = "Choose New to start a puzzle.";
     HINT_EXPAND_WIDTH_TO_FIT_PARENT;
 }
 @end Interface;
 
+/* Dokumentgruppe: Protokoll 1.0, Ausgabe an den Prozess
+ * (er empfaengt die MSG_META_DOC_OUTPUT_*-Rueckrufe weiter
+ * unten), Steuerung ist PuzzleDocuments im Datei-Menue. */
 @start DocumentUI;
 @object PuzzleDocumentGroupClass PuzzleDocumentGroup = {
     GDGI_untitledName = "Unsaved Game";
@@ -289,6 +407,11 @@ static void _pascal SavePrefs(void);
 }
 @end DocumentUI;
 
+/* Dialoge haengen unsichtbar unter HiddenDialogs und
+ * werden per Nachricht geoeffnet; keiner ist vom Benutzer
+ * direkt startbar. Vorgaben, Einstellungen und Spiel-ID
+ * sind modal, Hilfe und Info sind Benachrichtigungen mit
+ * nur lesbarem, rollbarem Text. */
 @start Dialogs;
 @object GenInteractionClass HiddenDialogs = {
     GI_comp = @TypeDialog, @ConfigDialog, @IDDialog, @HelpDialog, @AboutDialog;
@@ -296,6 +419,11 @@ static void _pascal SavePrefs(void);
     GII_visibility = GIV_DIALOG;
     GII_attrs = @default | GIA_NOT_USER_INITIATABLE;
 }
+/* Vorgaben-Dialog: eine dynamische Liste. GEOS fragt
+ * jeden sichtbaren Eintrag per MSG_PZ_TYPE_QUERY ab, statt
+ * alle Texte zu speichern; Anwenden meldet die Auswahl per
+ * MSG_PZ_TYPE_APPLY. Dasselbe Muster nutzen die Listen im
+ * Einstellungsdialog. */
 @object PuzzleDialogClass TypeDialog = {
     GI_visMoniker = "Puzzle type"; GII_visibility = GIV_DIALOG; GII_type = GIT_PROPERTIES;
     GI_comp = @TypeList;
@@ -308,6 +436,12 @@ static void _pascal SavePrefs(void);
     HINT_ITEM_GROUP_SCROLLABLE;
     HINT_INITIAL_SIZE = {240, 150, 0};
 }
+/* Einstellungsdialog fuer "Benutzerdefiniert" und
+ * "Einstellungen": links die Liste der Eintraege, daneben
+ * je nach Typ ein Textfeld (Zahl/Text) oder eine
+ * Auswahl-Liste (Ja/Nein beziehungsweise Auswahlwerte).
+ * Es wird immer nur ein Eintrag gezeigt; beim Wechsel
+ * schreibt SaveConfigField ihn zurueck. */
 @object PuzzleDialogClass ConfigDialog = {
     GI_visMoniker = "Custom puzzle"; GII_visibility = GIV_DIALOG;
     GII_type = GIT_COMMAND;
@@ -338,6 +472,10 @@ static void _pascal SavePrefs(void);
     GI_visMoniker = "Cancel"; GTI_destination = process; GTI_actionMsg = MSG_PZ_CFG_CANCEL;
     ATTR_GEN_TRIGGER_INTERACTION_COMMAND = {IC_DISMISS};
 }
+/* Spiel-ID- beziehungsweise Seed-Dialog: ein Textfeld,
+ * vorbelegt mit der aktuellen ID. "Play" prueft die
+ * Eingabe erst an einer Wegwerf-Engine, bevor das laufende
+ * Spiel ersetzt wird. */
 @object PuzzleDialogClass IDDialog = {
     GI_visMoniker = "Game ID"; GII_visibility = GIV_DIALOG; GII_type = GIT_COMMAND;
     HINT_INTERACTION_MODAL;
@@ -355,6 +493,9 @@ static void _pascal SavePrefs(void);
     GI_visMoniker = "Cancel";
     ATTR_GEN_TRIGGER_INTERACTION_COMMAND = {IC_DISMISS};
 }
+/* Hilfefenster: Text wird beim Oeffnen eingesetzt und
+ * an den Anfang gerollt; vergroesserbar, damit lange
+ * Anleitungen lesbar bleiben. */
 @object PuzzleDialogClass HelpDialog = {
     GI_visMoniker = "How to Play";
     GII_visibility = GIV_DIALOG; GII_type = GIT_NOTIFICATION;
@@ -370,6 +511,8 @@ static void _pascal SavePrefs(void);
     HINT_EXPAND_WIDTH_TO_FIT_PARENT;
     HINT_EXPAND_HEIGHT_TO_FIT_PARENT;
 }
+/* Infobox: Text wird beim Oeffnen eingesetzt
+ * (MSG_PZ_ABOUT), nur lesbar und rollbar. */
 @object PuzzleDialogClass AboutDialog = {
     GI_visMoniker = "About";
     GII_visibility = GIV_DIALOG; GII_type = GIT_NOTIFICATION;
@@ -385,6 +528,9 @@ static void _pascal SavePrefs(void);
 }
 @end Dialogs;
 
+/* Einfache Meldung an den Benutzer, ohne Rueckgabewert:
+ * fuer Ablehnungen der Groessenwache und Fehlertexte der
+ * Engine. Sie veraendert keinen Spielzustand. */
 static void _pascal Notice(const char *message)
 {
     UserStandardDialog((char *)0, (char *)0, (char *)0, (char *)0,
@@ -413,6 +559,11 @@ static void _pascal Notice(const char *message)
  * gesetzt, Host-Messung der Presets plus Reserve); ohne
  * Angabe gelten die sicheren Vorgabewerte hier.
  * ------------------------------------------------------------------ */
+/* Vorgabewerte der Groessenwache, falls gamecfg.h fuer
+ * dieses Spiel keine gemessenen Grenzen setzt: hoechstens
+ * 1600 Zellen und 64 je Seite. Die Herkunft der beiden
+ * Zahlen ist hier nicht dokumentiert; die Begruendung der
+ * Wache selbst steht im Block darueber. */
 #ifndef PUZZLE_MAX_CELLS
 #define PUZZLE_MAX_CELLS 1600
 #endif
@@ -531,6 +682,9 @@ static void _pascal ToggleFullscreen(void)
     @callsuper();
 }
 
+/* Dokument als geaendert markieren, damit GEOS beim
+ * Schliessen nach Speichern fragt. Aufgerufen nur, wenn
+ * ein Zug wirklich etwas veraendert hat. */
 static void _pascal MarkChanged(void)
 {
     if (currentDoc) {
@@ -538,6 +692,12 @@ static void _pascal MarkChanged(void)
     }
 }
 
+/* Menues, Knoepfe und Statuszeile an den Enginezustand
+ * angleichen: Loesen nur, wenn das Spiel einen Loeser hat,
+ * Benutzerdefiniert nur, wenn es konfigurierbar ist (beides
+ * einmalig, controlsKnown), Rueckgaengig/Wiederholen und
+ * Statustext nur bei Aenderung. Laeuft nach jedem Zug,
+ * Timerlauf und Neuzeichnen. */
 static void _pascal RefreshControls(void)
 {
     Boolean canUndo, canRedo;
@@ -579,6 +739,11 @@ static void _pascal RefreshControls(void)
     controlsKnown = TRUE; lastUndo = canUndo; lastRedo = canRedo;
 }
 
+/* Spielfeld zeichnen. Der Grafikzustand (GState) wird je
+ * Lauf neu erzeugt und danach zerstoert; draw.gs ist nur
+ * waehrend des Laufs gueltig. force loescht zuerst die
+ * ganze Flaeche hellgrau und laesst die Engine alles neu
+ * zeichnen, sonst zeichnet sie nur ihre Aenderungen. */
 static void _pascal Repaint(Boolean force)
 {
     if (!fe.me || !engineReady || !fe.window) return;
@@ -596,6 +761,14 @@ static void _pascal Repaint(Boolean force)
     RefreshControls();
 }
 
+/* Spielfeld in die Fensterflaeche einpassen: 8 Pixel
+ * Rand insgesamt abziehen (Herkunft undokumentiert), die
+ * Engine waehlt die Kachelgroesse (midend_size, Faktor
+ * 1.0), das Ergebnis wird zentriert (ox/oy). Danach die
+ * Farbpalette der Engine neu holen und fuer draw.c
+ * vorbereiten, dann vollstaendig neu zeichnen. Laeuft bei
+ * jedem Fensteroeffnen und jeder Groessenaenderung, also
+ * auch beim Vollbild-Umschalten. */
 static void _pascal FitPuzzle(void)
 {
     int w, h;
@@ -612,10 +785,21 @@ static void _pascal FitPuzzle(void)
     Repaint(TRUE);
 }
 
+/* Rueckrufe der Engine an die Oberflaeche (Namen und
+ * Signaturen gibt upstream vor, darum ohne _pascal und mit
+ * englischen Namen). Vorgabefarbe ist ein neutrales Grau
+ * (0.75 je Kanal); woher der Wert stammt, ist nicht
+ * dokumentiert. */
 void frontend_default_colour(frontend *unused, float *out)
 {
     out[0] = out[1] = out[2] = 0.75F;
 }
+/* Animationstimer starten, falls er nicht schon laeuft:
+ * Die Engine ruft das, wenn sie Zeitlaeufe braucht (zum
+ * Beispiel fallende Steine). Start und Abstand sind je
+ * 2 Ticks; MSG_PZ_TICK rechnet mit 60 Ticks je Sekunde.
+ * Der erste Zeitstempel wird hier gesetzt, damit der erste
+ * Lauf keine lange Pause meldet. */
 void activate_timer(frontend *f)
 {
     if (!f->timerH) {
@@ -625,11 +809,18 @@ void activate_timer(frontend *f)
             ConstructOptr(GeodeGetProcessHandle(), 0), 2, MSG_PZ_TICK, 2, &f->timerID);
     }
 }
+/* Timer anhalten und vergessen; mehrfaches Anhalten ist
+ * harmlos, weil timerH danach 0 ist. */
 void deactivate_timer(frontend *f)
 {
     if (f->timerH) TimerStop(f->timerH, f->timerID);
     f->timerH = 0;
 }
+/* Zufalls-Seed fuer ein neues Spiel: Timerstand plus ein
+ * laufender Zaehler, damit zwei schnelle Starts nicht
+ * dieselbe Zahl bekommen. Kein kryptografischer Zufall,
+ * nur Spielmischung; der Speicher gehoert danach der
+ * Engine. */
 void get_random_seed(void **seed, int *size)
 {
     static dword counter;
@@ -639,6 +830,14 @@ void get_random_seed(void **seed, int *size)
     *seed = p; *size = sizeof(dword) * 2;
 }
 
+/* Engine frisch aufsetzen: Timer aus, alte Engine und
+ * Palette freigeben, Vorgaben und Steuerungs-Merker
+ * zuruecksetzen, neue Engine mit dieser Oberflaeche und
+ * der Zeichen-API aus draw.c erzeugen und die
+ * Einstellungen des Spiels laden. engineReady bleibt
+ * falsch, bis ein Spielstand geladen oder ein neues Spiel
+ * erzeugt ist; so greift kein Zug auf eine halbe Engine
+ * zu. */
 static void _pascal StartEngine(void)
 {
     deactivate_timer(&fe);
@@ -653,6 +852,12 @@ static void _pascal StartEngine(void)
     LoadPrefs();
 }
 
+/* Eine Eingabe an die Engine geben: Mausposition um die
+ * Zentrierung (ox/oy) korrigiert, Taste als button-Wert
+ * (LEFT_BUTTON, CURSOR_UP, UI_UNDO, Zeichen und so weiter).
+ * Waehrend des Aufrufs darf die Engine zeichnen, darum
+ * steht ein frischer GState bereit. Nur ein wirksamer Zug
+ * (PKR_SOME_EFFECT) markiert das Dokument als geaendert. */
 static void _pascal Key(int x, int y, int button)
 {
     int effect;
@@ -665,6 +870,13 @@ static void _pascal Key(int x, int y, int button)
     RefreshControls();
 }
 
+/* Ziehen abbrechen, wenn das Fenster zugeht oder die
+ * Mausexklusivitaet verloren geht: Der Engine wird ein
+ * Loslassen weit ausserhalb des Feldes gemeldet (-8192,
+ * undokumentierter Fernwert), damit sie keinen Zug aus
+ * der abgebrochenen Bewegung macht. Der laufende
+ * GState-Zeiger wird dabei gerettet, weil dieser Aufruf
+ * mitten in einem Zeichenlauf ankommen kann. */
 static void _pascal CancelDrag(void)
 {
     word button;
@@ -680,6 +892,10 @@ static void _pascal CancelDrag(void)
     @send PuzzleView::MSG_GEN_VIEW_REDRAW_CONTENT();
 }
 
+/* Fenster der Spielflaeche geoeffnet oder vergroessert:
+ * neue Masse merken und das Feld neu einpassen. Geschlossen
+ * oder Exklusivitaet verloren: Fenster vergessen und ein
+ * laufendes Ziehen abbrechen. */
 @method PuzzleProcessClass, MSG_META_CONTENT_VIEW_WIN_OPENED
 {
     fe.window = viewWindow; fe.width = viewWidth; fe.height = viewHeight;
@@ -699,6 +915,11 @@ static void _pascal CancelDrag(void)
 {
     if (viewWindow == fe.window) CancelDrag();
 }
+/* Neuzeichnen nach Verdeckung: innerhalb von
+ * GrBeginUpdate/GrEndUpdate die ganze Flaeche hellgrau
+ * fuellen und die Engine vollstaendig zeichnen lassen.
+ * updateActive merkt sich den offenen Update-Lauf, damit
+ * der Fehlerweg (PuzzleFatalPrepare) ihn schliessen kann. */
 @method PuzzleProcessClass, MSG_META_EXPOSED
 {
     GStateHandle gs;
@@ -711,6 +932,9 @@ static void _pascal CancelDrag(void)
     }
     GrEndUpdate(gs); updateActive = FALSE; GrDestroyState(gs); RefreshControls();
 }
+/* Timerlauf: verstrichene Zeit seit dem letzten Lauf in
+ * Sekunden (60 Ticks je Sekunde) an die Engine geben; sie
+ * bewegt Animationen und zeichnet dabei selbst. */
 @method PuzzleProcessClass, MSG_PZ_TICK
 {
     dword now;
@@ -723,6 +947,12 @@ static void _pascal CancelDrag(void)
     GrDestroyState(fe.draw.gs); fe.draw.gs = 0;
     RefreshControls();
 }
+/* Maus: linke Taste ist Auswahl, rechte Taste
+ * (Move/Copy beziehungsweise Features) die zweite
+ * Spielfunktion vieler Spiele. Bewegung zaehlt nur mit
+ * gedrueckter Taste als Ziehen; Loslassen beendet es.
+ * Alles wird als verarbeitet gemeldet, damit GEOS die
+ * Ereignisse nicht weiterreicht. */
 @method PuzzleProcessClass, MSG_META_START_SELECT
 {
     dragButton = LEFT_BUTTON; Key(xPosition, yPosition, LEFT_BUTTON);
@@ -749,6 +979,11 @@ static void _pascal CancelDrag(void)
         dragButton == LEFT_BUTTON ? LEFT_DRAG : RIGHT_DRAG);
     retVal->flags = MRF_PROCESSED;
 }
+/* Neu/Oeffnen-Ablauf abbrechen und alles vergessen, was
+ * dafuer vorgemerkt war: Timer aus, vorgemerkte Parameter
+ * und Spiel-ID freigeben. Das laufende Spiel bleibt
+ * unveraendert; jeder Abbruchweg (Benutzer, Fehler,
+ * Programmende) geht hier durch. */
 static void _pascal CancelNewRequest(void)
 {
     if (newTimerH) TimerStop(newTimerH, newTimerID);
@@ -763,6 +998,9 @@ static void _pascal CancelNewRequest(void)
 {
     CancelNewRequest();
 }
+/* Programmende und abgebrochenes "Speichern unter"
+ * brechen einen laufenden Neu/Oeffnen-Wunsch ab, bevor
+ * die Oberflaeche ihn noch ausfuehrt. */
 @method PuzzleApplicationClass, MSG_META_QUIT
 {
     @send process::MSG_PZ_CANCEL_NEW();
@@ -773,6 +1011,10 @@ static void _pascal CancelNewRequest(void)
     if (newRequested && currentDoc == newClosingDoc) CancelNewRequest();
     @callsuper();
 }
+/* Neues Dokument aus dem Datei-Menue, waehrend schon
+ * eines offen ist: nicht direkt erzeugen, sondern denselben
+ * Weg wie der Neu-Knopf nehmen, damit das alte Dokument
+ * erst ordentlich (mit Speicherfrage) geschlossen wird. */
 @method PuzzleDocumentGroupClass, MSG_GEN_DOCUMENT_GROUP_NEW_DOC
 {
     optr created;
@@ -784,6 +1026,10 @@ static void _pascal CancelNewRequest(void)
     if (!created) CancelNewRequest();
     return created;
 }
+/* Oeffnen erst ueber die Anwendung anstossen und danach
+ * dem Prozess melden: So ist der Oeffnen-Dialog der
+ * Dokumentsteuerung schon unterwegs, wenn der Prozess
+ * seinen Wunsch als erledigt abhakt. */
 @method PuzzleApplicationClass, MSG_PZ_DISPATCH_OPEN
 {
     @call PuzzleDocuments::MSG_GEN_DOCUMENT_CONTROL_INITIATE_OPEN_DOC();
@@ -794,6 +1040,10 @@ static void _pascal CancelNewRequest(void)
     if (newRequested && newOpening && !newClosingDoc && !currentDoc)
         newRequested = newOpening = FALSE;
 }
+/* Den vorgemerkten Wunsch ausfuehren, sobald kein altes
+ * Dokument mehr im Weg ist: Oeffnen-Dialog oder neues
+ * Dokument. Der Schliess-Merker wird vorher geleert, damit
+ * spaetere Meldungen nicht doppelt ausloesen. */
 static void _pascal DispatchDocumentRequest(void)
 {
     Boolean opening;
@@ -804,12 +1054,25 @@ static void _pascal DispatchDocumentRequest(void)
     if (opening) @send PuzzleApp::MSG_PZ_DISPATCH_OPEN();
     else @send PuzzleDocuments::MSG_GEN_DOCUMENT_CONTROL_INITIATE_NEW_DOC();
 }
+/* Wache fuer verzoegertes Schliessen: Wenn "Speichern
+ * unter" noch auf den Benutzer wartet, fragt ein Timer
+ * (10 Ticks) immer wieder nach, ob das Dokument noch
+ * schliesst; MSG_PZ_CHECK_REPLACE entscheidet dann. */
 static void _pascal WatchDelayedClose(void)
 {
     newTimerH = TimerStart(TIMER_EVENT_ONE_SHOT,
         ConstructOptr(GeodeGetProcessHandle(), 0), 10,
         MSG_PZ_CHECK_REPLACE, 0, &newTimerID);
 }
+/* Herz des Neu/Oeffnen-Ablaufs. Ein neues Spiel ersetzt
+ * das alte Dokument, aber GEOS schliesst asynchron: erst
+ * Speicherfrage, vielleicht "Speichern unter", dann
+ * wirklich zu. Darum wird der Wunsch vorgemerkt (new*,
+ * pending*) und erst nach dem Schliessen ausgefuehrt
+ * (MSG_PZ_FINISH_NEW) beziehungsweise abgebrochen.
+ * Ohne vorgemerkte Parameter uebernimmt ein neues Spiel
+ * die Einstellungen des laufenden. Beim Programmende oder
+ * nach einem fatalen Fehler wird nichts mehr angestossen. */
 static void _pascal RequestDocument(Boolean opening)
 {
     word result;
@@ -841,6 +1104,9 @@ static void _pascal RequestDocument(Boolean opening)
 {
     RequestDocument(TRUE);
 }
+/* Timer-Wache: Nur der eigene, noch laufende Timer
+ * zaehlt. Schliesst das alte Dokument nicht mehr (Abbruch),
+ * wird der Wunsch verworfen, sonst weiter gewartet. */
 @method PuzzleProcessClass, MSG_PZ_CHECK_REPLACE
 {
     word attrs;
@@ -851,6 +1117,9 @@ static void _pascal RequestDocument(Boolean opening)
     if (!(attrs & GDA_CLOSING)) CancelNewRequest();
     else WatchDelayedClose();
 }
+/* Altes Dokument ist wirklich geschlossen und kein neues
+ * offen: Jetzt darf der vorgemerkte Wunsch laufen, ausser
+ * das Programm endet gerade. */
 @method PuzzleProcessClass, MSG_PZ_FINISH_NEW
 {
     ApplicationStates state;
@@ -861,6 +1130,15 @@ static void _pascal RequestDocument(Boolean opening)
     }
     DispatchDocumentRequest();
 }
+/* Tastatur auswerten. Steuertasten werden auf die
+ * Cursor-Werte der Engine uebersetzt (Pfeile, Eingabe als
+ * Auswahl, Rueckschritt), F1/F3/F11/ESC bedienen die
+ * Oberflaeche. Strg-Buchstaben kommen als Steuerzeichen
+ * an (14 = N, 15 = O, 19 = S, 17 = Q, 26 = Z, 25 = Y);
+ * Strg+Umschalt+S ist "Speichern unter". Alles andere geht
+ * mit Strg-/Umschalt-Merker an die Engine, Position 0,0,
+ * weil es eine Taste und kein Mausklick ist. Loslassen
+ * (CF_RELEASE) wird ignoriert. */
 @method PuzzleProcessClass, MSG_META_KBD_CHAR
 {
     int key;
@@ -911,6 +1189,9 @@ static void _pascal RequestDocument(Boolean opening)
     Key(0, 0, key);
 }
 
+/* Die Engine darf ein neues Spiel oder das Programmende
+ * wuenschen; ausgefuehrt wird beides ueber Nachrichten,
+ * damit der Dokument-Ablauf oben eingehalten wird. */
 void frontend_request_newgame(frontend *unused)
 {
     @send process::MSG_PZ_NEW();
@@ -919,6 +1200,9 @@ void frontend_request_quit(frontend *unused)
 {
     @send PuzzleApp::MSG_META_QUIT();
 }
+/* Rueckgaengig/Wiederholen sind fuer die Engine nur
+ * besondere Tastenwerte; Neustart setzt das Spiel auf den
+ * Anfang zurueck und markiert es als geaendert. */
 @method PuzzleProcessClass, MSG_PZ_UNDO { Key(0, 0, UI_UNDO); }
 @method PuzzleProcessClass, MSG_PZ_REDO { Key(0, 0, UI_REDO); }
 @method PuzzleProcessClass, MSG_PZ_RESTART
@@ -944,6 +1228,10 @@ void frontend_request_quit(frontend *unused)
     if (error) Notice(error); else MarkChanged();
     Repaint(TRUE);
 }
+/* Infobox fuellen: Spielname, Herkunft (Simon Tatham,
+ * PC/GEOS-Fassung 0.3 von Daniel Nesbitt, diese Fassung
+ * 0.4) und Lizenz stehen fest im Text, nur der Spielname
+ * kommt je Programm aus gamecfg.h. */
 @method PuzzleProcessClass, MSG_PZ_ABOUT
 {
     @call AboutText::MSG_VIS_TEXT_REPLACE_ALL_PTR(
@@ -956,6 +1244,10 @@ void frontend_request_quit(frontend *unused)
         "the puzzle, View for full screen.", 0);
     @send AboutDialog::MSG_GEN_INTERACTION_INITIATE();
 }
+/* Hilfe fuellen und oeffnen; dieselbe Nachricht kommt
+ * vom Menue, von F1 und vom Hilfesystem des GEOS
+ * (BRING_UP_HELP an Anwendung, Hauptfenster und Dialogen),
+ * damit F1 ueberall dasselbe Fenster zeigt. */
 @method PuzzleProcessClass, MSG_PZ_HELP
 {
     @call HelpText::MSG_VIS_TEXT_REPLACE_ALL_PTR(PUZZLE_HELP, 0);
@@ -976,6 +1268,11 @@ void frontend_request_quit(frontend *unused)
     @send process::MSG_PZ_HELP();
 }
 
+/* Vorgabenbaum der Engine flach ausbreiten: Untermenues
+ * werden rekursiv durchlaufen, Blaetter landen mit Kennung
+ * und Titel in den Listen. Die Titel gehoeren der Engine
+ * und werden nur gezeigt, nicht kopiert; bei 160 Eintraegen
+ * ist Schluss (siehe presetIDs). */
 static void _pascal AddPresets(struct preset_menu *menu)
 {
     int i;
@@ -987,6 +1284,10 @@ static void _pascal AddPresets(struct preset_menu *menu)
         }
     }
 }
+/* Vorgaben-Dialog oeffnen: Liste frisch von der Engine
+ * holen, flach ausbreiten, die aktuell gueltige Vorgabe
+ * vorauswaehlen und die Liste als geaendert markieren,
+ * damit auch die Vorauswahl per Anwenden gilt. */
 @method PuzzleProcessClass, MSG_PZ_TYPE
 {
     int i, selected, current;
@@ -1006,6 +1307,10 @@ static void _pascal AddPresets(struct preset_menu *menu)
     if (item < presetCount)
         @call list::MSG_GEN_DYNAMIC_LIST_REPLACE_ITEM_TEXT(item, presetNames[item]);
 }
+/* Gewaehlte Vorgabe uebernehmen: Parameter kopieren
+ * (dup_params), weil die Vorlage der Engine gehoert und
+ * das neue Spiel erst nach dem Schliessen des alten
+ * entsteht; dann denselben Neu-Weg wie der Neu-Knopf. */
 @method PuzzleProcessClass, MSG_PZ_TYPE_APPLY
 {
     game_params *p;
@@ -1022,6 +1327,9 @@ static void _pascal AddPresets(struct preset_menu *menu)
     }
 }
 
+/* Auswahltexte der Engine sind eine Zeichenkette, deren
+ * erstes Zeichen das Trennzeichen ist, zum Beispiel
+ * "|Ja|Nein". Hier werden die Eintraege gezaehlt. */
 static int _pascal ChoiceCount(const char *s)
 {
     int n;
@@ -1030,6 +1338,10 @@ static int _pascal ChoiceCount(const char *s)
     while (*s) if (*s++ == sep) n++;
     return n;
 }
+/* Gezeigten Eintrag in die Konfiguration zurueckschreiben:
+ * Textfeld als neue Zeichenkette (alte freigeben),
+ * Auswahl als Nummer, Ja/Nein als Wahrheitswert. Ohne
+ * Auswahl gilt der erste Eintrag. */
 static void _pascal SaveConfigField(void)
 {
     int selected;
@@ -1046,6 +1358,9 @@ static void _pascal SaveConfigField(void)
         else c->u.choices.selected = selected;
     }
 }
+/* Einen Eintrag zeigen: Textfeld oder Auswahl-Liste
+ * sichtbar schalten, das andere verstecken, Wert
+ * einsetzen beziehungsweise Auswahl vorbelegen. */
 static void _pascal ShowConfigField(int index)
 {
     config_item *c;
@@ -1063,6 +1378,12 @@ static void _pascal ShowConfigField(int index)
             c->type == C_BOOLEAN ? c->u.boolean.bval : c->u.choices.selected, FALSE);
     }
 }
+/* Dialog fuer Benutzerdefiniert (CFG_SETTINGS) oder
+ * Einstellungen (CFG_PREFS) oeffnen: Konfiguration von der
+ * Engine holen, Eintraege bis C_END zaehlen, ersten zeigen.
+ * Eine alte Konfiguration wird vorher freigegeben; ohne
+ * Eintraege gibt es nur eine Meldung statt eines leeren
+ * Dialogs. Der Titel kommt von der Engine. */
 static void _pascal OpenConfig(int kind)
 {
     char *title;
@@ -1084,6 +1405,11 @@ static void _pascal OpenConfig(int kind)
 }
 @method PuzzleProcessClass, MSG_PZ_CUSTOM { OpenConfig(CFG_SETTINGS); }
 @method PuzzleProcessClass, MSG_PZ_PREFS { OpenConfig(CFG_PREFS); }
+/* Listenfragen beantworten: Eintragsnamen beziehungsweise
+ * Auswahltexte. Bei Auswahlwerten wird der gefragte Teil
+ * aus der Trennzeichen-Kette herausgeschnitten (hoechstens
+ * 255 Zeichen in den Puffer); Ja/Nein heisst hier fest
+ * Yes/No. */
 @method PuzzleProcessClass, MSG_PZ_CFG_QUERY
 {
     if (config && item < configCount)
@@ -1111,6 +1437,14 @@ static void _pascal OpenConfig(int kind)
         @call list::MSG_GEN_DYNAMIC_LIST_REPLACE_ITEM_TEXT(item, editBuffer);
     }
 }
+/* Anwenden: erst den gezeigten Eintrag zurueckschreiben.
+ * Benutzerdefiniert wird von der Engine in Parameter
+ * verwandelt, geprueft und durch die Groessenwache
+ * geschickt; dann als vorgemerkte Parameter in den
+ * Neu-Weg. Einstellungen wirken sofort, werden gespeichert
+ * (SavePrefs) und das Feld wird neu eingepasst. In beiden
+ * Faellen schliesst der Dialog und die Konfiguration wird
+ * freigegeben. */
 @method PuzzleProcessClass, MSG_PZ_CFG_APPLY
 {
     const char *error;
@@ -1141,12 +1475,18 @@ static void _pascal OpenConfig(int kind)
     if (configKind == CFG_SETTINGS)
         @send process::MSG_PZ_NEW();
 }
+/* Abbrechen verwirft die Konfiguration, ohne die Engine
+ * oder das laufende Spiel anzufassen. */
 @method PuzzleProcessClass, MSG_PZ_CFG_CANCEL
 {
     @send ConfigDialog::MSG_GEN_GUP_INTERACTION_COMMAND(IC_DISMISS);
     if (config) free_cfg(config);
     config = (config_item *)0;
 }
+/* ID-Dialog oeffnen: mit der Spiel-ID (CFG_DESC) oder
+ * dem Zufalls-Seed (CFG_SEED) vorbelegt. Nicht jedes Spiel
+ * hat einen Seed; dann gibt es eine Meldung statt eines
+ * leeren Feldes. */
 static void _pascal OpenID(int kind)
 {
     char *s;
@@ -1164,6 +1504,13 @@ static void _pascal OpenID(int kind)
 }
 @method PuzzleProcessClass, MSG_PZ_ID { OpenID(CFG_DESC); }
 @method PuzzleProcessClass, MSG_PZ_SEED { OpenID(CFG_SEED); }
+/* Eingegebene ID uebernehmen. Enthaelt sie schon ':'
+ * (Beschreibung) oder '#' (Seed), gilt sie vollstaendig;
+ * sonst wird der aktuelle Parameterteil davor gesetzt.
+ * Geprueft wird an einer Wegwerf-Engine ohne Zeichen-API,
+ * damit eine falsche ID das laufende Spiel nicht zerstoert;
+ * erst die gueltige ID wird vorgemerkt und der Neu-Weg
+ * angestossen. */
 @method PuzzleProcessClass, MSG_PZ_ID_APPLY
 {
     const char *error;
@@ -1209,6 +1556,11 @@ static void _pascal OpenID(int kind)
 }
 
 /* Native document callbacks: the controller owns filenames and save prompts. */
+/* Spielstand aus der Dokumentdatei laden: Engine frisch
+ * starten, Byte-Strom ueber save.c einlesen lassen. Bei
+ * einem Fehler bleibt die Engine unfertig (engineReady
+ * falsch) und die Statuszeile sagt, wie es weitergeht;
+ * die Fehlermeldung kommt von der Engine oder aus save.c. */
 static void _pascal ReadGame(FileHandle file)
 {
     const char *error;
@@ -1223,6 +1575,10 @@ static void _pascal ReadGame(FileHandle file)
     engineReady = TRUE;
     FitPuzzle();
 }
+/* Neues Dokument anlegen: Engine starten, vorgemerkte
+ * Parameter oder Spiel-ID anwenden, Spiel erzeugen und
+ * sofort in die Datei schreiben, damit das Dokument nie
+ * leer ist. Rueckgabe TRUE heisst Fehler fuer GEOS. */
 @method PuzzleProcessClass, MSG_META_DOC_OUTPUT_INITIALIZE_DOCUMENT_FILE
 {
     const char *error;
@@ -1245,6 +1601,9 @@ static void _pascal ReadGame(FileHandle file)
     }
     return saveResult != PUZZLE_SAVE_OK;
 }
+/* Dokument wird sichtbar: Merker setzen, einen
+ * laufenden Neu-Wunsch als erledigt abhaken und den
+ * Spielstand laden. */
 @method PuzzleProcessClass, MSG_META_DOC_OUTPUT_ATTACH_UI_TO_DOCUMENT
 {
     if (PuzzleHasFailed()) return;
@@ -1254,6 +1613,10 @@ static void _pascal ReadGame(FileHandle file)
     newRequested = FALSE; newClosingDoc = (optr)0;
     ReadGame(file);
 }
+/* Speichern, erster Schritt: Spielstand in die
+ * VM-Datei schreiben (save.c), noch nicht physisch auf
+ * den Datentraeger. saveResult merkt sich den Ausgang fuer
+ * die physischen Schritte darunter. */
 @method PuzzleProcessClass, MSG_META_DOC_OUTPUT_WRITE_CACHED_DATA_TO_FILE
 {
     if (PuzzleHasFailed()) return;
@@ -1261,6 +1624,11 @@ static void _pascal ReadGame(FileHandle file)
         saveResult = PuzzleSaveGame(file, fe.me);
     else saveResult = PUZZLE_SAVE_READ_ERROR;
 }
+/* Speichern, zweiter Schritt: VM-Datei physisch
+ * schreiben (VMSave beziehungsweise VMUpdate). Ein Fehler
+ * aus dem ersten Schritt wird hier als Dateifehler
+ * gemeldet; VM_UPDATE_NOTHING_DIRTY ist kein Fehler,
+ * sondern "nichts zu tun". Rueckgabe TRUE heisst Fehler. */
 @method PuzzleProcessClass, MSG_META_DOC_OUTPUT_PHYSICAL_SAVE
 {
     if (PuzzleHasFailed()) return FALSE;
@@ -1282,6 +1650,9 @@ static void _pascal ReadGame(FileHandle file)
     if (status && status != VM_UPDATE_NOTHING_DIRTY) { *error = status; return TRUE; }
     return FALSE;
 }
+/* Dokument erneut lesen (zum Beispiel nach Verwerfen)
+ * und "Speichern unter" abgeschlossen: neue Datei und
+ * neues Dokument merken, Spielstand bleibt derselbe. */
 @method PuzzleProcessClass, MSG_META_DOC_OUTPUT_READ_CACHED_DATA_FROM_FILE
 {
     if (!PuzzleHasFailed()) ReadGame(file);
@@ -1290,6 +1661,11 @@ static void _pascal ReadGame(FileHandle file)
 {
     currentFile = file; currentDoc = document;
 }
+/* Dokument schliesst: alles freigeben, was zum Spiel
+ * gehoert (Engine, Palette, Konfiguration, Vorgaben),
+ * Timer aus, Statuszeile zurueck auf den Anfangstext und
+ * Flaeche neu zeichnen lassen. Wartet ein Neu-Wunsch auf
+ * genau dieses Dokument, wird er jetzt ausgefuehrt. */
 @method PuzzleProcessClass, MSG_META_DOC_OUTPUT_DETACH_UI_FROM_DOCUMENT
 {
     if (document != currentDoc) return;
@@ -1310,6 +1686,11 @@ static void _pascal ReadGame(FileHandle file)
 }
 
 /* Preferences use each game's own INI category and upstream's stable format. */
+/* Einstellungen als Byte-Strom in editBuffer: Die Engine
+ * schreibt und liest ueber Rueckrufe, hier wird nur
+ * begrenzt kopiert. Mehr als 4096 Byte werden als Fehler
+ * gemerkt statt abgeschnitten, damit keine halben
+ * Einstellungen gespeichert werden. */
 typedef struct { word length, offset; Boolean failed; } PrefStream;
 static void PrefWrite(void *ctx, const void *data, int length)
 {
@@ -1326,6 +1707,10 @@ static bool PrefRead(void *ctx, void *data, int length)
     memcpy(data, editBuffer+s->offset, length); s->offset+=length;
     return true;
 }
+/* Einstellungen aus der INI-Datei des Spiels laden,
+ * falls vorhanden; sonst gelten die Vorgaben der Engine.
+ * Gespeichert wird in der Kategorie des Spiels unter dem
+ * festen Schluessel "preferences", im Format der Engine. */
 static void _pascal LoadPrefs(void)
 {
     PrefStream s;
@@ -1344,6 +1729,13 @@ static void _pascal SavePrefs(void)
 
 /* A fatal engine error never unwinds across a movable-code call frame.
  * errors.c dispatches normal detach messages until the process terminates. */
+/* Fehlerweg-Vorbereitung (aufgerufen aus errors.c, wenn
+ * die Engine fatal meldet): Eingaben sperren, Timer aus,
+ * alle Zeiger auf Engine und Dialogdaten vergessen, ohne
+ * sie freizugeben, weil der Zustand halb veraendert sein
+ * kann. Ein offener Update-Lauf wird geschlossen, dann
+ * wird das ordentliche Beenden des Prozesses angestossen;
+ * der Speicher wird vom System zurueckgeholt. */
 void _pascal PuzzleFatalPrepare(void)
 {
     @call PuzzleApp::MSG_GEN_APPLICATION_IGNORE_INPUT();
@@ -1361,6 +1753,10 @@ void _pascal PuzzleFatalPrepare(void)
     @send process::MSG_META_DETACH(0, (optr)0);
 }
 
+/* Programm schliesst ordentlich: Timer aus, Neu-Wunsch
+ * verwerfen und alles freigeben. Nach einem fatalen Fehler
+ * wird nichts mehr freigegeben (siehe oben), nur die
+ * Zeiger werden geleert. */
 @method PuzzleProcessClass, MSG_GEN_PROCESS_CLOSE_APPLICATION
 {
     deactivate_timer(&fe);

@@ -1,15 +1,30 @@
+/*
+ * Lesehilfe: Ersatz fuer C-Library-Teile, die die Engine
+ * erwartet, die es unter GEOS so nicht gibt oder die hier nicht
+ * benutzt werden duerfen. compat.h biegt die Namen per Makro um
+ * (ceil, round, strtol, qsort ...), Engine-Code bleibt
+ * unberuehrt. floor selbst bleibt Library-Funktion;
+ * ceil und round werden unten daraus abgeleitet.
+ */
 #include <geos.h>
 #include <string.h>
 #include <float.h>
 #include <math.h>
 #include "../upstream/puzzles.h"
 
+/* GEOS kennt keine Umgebungsvariablen: immer NULL, also gilt die
+ * eingebaute Vorgabe der Engine. Der Name wird ignoriert. */
 char *puzzles_getenv(const char *nameP)
 {
     (void)nameP;
     return (char *)0;
 }
 
+/* Aufrunden und kaufmaennisch runden aus floor abgeleitet,
+ * damit nur eine Library-Funktion gebraucht wird: ceil ist
+ * das gespiegelte Abrunden, round addiert eine halbe
+ * Einheit vor dem Abrunden (bei negativen Zahlen
+ * gespiegelt, also weg von der Null). */
 double puzzles_ceil(double value)
 {
     return -floor(-value);
@@ -20,6 +35,13 @@ double puzzles_round(double value)
     return value < 0 ? -floor(-value + 0.5) : floor(value + 0.5);
 }
 
+/* Zahl aus Text, von Hand (Grund nicht dokumentiert, nur das
+ * Makro in compat.h). Verstanden: Leerzeichen/Tabulator,
+ * Vorzeichen, Dezimalpunkt, Exponent e/E, bei 308 gedeckelt
+ * (mehr kann ein double nicht) und als Mal/Geteilt durch 10
+ * angewandt. Nachkommastellen mit fallenden Zehnteln
+ * aufsummiert, nicht letztstellig gerundet; keine Ziffern
+ * ergibt 0, inf/nan/Hexzahlen kennt diese Fassung nicht. */
 double puzzles_atof(const char *textP)
 {
     double value;
@@ -57,6 +79,11 @@ double puzzles_atof(const char *textP)
     return negative ? -value : value;
 }
 
+/* Ganze Zahl aus Text. Basis 0 wie in C: 0x hex, fuehrende 0
+ * oktal, sonst dezimal. Ueberlauf bei 0x7fffffff festgehalten,
+ * geprueft vor dem Multiplizieren. Abweichungen: Negative
+ * saettigen bei -0x7fffffff, endP zeigt bei fehlenden Ziffern
+ * hinter Vorzeichen/0x statt auf den Textanfang. */
 long puzzles_strtol(const char *textP, char **endP, int base)
 {
     const char *startP;
@@ -94,6 +121,12 @@ long puzzles_strtol(const char *textP, char **endP, int base)
     return negative ? -(long)value : (long)value;
 }
 
+/* Shellsort statt Library (Grund nicht dokumentiert): Abstand
+ * count/2, immer halbieren, Abstand 1 stellt die Reihenfolge
+ * her. Kein Rekursionsstapel, ein Element Zwischenspeicher,
+ * byteweises Kopieren fuer jeden Typ. Vergleicher ueber
+ * C_CALLBACK, damit er in einem beweglichen Segment liegen
+ * darf (calls.h). */
 void puzzles_qsort(void *baseP, size_t count, size_t bytes,
                    int (*compareP)(const void *, const void *))
 {
@@ -120,6 +153,12 @@ void puzzles_qsort(void *baseP, size_t count, size_t bytes,
     sfree(tempP);
 }
 
+/* Array-Speicher fuer snewn/sresize der Engine. Geprueft wird
+ * vor dem Multiplizieren (Division zuerst), damit das Produkt
+ * nicht in 16 Bit ueberlaeuft und klein aussieht. Grenze 32752
+ * wie in alloc.c: groesste Arena in einem Segment, 32768 minus
+ * 16 Byte Arena- und Blockkopf. Zu gross ist fatal, die Engine
+ * rechnet nicht mit Fehlschlaegen beim Anfordern. */
 void *smalloc_array(unsigned long count, size_t bytes)
 {
     if (bytes && count > 32752UL / bytes)
@@ -138,6 +177,11 @@ void *srealloc_array(void *arrayP, unsigned long count, size_t bytes)
  * significant digits, but omit exponents: parameter decoders consume only
  * digits and a decimal point. Every finite engine float fits in 80 bytes.
  * Return -1 and an empty string if a double needs more room or is not finite. */
+/* Ablauf: auf 1 bis unter 10 normieren, Exponent zaehlen, auf
+ * sechs Ziffern skalieren/runden, mit Punkt und Nullen
+ * ausschreiben. Laenge vorher ausrechnen, damit bei zu kleinem
+ * Puffer nichts Halbes entsteht; capacity zaehlt die
+ * Schlussnull mit. Fehler: -1 und leerer Text. */
 int _pascal puzzles_format_number(char *textP, size_t capacity, double value)
 {
     double normalized, power, scaled, fraction;
@@ -171,6 +215,9 @@ int _pascal puzzles_format_number(char *textP, size_t capacity, double value)
     } else {
         scaled = normalized * 100000.0;
     }
+    /* Halbe Einheit: zur naechsten geraden Zahl runden, wie
+     * printf mit %.6g. Ueberlauf auf 1000000 wird 100000 mit
+     * Exponent eins hoeher. */
     rounded = (unsigned long)scaled;
     fraction = scaled - rounded;
     if (fraction > 0.5 || (fraction == 0.5 && (rounded & 1UL))) rounded++;
@@ -179,6 +226,7 @@ int _pascal puzzles_format_number(char *textP, size_t capacity, double value)
         digits[i] = (char)('0' + rounded % 10UL);
         rounded /= 10UL;
     }
+    /* Endnullen fallen weg, eine Ziffer bleibt immer. */
     significant = 6;
     while (significant > 1 && digits[significant-1] == '0') significant--;
     places = exponent + 1;
@@ -187,6 +235,7 @@ int _pascal puzzles_format_number(char *textP, size_t capacity, double value)
     else length = negative + significant + 1;
     if ((size_t)length >= capacity) return -1;
 
+    /* Drei Formen: 0.00ddd, ddd000, ddd.ddd; nie ein Exponent. */
     outP = textP;
     if (negative) *outP++ = '-';
     if (places <= 0) {

@@ -1,7 +1,17 @@
 #ifndef PUZZLES_GEOS_COMPAT_H
 #define PUZZLES_GEOS_COMPAT_H
+/* Ersatz-Schnittstelle fuer C-Library-Teile der Engine
+ * (Umsetzung in compat.c, Speicher in alloc.c). Die Makros
+ * unten biegen die Namen im Engine-Code auf die eigenen
+ * Fassungen um, ohne upstream anzufassen. floor bleibt
+ * Library, ceil und round werden daraus abgeleitet;
+ * sqrtf geht ueber sqrt, labs/abs sind Makros statt
+ * Funktionen. */
 #include <math.h>
 
+/* Die Funktionen im Einzelnen erklaert compat.c;
+ * smalloc_array/srealloc_array pruefen die 32-KB-Grenze
+ * vor dem Multiplizieren. */
 char *puzzles_getenv(const char *nameP);
 long puzzles_strtol(const char *textP, char **endP, int base);
 double puzzles_ceil(double value);

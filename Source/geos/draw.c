@@ -1,9 +1,29 @@
 /* Native PC/GEOS implementation of the portable puzzles drawing API. */
+/*
+ * Lesehilfe: Uebersetzung der Zeichen-API der Engine
+ * (drawing_api, upstream) auf GEOS-Grafik. Die Engine ruft
+ * die geos_*-Funktionen unten ueber die Tabelle geosDrawing
+ * am Dateiende; jede bekommt als erstes Argument die
+ * drawing-Struktur, deren handle auf unseren PuzzleDraw
+ * zeigt (context). Gezeichnet wird direkt ins Fenster,
+ * ohne Bildpuffer: start_draw setzt Ursprung, Ausschnitt
+ * und Zeichenwerte, end_draw stellt den alten Zustand
+ * wieder her. Farben kommen als Nummern in eine Palette,
+ * die puzzle.goc von der Engine holt; hier werden sie in
+ * RGB-Werte verwandelt und nur bei Wechsel gesetzt.
+ * Einzige Ausnahme vom Direktzeichnen ist der Blitter:
+ * Beim Ziehen sichert die Engine den Hintergrund als
+ * Bitmap-Kacheln und legt ihn spaeter wieder hin.
+ */
 #include "draw.h"
 #include <heap.h>
 #include <string.h>
 #include <win.h>
 
+/* Kachelgroesse des Blitters: 128 mal 16 Pixel sind selbst
+ * bei 24 Bit Farbtiefe nur gut 6 KB je Bitmap, also weit
+ * unter der Segmentgrenze. Warum gerade diese Masse, ist
+ * nicht dokumentiert. */
 #define BLIT_WIDTH 128
 #define BLIT_HEIGHT 16
 
@@ -28,6 +48,12 @@ extern void _far PuzzleVideoPointerCall(void _far *strategySlot, word operation)
 extern byte _far PuzzleImSetPtrFlags(word changes);
 #pragma aux PuzzleImSetPtrFlags "ImSetPtrFlags" parm [ax] value [al] modify [ax];
 
+/* Mauszeiger verstecken beziehungsweise alten Zustand
+ * wiederherstellen, ueber die Kernel-Funktion oben. In
+ * diesem Stand hat das Paar keinen Aufrufer in Source/geos;
+ * der Blitter unten versteckt den Zeiger ueber den
+ * Videotreiber. Rueckgabe ist der alte Flag-Zustand, damit
+ * ein aeusseres Verstecken nicht aufgehoben wird. */
 byte _pascal PuzzleDrawHidePointer(void)
 {
     return PuzzleImSetPtrFlags(HIDE_POINTER_FLAG);
@@ -39,6 +65,10 @@ void _pascal PuzzleDrawRestorePointer(byte previousFlags)
         HIDE_POINTER_FLAG : (word)HIDE_POINTER_FLAG << 8);
 }
 
+/* Eine gesicherte Hintergrund-Kachel: Bitmap-Handle und
+ * ihre Lage relativ zur linken oberen Ecke des gesicherten
+ * Bereichs. Der Blitter selbst kennt Gesamtgroesse und
+ * Kachelraster; die Kacheln liegen zeilenweise dahinter. */
 typedef struct {
     MemHandle bitmapH;
     int x, y;
@@ -53,11 +83,16 @@ struct blitter {
 typedef char PointLayoutCheck[
     (sizeof(int) == sizeof(sword) && sizeof(Point) == 2 * sizeof(int)) ? 1 : -1];
 
+/* Unseren Zeichenzustand aus der Engine-Struktur holen;
+ * gesetzt wurde handle beim Erzeugen der Engine
+ * (midend_new in puzzle.goc). */
 static PuzzleDraw *context(drawing *dr)
 {
     return (PuzzleDraw *)dr->handle;
 }
 
+/* Farbkanal der Engine (0.0 bis 1.0) als Byte 0 bis 255,
+ * gerundet; Werte ausserhalb werden geklemmt. */
 static word channel(float f)
 {
     if (f <= 0.0F)
@@ -67,6 +102,12 @@ static word channel(float f)
     return (word)(f * 255.0F + 0.5F);
 }
 
+/* Palette vorbereiten: Die ersten
+ * PUZZLE_CACHED_COLOURS Farben werden einmal in Bytes
+ * verwandelt, damit nicht jedes Zeichenelement Gleitkomma
+ * rechnet; der Rest wird bei Bedarf umgerechnet (colour).
+ * Die Farb-Merker werden zurueckgesetzt, weil eine neue
+ * Palette alte Nummern bedeutungslos macht. */
 void _pascal PuzzleDrawPrepareColours(PuzzleDraw *drawP)
 {
     int i, c;
@@ -81,6 +122,11 @@ void _pascal PuzzleDrawPrepareColours(PuzzleDraw *drawP)
             drawP->rgb[i][c] = (byte)channel(drawP->colours[3 * i + c]);
 }
 
+/* Farbe Nummer index fuer Flaeche (0), Linie (1) oder
+ * Text (2) setzen, aber nur bei Wechsel: lastColour merkt
+ * sich je Ziel die zuletzt gesetzte Nummer, -1 heisst
+ * unbekannt. Ungueltige Nummern werden ignoriert, statt
+ * die Grafik mit Zufallswerten zu fuettern. */
 static void colour(PuzzleDraw *drawP, int index, int target)
 {
     word r, g, b;
@@ -109,6 +155,10 @@ static void colour(PuzzleDraw *drawP, int index, int target)
     drawP->lastColour[target] = index;
 }
 
+/* Vor jedem Zeichenlauf: frischen Grafikzustand
+ * uebernehmen und alle Merker (Ausschnitt-Tiefe, Schrift,
+ * Farben) zuruecksetzen, weil der neue GState nichts vom
+ * vorigen weiss. */
 void _pascal PuzzleDrawReset(PuzzleDraw *drawP, GStateHandle gs)
 {
     drawP->gs = gs;
@@ -118,6 +168,15 @@ void _pascal PuzzleDrawReset(PuzzleDraw *drawP, GStateHandle gs)
     drawP->lastColour[0] = drawP->lastColour[1] = drawP->lastColour[2] = -1;
 }
 
+/* Zeichenlauf beginnen: Zustand sichern, Ursprung auf
+ * die zentrierte Spielfeldbecke schieben und den
+ * Ausschnitt auf das Spielfeld begrenzen, damit nichts in
+ * die Raender malt. Linien sind einen Pixel breit mit
+ * stumpfen Enden und runden Ecken; Flaechen werden
+ * gerastert (Dither), Text auf die naechste Farbe gerundet
+ * und an der Grundlinie ausgerichtet. Ohne GState (zum
+ * Beispiel beim Pruefen einer Spiel-ID) wird nichts
+ * gezeichnet. */
 static void geos_start_draw(drawing *dr)
 {
     PuzzleDraw *drawP;
@@ -145,6 +204,9 @@ static void geos_start_draw(drawing *dr)
     drawP->lastColour[0] = drawP->lastColour[1] = drawP->lastColour[2] = -1;
 }
 
+/* Zeichenlauf beenden: offene Ausschnitte und danach
+ * den gesicherten Anfangszustand wiederherstellen, auch
+ * wenn die Engine ein unclip vergessen hat. */
 static void geos_end_draw(drawing *dr)
 {
     PuzzleDraw *drawP;
@@ -193,6 +255,11 @@ static int geos_snap_font_size(int fontsize)
     return best;
 }
 
+/* Text auf dem Spielfeld: Schriftart der Engine
+ * (fonttype) wird ignoriert, es gilt die Systemschrift
+ * oben. Ausrichtung links/mitte/rechts ueber die gemessene
+ * Textbreite, senkrecht ueber die feste Grundlinie.
+ * Farbe ist Ziel 2 in colour(). */
 static void geos_text(drawing *dr, int x, int y, int fonttype,
                       int fontsize, int align, int colourIndex,
                       const char *textP)
@@ -234,6 +301,8 @@ static void geos_text(drawing *dr, int x, int y, int fonttype,
     GrDrawText(drawP->gs, x, y, textP, 0);
 }
 
+/* Gefuelltes Rechteck in Flaechenfarbe; leere Masse
+ * werden uebergangen. */
 static void geos_rect(drawing *dr, int x, int y, int width, int height,
                       int colourIndex)
 {
@@ -247,6 +316,8 @@ static void geos_rect(drawing *dr, int x, int y, int width, int height,
     GrFillRect(drawP->gs, x, y, x + width, y + height);
 }
 
+/* Gerade Linie in Linienfarbe, einen Pixel breit,
+ * solange geos_line_width nichts anderes gesetzt hat. */
 static void geos_line(drawing *dr, int x1, int y1, int x2, int y2,
                       int colourIndex)
 {
@@ -259,6 +330,10 @@ static void geos_line(drawing *dr, int x1, int y1, int x2, int y2,
     GrDrawLine(drawP->gs, x1, y1, x2, y2);
 }
 
+/* Polygon: erst fuellen (gerade/ungerade Regel), dann
+ * Umriss, jeweils nur wenn die Farbnummer nicht -1 ist.
+ * Die Koordinatenpaare der Engine passen direkt auf das
+ * GEOS-Point-Format (siehe Layout-Pruefung oben). */
 static void geos_polygon(drawing *dr, const int *coordsP, int npoints,
                          int fillcolour, int outlinecolour)
 {
@@ -277,6 +352,9 @@ static void geos_polygon(drawing *dr, const int *coordsP, int npoints,
     }
 }
 
+/* Kreis als Ellipse mit gleichem Breiten- und
+ * Hoehenradius; Fuellung und Umriss wie beim Polygon
+ * getrennt abschaltbar. Radius 0 ergibt einen Punkt. */
 static void geos_circle(drawing *dr, int cx, int cy, int radius,
                         int fillcolour, int outlinecolour)
 {
@@ -297,6 +375,9 @@ static void geos_circle(drawing *dr, int cx, int cy, int radius,
     }
 }
 
+/* Die Engine meldet hier einen geaenderten Ausschnitt.
+ * Weil direkt ins Fenster gezeichnet wird, ist schon
+ * alles sichtbar; es gibt nichts nachzutragen. */
 static void geos_update(drawing *dr, int x, int y, int width, int height)
 {
     /* GEOS primitives draw synchronously; no backing surface needs flushing. */
@@ -307,6 +388,10 @@ static void geos_update(drawing *dr, int x, int y, int width, int height)
     IGNOREARG(height);
 }
 
+/* Ausschnitt enger setzen: Zustand sichern und mit dem
+ * Rechteck schneiden; clipDepth zaehlt die Schachtelung,
+ * damit unclip und end_draw alles wieder oeffnen. Ein
+ * leeres Rechteck sperrt das Zeichnen ganz (PCT_NULL). */
 static void geos_clip(drawing *dr, int x, int y, int width, int height)
 {
     PuzzleDraw *drawP;
@@ -323,6 +408,9 @@ static void geos_clip(drawing *dr, int x, int y, int width, int height)
                       x, y, x + width, y + height);
 }
 
+/* Letzten Ausschnitt zuruecknehmen. Schrift- und
+ * Farbmerker werden vergessen, weil der wiederhergestellte
+ * Zustand andere Werte haben kann als die Merker sagen. */
 static void geos_unclip(drawing *dr)
 {
     PuzzleDraw *drawP;
@@ -336,6 +424,9 @@ static void geos_unclip(drawing *dr)
     drawP->lastColour[0] = drawP->lastColour[1] = drawP->lastColour[2] = -1;
 }
 
+/* Statustext der Engine merken (abgeschnitten auf den
+ * Puffer in draw.h); puzzle.goc uebernimmt ihn in die
+ * Statuszeile, sobald er sich aendert. */
 static void geos_status(drawing *dr, const char *textP)
 {
     PuzzleDraw *drawP;
@@ -350,6 +441,12 @@ static void geos_status(drawing *dr, const char *textP)
     drawP->status[i] = 0;
 }
 
+/* Blitter anlegen: Raster aus Kacheln berechnen und die
+ * Kachelliste leer anfordern. Masse ausserhalb von
+ * 1 bis 4096 und ein Raster, dessen Liste nicht in ein
+ * halbes Segment passt (8192 Byte), sind fatal, weil die
+ * Engine mit einem Fehlschlag hier nicht rechnet. Die
+ * Bitmaps selbst entstehen erst beim Sichern. */
 static blitter *geos_blitter_new(drawing *dr, int width, int height)
 {
     blitter *blP;
@@ -371,6 +468,8 @@ static blitter *geos_blitter_new(drawing *dr, int width, int height)
     return blP;
 }
 
+/* Blitter freigeben: erst alle Kachel-Bitmaps, dann
+ * Liste und Struktur. NULL ist erlaubt. */
 static void geos_blitter_free(drawing *dr, blitter *blP)
 {
     int i, count;
@@ -387,6 +486,13 @@ static void geos_blitter_free(drawing *dr, blitter *blP)
     sfree(blP);
 }
 
+/* Hintergrund sichern, bevor ein gezogenes Teil darueber
+ * gemalt wird. Der Mauszeiger wird ueber den Videotreiber
+ * versteckt, damit er nicht im Bild landet, und in jedem
+ * Weg wieder gezeigt. Jede Kachel wird auf das Spielfeld
+ * beschnitten; was ganz ausserhalb liegt, bleibt leer.
+ * Alte Bitmaps derselben Kachel werden vorher freigegeben.
+ * Kein Speicher fuer eine Kachel ist fatal. */
 static void geos_blitter_save(drawing *dr, blitter *blP, int x, int y)
 {
     PuzzleDraw *drawP;
@@ -435,6 +541,11 @@ static void geos_blitter_save(drawing *dr, blitter *blP, int x, int y)
     PuzzleVideoPointerCall(&videoStrategy, VID_SHOW_POINTER);
 }
 
+/* Gesicherten Hintergrund wieder hinlegen: jede
+ * vorhandene Kachel an ihrer relativen Lage zeichnen,
+ * dafuer kurz sperren (MemLock) und wieder freigeben.
+ * Leere Kacheln (ausserhalb des Feldes) werden
+ * uebergangen. */
 static void geos_blitter_load(drawing *dr, blitter *blP, int x, int y)
 {
     PuzzleDraw *drawP;
@@ -459,6 +570,8 @@ static void geos_blitter_load(drawing *dr, blitter *blP, int x, int y)
     }
 }
 
+/* Linienbreite setzen: GEOS will sie als Festkommawert
+ * mit 16 Bit Nachkomma, darum mal 65536. */
 static void geos_line_width(drawing *dr, float width)
 {
     PuzzleDraw *drawP;
@@ -468,6 +581,8 @@ static void geos_line_width(drawing *dr, float width)
         GrSetLineWidth(drawP->gs, (dword)(width * 65536.0F));
 }
 
+/* Gepunktete oder durchgezogene Linie, zum Beispiel fuer
+ * Hilfslinien mancher Spiele. */
 static void geos_line_dotted(drawing *dr, bool dotted)
 {
     PuzzleDraw *drawP;
@@ -478,6 +593,9 @@ static void geos_line_dotted(drawing *dr, bool dotted)
                        0, (void *)0, 0);
 }
 
+/* Ausweichtext waehlen: Der erste Vorschlag, der ganz aus
+ * ASCII besteht, gewinnt; sonst ein Fragezeichen. Der
+ * Text wird kopiert, er gehoert danach der Engine. */
 static char *geos_text_fallback(drawing *dr, const char *const *stringsP,
                                int nstrings)
 {
@@ -496,6 +614,10 @@ static char *geos_text_fallback(drawing *dr, const char *const *stringsP,
     return dupstr("?");
 }
 
+/* Dicke Linie mit Gleitkomma-Endpunkten: Breite wie oben
+ * als Festkomma, Endpunkte gerundet, danach die Breite
+ * wieder auf einen Pixel zurueckgesetzt, damit folgende
+ * normale Linien nicht dick bleiben. */
 static void geos_thick_line(drawing *dr, float thickness,
                             float x1, float y1, float x2, float y2,
                             int colourIndex)
@@ -513,6 +635,10 @@ static void geos_thick_line(drawing *dr, float thickness,
 }
 
 /* Printing is absent from the PC/GEOS front end; its callbacks are NULL. */
+/* Die Tabelle, die puzzle.goc der Engine gibt:
+ * Versionsnummer 1, dann die Funktionen in der Reihenfolge
+ * der upstream-Struktur. Die sechs NULL-Eintraege sind die
+ * Druckfunktionen, die es hier nicht gibt. */
 const drawing_api geosDrawing = {
     1,
     geos_text, geos_rect, geos_line, geos_polygon, geos_circle,
