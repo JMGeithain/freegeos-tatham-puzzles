@@ -1592,17 +1592,16 @@ static char *interpret_move(const game_state *state, game_ui *ui,
 
 	if (FROMCOORD(x) != state->px || FROMCOORD(y) != state->py) {
 	    int dx, dy;
-	    float angle;
+	    int angle; /* Hundertstel-Grad (0.10) */
 
 	    dx = FROMCOORD(x) - state->px;
 	    dy = FROMCOORD(y) - state->py;
 	    /* I pass dx,dy rather than dy,dx so that the octants
 	     * end up the right way round. */
-	    angle = atan2(dx, -dy);
-
-	    angle = (angle + (float)(PI/8)) / (float)(PI/4);
-	    assert(angle > -16.0F);
-	    dir = (int)(angle + 16.0F) & 7;
+	    /* 0.10: atan2 ganzzahlig statt double; Oktant =
+	     * (Winkel + 22,5 Grad) / 45 Grad. */
+	    angle = pz_atan2_deg100(dx, -dy);
+	    dir = ((angle + 2250 + 36000) / 4500) & 7;
 	}
     } else if (button == CURSOR_UP || button == (MOD_NUM_KEYPAD | '8'))
         dir = 0;
@@ -1862,11 +1861,14 @@ static void draw_player(drawing *dr, game_drawstate *ds, int x, int y,
 
 	    x1 = DX(d);
 	    y1 = DY(d);
-	    len = sqrt(x1*x1+y1*y1); x1 /= len; y1 /= len;
+	    /* 0.10: Laenge ganzzahlig (x256) statt Wurzelaufruf. */
+	    len = pz_isqrt((long)(x1*x1+y1*y1) << 16) / 256.0F;
+	    x1 /= len; y1 /= len;
 
 	    x3 = DX(d+1);
 	    y3 = DY(d+1);
-	    len = sqrt(x3*x3+y3*y3); x3 /= len; y3 /= len;
+	    len = pz_isqrt((long)(x3*x3+y3*y3) << 16) / 256.0F;
+	    x3 /= len; y3 /= len;
 
 	    x2 = (x1+x3) / 4;
 	    y2 = (y1+y3) / 4;
@@ -2162,7 +2164,9 @@ static float game_anim_length(const game_state *oldstate,
 	dist = newstate->distance_moved;
     else
 	dist = oldstate->distance_moved;
-    ui->anim_length = sqrt(dist) * BASE_ANIM_LENGTH;
+    /* 0.10: Animationsdauer wurzelfrei (x256). */
+    ui->anim_length = pz_isqrt((long)dist << 16) / 256.0F
+        * BASE_ANIM_LENGTH;
     return ui->anim_length;
 }
 

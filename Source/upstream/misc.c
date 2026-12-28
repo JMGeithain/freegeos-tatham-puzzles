@@ -215,11 +215,237 @@ int getenv_bool(const char *name, int dflt)
 
 /* Utility functions for colour manipulation. */
 
-static float colour_distance(const float a[3], const float b[3])
+/*
+ * 0.9: game_mkhighlight rechnet ganzzahlig statt mit
+ * Gleitkomma. Grund: Johannes' Diagnose-Fifteen 3 stuerzte
+ * bei "Diag 5b1: vor Farben" mit KR-09 ab, also genau in
+ * diesem Pfad (midend_colours -> game_colours ->
+ * game_mkhighlight mit sqrt in double). Sechs der zehn bei
+ * ihm fehlerhaften Spiele rufen game_mkhighlight auf, die
+ * vier laufenden (Dominosa, Filling, Flip, Solo) keines;
+ * einfache float-Multiplikationen in game_colours laufen
+ * bei ihm dagegen nachweislich (Filling, Flip). Verdacht
+ * ist der sqrt-/double-Pfad seiner Umgebung (Coprozessor/
+ * Mathe-Bibliothek, wie frueher bei Ti84), bewiesen ist er
+ * nicht; Johannes' Retest entscheidet.
+ *
+ * Die Farben stehen weiter als float 0.0 bis 1.0 im Array
+ * (Schnittstelle aller Spiele), gerechnet wird aber nur
+ * mit den Byte-Werten 0 bis 255, die am Ende ohnehin auf
+ * dem Bildschirm landen. Umwandlung float<->Byte laeuft
+ * ueber das IEEE-754-Bitbild, ganz ohne Gleitkomma-
+ * Operation. Der Algorithmus ist derselbe wie bisher
+ * (geometrische Aufhellung/Abdunkelung um die Strecke
+ * K = sqrt(3)/6, in Byte-Einheiten 73,6), nur in ganzen
+ * Zahlen: Abstand per ganzzahliger Wurzel, Mischung als
+ * Bruchrechnung. Ergebniswerte weichen hoechstens um
+ * einen Byte-Schritt vom bisherigen ab.
+ */
+
+/* float 0.0..1.0 als Byte 0..255, nur Bitrechnung. */
+static int colour_byte(const float *fp)
 {
-    return (float)sqrt((a[0]-b[0]) * (a[0]-b[0]) +
-                       (a[1]-b[1]) * (a[1]-b[1]) +
-                       (a[2]-b[2]) * (a[2]-b[2]));
+    unsigned long bits = *(const unsigned long *)fp;
+    unsigned long mant;
+    int exp, shift;
+    if (bits & 0x80000000UL)
+        return 0;               /* negativ oder -0.0 */
+    exp = (int)((bits >> 23) & 0xFF) - 127;
+    if (exp >= 0)
+        return 255;             /* >= 1.0 */
+    if (exp < -9)
+        return 0;               /* < 1/512, rundet auf 0 */
+    mant = (bits & 0x7FFFFFUL) | 0x800000UL;
+    /* Wert = mant / 2^(23-exp); Byte = Wert * 255, gerundet. */
+    shift = 23 - exp;
+    return (int)((mant * 255UL + (1UL << (shift - 1))) >> shift);
+}
+
+/* Byte 0..255 als float-Bitbild von Byte/255 schreiben. */
+static void colour_set_byte(float *fp, int v)
+{
+    unsigned long mant = 0;
+    int rem, i, shifts = 0;
+    if (v <= 0) {
+        *(unsigned long *)fp = 0;
+        return;
+    }
+    if (v >= 255) {
+        *(unsigned long *)fp = 0x3F800000UL;   /* 1.0 */
+        return;
+    }
+    /* Binaere Entwicklung von v/255, 24 Stellen. */
+    rem = v;
+    for (i = 0; i < 24; i++) {
+        rem <<= 1;
+        mant <<= 1;
+        if (rem >= 255) {
+            rem -= 255;
+            mant |= 1;
+        }
+    }
+    /* mant/2^24 ist der Wert; auf [2^23, 2^24) normalisieren. */
+    while (mant < 0x800000UL) {
+        mant <<= 1;
+        shifts++;
+    }
+    *(unsigned long *)fp =
+        ((unsigned long)(126 - shifts) << 23) | (mant & 0x7FFFFFUL);
+}
+
+/* ------------------------------------------------------------------
+ * Ganzzahlige Trigonometrie und Wurzel (0.10).
+ *
+ * Johannes' Signpost 0.9 fror beim Erstbild ein (leere
+ * Spielflaeche, Eieruhr): Signpost zeichnet jeden Pfeil mit
+ * sin/cos in double - eine Stelle, die das 0.9-Audit nicht
+ * erfasst hatte, weil Signpost nicht zu den zehn damals
+ * fehlerhaften Spielen gehoerte. Das vollstaendige
+ * Float-Inventar aller 40 Spiele (0.10) fand weitere
+ * erreichbare sqrt/sin/cos/atan-Stellen (Tracks, Loopy,
+ * Mines, Map, Cube, Inertia, Twiddle, Grid, Penrose).
+ * Alle laufen jetzt ueber diese Helfer: Sinus-Tabelle
+ * 0..90 Grad in 1-Grad-Schritten (x10000, linear
+ * interpoliert, wie schon in Untangle/Net 0.9), Wurzel
+ * ganzzahlig, atan2 ueber Octanten und Verhaeltnis.
+ * Einfache float-Multiplikationen/-Divisionen bleiben;
+ * sie laufen bei Johannes nachweislich (Filling/Flip).
+ * ------------------------------------------------------------------ */
+int pz_isqrt(long v)
+{
+    long r = 0, bit = 1L << 30;
+    if (v <= 0)
+        return 0;
+    while (bit > v)
+        bit >>= 2;
+    while (bit) {
+        if (v >= r + bit) {
+            v -= r + bit;
+            r = (r >> 1) + bit;
+        } else {
+            r >>= 1;
+        }
+        bit >>= 2;
+    }
+    return (int)r;
+}
+
+/* Wurzel eines double-Werts ohne Mathe-Library: Wert mit
+ * Viererpotenzen so skalieren, dass er als Ganzzahl (x256)
+ * in einen long passt, Wurzel ziehen, zurueckskalieren.
+ * Fuer Grid-Incentre und Penrose, wo die Werte keine
+ * kleinen ganzen Zahlen sind. */
+double pz_sqrt(double v)
+{
+    int scale = 0;
+    if (v <= 0)
+        return 0;
+    while (v > 1000000.0) {
+        v /= 4.0;
+        scale++;
+    }
+    while (v < 0.25) {
+        v *= 4.0;
+        scale--;
+    }
+    v = pz_isqrt((long)(v * 65536.0)) / 256.0;
+    while (scale > 0) {
+        v *= 2.0;
+        scale--;
+    }
+    while (scale < 0) {
+        v /= 2.0;
+        scale++;
+    }
+    return v;
+}
+
+void pz_sincos(int deg100, int *sin10000, int *cos10000)
+{
+    static const int sintab[91] = { 0,175,349,523,698,872,1045,1219,1392,1564,1736,1908,2079,2250,2419,2588,2756,2924,3090,3256,3420,3584,3746,3907,4067,4226,4384,4540,4695,4848,5000,5150,5299,5446,5592,5736,5878,6018,6157,6293,6428,6561,6691,6820,6947,7071,7193,7314,7431,7547,7660,7771,7880,7986,8090,8192,8290,8387,8480,8572,8660,8746,8829,8910,8988,9063,9135,9205,9272,9336,9397,9455,9511,9563,9613,9659,9703,9744,9781,9816,9848,9877,9903,9925,9945,9962,9976,9986,9994,9998,10000 };
+    int quad, rem, idx, frac, sv, cv;
+    deg100 %= 36000;
+    if (deg100 < 0)
+        deg100 += 36000;
+    quad = deg100 / 9000;
+    rem = deg100 % 9000;
+    idx = rem / 100;
+    frac = rem % 100;
+    sv = sintab[idx] + (sintab[idx + 1] - sintab[idx]) * frac / 100;
+    cv = sintab[90 - idx] +
+        (sintab[89 - idx] - sintab[90 - idx]) * frac / 100;
+    switch (quad) {
+      case 0:  *sin10000 = sv;  *cos10000 = cv;  break;
+      case 1:  *sin10000 = cv;  *cos10000 = -sv; break;
+      case 2:  *sin10000 = -sv; *cos10000 = -cv; break;
+      default: *sin10000 = -cv; *cos10000 = sv;  break;
+    }
+}
+
+/* atan2(y, x) in Hundertstel-Grad, -18000..18000.
+ * Octant bestimmen, darin atan(|y/x|) per Bisektion auf
+ * der Sinus-Tabelle suchen (tan = sin/cos). */
+int pz_atan2_deg100(int y, int x)
+{
+    int ax, ay, lo, hi, mid, s, c;
+    long lhs, rhs;
+    if (x == 0 && y == 0)
+        return 0;
+    ax = x < 0 ? -x : x;
+    ay = y < 0 ? -y : y;
+    lo = 0; hi = 9000;
+    while (lo < hi) {
+        mid = (lo + hi) / 2;
+        pz_sincos(mid, &s, &c);
+        /* tan(mid) <= ay/ax ?  s*ax <= c*ay */
+        lhs = (long)s * ax;
+        rhs = (long)c * ay;
+        if (lhs <= rhs)
+            lo = mid + 1;
+        else
+            hi = mid;
+    }
+    mid = lo - 1;
+    if (x >= 0 && y >= 0)
+        return mid;
+    if (x < 0 && y >= 0)
+        return 18000 - mid;
+    if (x < 0 && y < 0)
+        return mid - 18000;
+    return -mid;
+}
+
+/* Ganzzahlige Wurzel (abgerundet) fuer kleine Werte. */
+static int colour_isqrt(long v)
+{
+    long r = 0, bit = 1L << 16;
+    while (bit > v)
+        bit >>= 2;
+    while (bit) {
+        if (v >= r + bit) {
+            v -= r + bit;
+            r = (r >> 1) + bit;
+        } else {
+            r >>= 1;
+        }
+        bit >>= 2;
+    }
+    return (int)r;
+}
+
+/* dst = src1 + (src2-src1) * num/den, je Kanal, gerundet.
+ * num/den ist der Mischungsanteil p des alten colour_mix. */
+static void colour_mix_bytes(const int src1[3], const int src2[3],
+                             long num, long den, int dst[3])
+{
+    int i;
+    for (i = 0; i < 3; i++) {
+        long d = (long)(src2[i] - src1[i]) * num;
+        dst[i] = src1[i] + (int)((d >= 0 ? d + den / 2
+                                         : d - den / 2) / den);
+        if (dst[i] < 0) dst[i] = 0;
+        if (dst[i] > 255) dst[i] = 255;
+    }
 }
 
 void colour_mix(const float src1[3], const float src2[3], float p, float dst[3])
@@ -232,61 +458,67 @@ void colour_mix(const float src1[3], const float src2[3], float p, float dst[3])
 void game_mkhighlight_specific(frontend *fe, float *ret,
 			       int background, int highlight, int lowlight)
 {
-    static const float black[3] = { 0.0F, 0.0F, 0.0F };
-    static const float white[3] = { 1.0F, 1.0F, 1.0F };
-    float db, dw;
-    int i;
+    static const int black[3] = { 0, 0, 0 };
+    static const int white[3] = { 255, 255, 255 };
+    int bg[3], hi[3], lo[3];
+    long db2 = 0, dw2 = 0;
+    int db, dw, i;
     /*
-     * New geometric highlight-generation algorithm: Draw a line from
-     * the base colour to white.  The point K distance along this line
-     * from the base colour is the highlight colour.  Similarly, draw
-     * a line from the base colour to black.  The point on this line
-     * at a distance K from the base colour is the shadow.  If either
-     * of these colours is imaginary (for reasonable K at most one
-     * will be), _extrapolate_ the base colour along the same line
-     * until it's a distance K from white (or black) and start again
-     * with that as the base colour.
-     *
-     * This preserves the hue of the base colour, ensures that of the
-     * three the base colour is the most saturated, and only ever
-     * flattens the highlight and shadow to pure white or pure black.
-     *
-     * K must be at most sqrt(3)/2, or mid grey would be too close to
-     * both white and black.  Here K is set to sqrt(3)/6 so that this
-     * code produces the same results as the former code in the common
-     * case where the background is grey and the highlight saturates
-     * to white.
+     * Derselbe geometrische Algorithmus wie bisher (siehe
+     * Kopfkommentar oben), in Byte-Einheiten: K = sqrt(3)/6
+     * entspricht 73,612 Byte-Strecke, K^2 = 5419. Der
+     * Mischungsanteil K/Abstand wird als Bruch
+     * 73612/(10*Abstand_x100) gerechnet.
      */
-    const float k = sqrt(3)/6.0F;
+    for (i = 0; i < 3; i++) {
+        bg[i] = colour_byte(&ret[background * 3 + i]);
+        db2 += (long)bg[i] * bg[i];
+        dw2 += (long)(255 - bg[i]) * (255 - bg[i]);
+    }
+    db = colour_isqrt(db2 * 10000L); /* Abstand x100 */
+    dw = colour_isqrt(dw2 * 10000L);
     if (lowlight >= 0) {
-        db = colour_distance(&ret[background*3], black);
-        if (db < k) {
-            for (i = 0; i < 3; i++) ret[lowlight*3+i] = black[i];
-            if (db == 0.0F)
-                colour_mix(black, white, k/sqrt(3), &ret[background*3]);
+        if (db2 < 5419L) {
+            for (i = 0; i < 3; i++) lo[i] = black[i];
+            if (db == 0)
+                /* K/sqrt(3) = 1/6 der Strecke Schwarz-Weiss. */
+                colour_mix_bytes(black, white, 1, 6, bg);
             else
-                colour_mix(black, &ret[background*3], k/db, &ret[background*3]);
+                colour_mix_bytes(black, bg, 73612L, 10L * db, bg);
         } else {
-            colour_mix(&ret[background*3], black, k/db, &ret[lowlight*3]);
+            colour_mix_bytes(bg, black, 73612L, 10L * db, lo);
         }
     }
     if (highlight >= 0) {
-        dw = colour_distance(&ret[background*3], white);
-        if (dw < k) {
-            for (i = 0; i < 3; i++) ret[highlight*3+i] = white[i];
-            if (dw == 0.0F)
-                colour_mix(white, black, k/sqrt(3), &ret[background*3]);
+        /* dw gehoert zur (evtl. schon veraenderten) Basis;
+         * wie bisher wird er nach der Lowlight-Korrektur
+         * nicht neu berechnet, ausser die Basis aendert
+         * sich hier noch einmal (dann Lowlight wie bisher
+         * mit dem alten db nachziehen). */
+        dw2 = 0;
+        for (i = 0; i < 3; i++)
+            dw2 += (long)(255 - bg[i]) * (255 - bg[i]);
+        dw = colour_isqrt(dw2 * 10000L);
+        if (dw2 < 5419L) {
+            for (i = 0; i < 3; i++) hi[i] = white[i];
+            if (dw == 0)
+                colour_mix_bytes(white, black, 1, 6, bg);
             else
-                colour_mix(white, &ret[background*3], k/dw, &ret[background*3]);
-            /* Background has changed; recalculate lowlight. */
-            if (lowlight >= 0)
-                colour_mix(&ret[background*3], black, k/db, &ret[lowlight*3]);
+                colour_mix_bytes(white, bg, 73612L, 10L * dw, bg);
+            if (lowlight >= 0 && db > 0)
+                colour_mix_bytes(bg, black, 73612L, 10L * db, lo);
         } else {
-            colour_mix(&ret[background*3], white, k/dw, &ret[highlight*3]);
+            colour_mix_bytes(bg, white, 73612L, 10L * dw, hi);
         }
     }
+    for (i = 0; i < 3; i++) {
+        colour_set_byte(&ret[background * 3 + i], bg[i]);
+        if (highlight >= 0)
+            colour_set_byte(&ret[highlight * 3 + i], hi[i]);
+        if (lowlight >= 0)
+            colour_set_byte(&ret[lowlight * 3 + i], lo[i]);
+    }
 }
-
 void game_mkhighlight(frontend *fe, float *ret,
                       int background, int highlight, int lowlight)
 {

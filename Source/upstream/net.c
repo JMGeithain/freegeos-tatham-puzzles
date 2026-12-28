@@ -2841,8 +2841,29 @@ static void draw_tile(drawing *dr, game_drawstate *ds, int x, int y,
      * rotated by an arbitrary angle about that centre point.
      */
     if (tile & TILE_ROTATING) {
-        matrix[0] = (float)cos(angle * (float)PI / 180.0F);
-        matrix[2] = (float)sin(angle * (float)PI / 180.0F);
+        /* 0.9: Drehmatrix aus Sinus-Tabelle (0..90 Grad,
+         * 1-Grad-Schritte, x10000, linear interpoliert)
+         * statt cos/sin (double, Mathe-Library); Net
+         * stuerzte bei Johannes mitten im Spiel ab, also
+         * beim Drehen einer Kachel (siehe misc.c). */
+        static const int sintab[91] = { 0,175,349,523,698,872,1045,1219,1392,1564,1736,1908,2079,2250,2419,2588,2756,2924,3090,3256,3420,3584,3746,3907,4067,4226,4384,4540,4695,4848,5000,5150,5299,5446,5592,5736,5878,6018,6157,6293,6428,6561,6691,6820,6947,7071,7193,7314,7431,7547,7660,7771,7880,7986,8090,8192,8290,8387,8480,8572,8660,8746,8829,8910,8988,9063,9135,9205,9272,9336,9397,9455,9511,9563,9613,9659,9703,9744,9781,9816,9848,9877,9903,9925,9945,9962,9976,9986,9994,9998,10000 };
+        int deg = (int)(angle * 100.0F);
+        int quad, rem, idx, frac, sv, cv;
+        while (deg < 0) deg += 36000;
+        deg %= 36000;
+        quad = deg / 9000;
+        rem = deg % 9000;
+        idx = rem / 100;
+        frac = rem % 100;
+        sv = sintab[idx] + (sintab[idx + 1] - sintab[idx]) * frac / 100;
+        cv = sintab[90 - idx] +
+            (sintab[89 - idx] - sintab[90 - idx]) * frac / 100;
+        switch (quad) {
+          case 0:  matrix[0] = cv / 10000.0F;  matrix[2] = sv / 10000.0F;  break;
+          case 1:  matrix[0] = -sv / 10000.0F; matrix[2] = cv / 10000.0F;  break;
+          case 2:  matrix[0] = -cv / 10000.0F; matrix[2] = -sv / 10000.0F; break;
+          default: matrix[0] = sv / 10000.0F;  matrix[2] = -cv / 10000.0F; break;
+        }
     } else {
         matrix[0] = 1.0F;
         matrix[2] = 0.0F;

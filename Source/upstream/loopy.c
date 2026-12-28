@@ -3699,9 +3699,13 @@ static void game_print(drawing *dr, const game_state *state, const game_ui *ui,
             /* (dx, dy) points from (x1, y1) to (x2, y2).
              * The line is then "fattened" in a perpendicular
              * direction to create a thin rectangle. */
-            double d = sqrt(SQ((double)x1 - x2) + SQ((double)y1 - y2));
-            double dx = (x2 - x1) / d;
-            double dy = (y2 - y1) / d;
+            /* 0.10: Laenge ganzzahlig (x256) statt sqrt
+             * in double, auch im Druckpfad. */
+            float d = pz_isqrt(((long)(x1 - x2) * (x1 - x2) +
+                                (long)(y1 - y2) * (y1 - y2)) << 16)
+                      / 256.0F;
+            float dx = (x2 - x1) / d;
+            float dy = (y2 - y1) / d;
 	    int points[8];
 
             dx = (dx * ds->tilesize) / thickness;

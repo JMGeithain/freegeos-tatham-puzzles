@@ -4976,13 +4976,21 @@ static void calc_corner(int x1, int y1, int x2, int y2, int x3, int y3,
     /* Inwards unit normals */
     x = y1-y2;
     y = x2-x1;
-    xn1 = x / sqrtf(x*x+y*y);
-    yn1 = y / sqrtf(x*x+y*y);
+    /* 0.10: Normierung wurzelfrei (ganzzahlig x256)
+     * statt sqrtf in der Kachel-Fase. */
+    {
+        float len = pz_isqrt((long)((x*x+y*y) * 65536.0F)) / 256.0F;
+        xn1 = x / len;
+        yn1 = y / len;
+    }
 
     x = y2-y3;
     y = x3-x2;
-    xn2 = x / sqrtf(x*x+y*y);
-    yn2 = y / sqrtf(x*x+y*y);
+    {
+        float len = pz_isqrt((long)((x*x+y*y) * 65536.0F)) / 256.0F;
+        xn2 = x / len;
+        yn2 = y / len;
+    }
 
 
     if (fabs(xn2*yn1 - xn1*yn2) < 0.01) {
@@ -5117,8 +5125,13 @@ static void draw_tile(drawing *dr, game_drawstate *ds, const game_ui *ui,
             int ip = (i+1)%order;
             x = coords[2*i+1] - coords[2*ip+1];  /* inwards normal */
             y = coords[2*ip] - coords[2*i];
-            xn[i] = x /sqrtf(x*x+y*y);
-            yn[i] = y /sqrtf(x*x+y*y);
+            /* 0.10: wurzelfrei, siehe oben. */
+            {
+                float len = pz_isqrt((long)((x*x+y*y) * 65536.0F))
+                            / 256.0F;
+                xn[i] = x / len;
+                yn[i] = y / len;
+            }
         }
 
         for (i = 0; i < order; i++) {
@@ -5129,9 +5142,11 @@ static void draw_tile(drawing *dr, game_drawstate *ds, const game_ui *ui,
             dx = dxh*HIGHLIGHT_WIDTH;
             dy = dyh*HIGHLIGHT_WIDTH;
             float len2 = dx*dx + dy*dy;
-            if (len2 < 1) {
-                dx /= sqrtf(len2);
-                dy /= sqrtf(len2);
+            if (len2 < 1 && len2 > 0) {
+                float len = pz_isqrt((long)(len2 * 65536.0F))
+                            / 256.0F;
+                dx /= len;
+                dy /= len;
             }
             innercoords[2*i] = coords[2*i] + round(dx);
             innercoords[2*i+1] = coords[2*i+1] + round(dy);
@@ -5381,10 +5396,12 @@ static void calc_rim_info(struct game_drawstate *ds)
         yn1 = d2->x - d1->x;
         xn2 = d2->y - d3->y;
         yn2 = d3->x - d2->x;
-        length = sqrtf(xn1*xn1 + yn1*yn1);
+        length = pz_isqrt((long)((xn1*xn1 + yn1*yn1)
+                                 * 65536.0F)) / 256.0F;
         xn1 /= length;
         yn1 /= length;
-        length = sqrtf(xn2*xn2 + yn2*yn2);
+        length = pz_isqrt((long)((xn2*xn2 + yn2*yn2)
+                                 * 65536.0F)) / 256.0F;
         xn2 /= length;
         yn2 /= length;
 

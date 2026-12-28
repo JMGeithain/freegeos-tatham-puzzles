@@ -1980,7 +1980,7 @@ static game_state *new_game(midend *me, const game_params *params,
 
 	for (i = 0; i < state->map->ngraph + n; i++) {
 	    bestx[i] = besty[i] = -1;
-	    best[i] = (float)(2*(w+h)+1);
+	    best[i] = (float)((2*(w+h)+1) * (2*(w+h)+1)); /* quadriert (0.10) */
 	    ax[i] = ay[i] = 0.0F;
 	    an[i] = 0;
 	}
@@ -2132,7 +2132,9 @@ static game_state *new_game(midend *me, const game_params *params,
 			    assert(an[gindex] > 0);
 			    dx = ex[i] - ax[gindex];
 			    dy = ey[i] - ay[gindex];
-			    d = (float)sqrt(dx*dx + dy*dy);
+			    /* 0.10: Nur der Vergleich zaehlt, also
+		     * quadratischer Abstand statt sqrt. */
+		    d = dx*dx + dy*dy;
 			    if (d < best[gindex]) {
 				best[gindex] = d;
 				bestx[gindex] = ex[i];

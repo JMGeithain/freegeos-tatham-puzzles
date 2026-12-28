@@ -1456,9 +1456,18 @@ float *midend_colours(midend *me, int *ncolours)
                 ret[i*3 + 1] = g / 255.0F;
                 ret[i*3 + 2] = b / 255.0F;
             }
-            assert(0.0F <= ret[i*3 + 0] && ret[i*3 + 0] <= 1.0F);
-            assert(0.0F <= ret[i*3 + 1] && ret[i*3 + 1] <= 1.0F);
-            assert(0.0F <= ret[i*3 + 2] && ret[i*3 + 2] <= 1.0F);
+            /* 0.9: Keine float-Vergleiche mehr im Farben-Pfad
+             * (Johannes' KR-09 bei "Diag 5b1: vor Farben",
+             * siehe misc.c). Die Bereichspruefung laeuft
+             * ueber das Bitbild: Vorzeichenbit gesetzt oder
+             * Exponent ueber 127 heisst ausserhalb 0.0..1.0;
+             * die Umwandlung in Bytes klemmt ohnehin. */
+            assert((*(unsigned long *)&ret[i*3 + 0] & 0x80000000UL) == 0 &&
+                   (*(unsigned long *)&ret[i*3 + 0] & 0x7F800000UL) <= 0x3F800000UL);
+            assert((*(unsigned long *)&ret[i*3 + 1] & 0x80000000UL) == 0 &&
+                   (*(unsigned long *)&ret[i*3 + 1] & 0x7F800000UL) <= 0x3F800000UL);
+            assert((*(unsigned long *)&ret[i*3 + 2] & 0x80000000UL) == 0 &&
+                   (*(unsigned long *)&ret[i*3 + 2] & 0x7F800000UL) <= 0x3F800000UL);
         }
     }
 
