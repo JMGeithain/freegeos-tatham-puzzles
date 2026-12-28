@@ -101,9 +101,12 @@ static double point_line_distance(long px, long py,
                                   long bx, long by)
 {
     long det = ax*by - bx*ay + bx*py - px*by + px*ay - ax*py;
-    double len;
+    float len;
     det = max(det, -det);
-    len = sqrt(SQ(ax - bx) + SQ(ay - by));
+    /* 0.10: Kantenlaenge ganzzahlig (x256) statt sqrt in
+     * double; grid_nearest_edge laeuft bei jedem Klick
+     * in Loopy/Mines. */
+    len = pz_isqrt((SQ(ax - bx) + SQ(ay - by)) << 16) / 256.0F;
     return det / len;
 }
 
@@ -953,6 +956,60 @@ void grid_find_incentre(grid_face *f)
         return;
 
     /*
+     * 0.9: Achsenparalleles Rechteck (Standard-Quadratgitter
+     * bei Mines und Loopy) ganzzahlig: Incentre ist die
+     * Mitte, Radius die halbe kuerzere Seite. Der allgemeine
+     * Pfad unten rechnet mit sqrt und double-Matrizen
+     * (Mathe-Library); Johannes' KR-09 bei "Diag 5b1: vor
+     * Farben" sitzt in genau diesem Pfad (siehe misc.c).
+     * Andere Gitterformen laufen weiter allgemein.
+     */
+    if (f->order == 4) {
+        int minx = f->dots[0]->x, maxx = minx;
+        int miny = f->dots[0]->y, maxy = miny;
+        int i2;
+        bool rect = true;
+        for (i2 = 1; i2 < 4; i2++) {
+            if (f->dots[i2]->x < minx) minx = f->dots[i2]->x;
+            if (f->dots[i2]->x > maxx) maxx = f->dots[i2]->x;
+            if (f->dots[i2]->y < miny) miny = f->dots[i2]->y;
+            if (f->dots[i2]->y > maxy) maxy = f->dots[i2]->y;
+        }
+        for (i2 = 0; i2 < 4; i2++)
+            if ((f->dots[i2]->x != minx && f->dots[i2]->x != maxx) ||
+                (f->dots[i2]->y != miny && f->dots[i2]->y != maxy))
+                rect = false;
+        if (rect && maxx > minx && maxy > miny) {
+            int w2 = maxx - minx, h2 = maxy - miny;
+            f->ix = (minx + maxx) / 2;
+            f->iy = (miny + maxy) / 2;
+            /* iradius als double-Bitbild von (min(w,h)/2),
+             * ohne Gleitkomma-Operation schreiben. */
+            {
+                int rv = (w2 < h2 ? w2 : h2);
+                unsigned long bits;
+                if (rv == 0) {
+                    bits = 0;
+                } else {
+                    int e = 0;
+                    unsigned long m = (unsigned long)rv;
+                    while (m < 0x100000UL) { m <<= 1; e--; }
+                    /* rv/2 = (m/2^20) * 2^(19+e), m in
+                     * [2^20,2^21); Mantissenbruch m-2^20 steht
+                     * in den oberen 20 Bit der 52-Bit-Mantisse.
+                     * Little-Endian: niederes Wort zuerst. */
+                    bits = ((unsigned long)(1023 + e + 19) << 20) |
+                           (m - 0x100000UL);
+                }
+                *(unsigned long *)&f->iradius = 0;
+                *((unsigned long *)&f->iradius + 1) = bits;
+            }
+            f->has_incentre = true;
+            return;
+        }
+    }
+
+    /*
      * Find the point in the polygon with the maximum distance to any
      * edge or corner.
      *
@@ -1046,7 +1103,7 @@ void grid_find_incentre(grid_face *f)
                          */
                         matrix[3*m+0] = dy;
                         matrix[3*m+1] = -dx;
-                        matrix[3*m+2] = -sqrt((double)dx*dx+(double)dy*dy);
+                        matrix[3*m+2] = -pz_sqrt((double)dx*dx+(double)dy*dy);
                         vector[m] = (double)x1*dy - (double)y1*dx;
                     }
 
@@ -1065,7 +1122,7 @@ void grid_find_incentre(grid_face *f)
                      * to a pair of linear equations in x,y,r of the
                      * form
                      *
-                     *   (x-x1) dy - (y-y1) dx = r sqrt(dx^2+dy^2)
+                     *   (x-x1) dy - (y-y1) dx = r pz_sqrt(dx^2+dy^2)
                      *
                      * We eliminate r between those equations to give
                      * us a single linear equation in x,y describing
@@ -1093,7 +1150,7 @@ void grid_find_incentre(grid_face *f)
 
                         eqs[m][0] = dy;
                         eqs[m][1] = -dx;
-                        eqs[m][2] = -sqrt((double)dx*dx+(double)dy*dy);
+                        eqs[m][2] = -pz_sqrt((double)dx*dx+(double)dy*dy);
                         eqs[m][3] = (double)x1*dy - (double)y1*dx;
                     }
 
@@ -1134,7 +1191,7 @@ void grid_find_incentre(grid_face *f)
                     if (disc >= 0) {
                         double t;
 
-                        disc = sqrt(disc);
+                        disc = pz_sqrt(disc);
 
                         t = (-q[1] + disc) / (2*q[0]);
                         cx[cn] = xt[0]*t + xt[1];
@@ -1173,7 +1230,7 @@ void grid_find_incentre(grid_face *f)
                         int x1 = dots[0]->x, x2 = dots[1]->x;
                         int y1 = dots[0]->y, y2 = dots[1]->y;
                         int dx = x2-x1, dy = y2-y1;
-                        double d = sqrt((double)dx*dx + (double)dy*dy);
+                        double d = pz_sqrt((double)dx*dx + (double)dy*dy);
 
                         xt[1] = (x1+x2)/2.0;
                         yt[1] = (y1+y2)/2.0;
@@ -1191,7 +1248,7 @@ void grid_find_incentre(grid_face *f)
                         int x1 = edgedot1[0]->x, x2 = edgedot2[0]->x;
                         int y1 = edgedot1[0]->y, y2 = edgedot2[0]->y;
                         int dx = x2-x1, dy = y2-y1;
-                        double d = sqrt((double)dx*dx + (double)dy*dy);
+                        double d = pz_sqrt((double)dx*dx + (double)dy*dy);
                         rt[0] = (xt[0]*dy - yt[0]*dx) / d;
                         rt[1] = ((xt[1]-x1)*dy - (yt[1]-y1)*dx) / d;
                     }
@@ -1208,7 +1265,7 @@ void grid_find_incentre(grid_face *f)
                     if (disc >= 0) {
                         double t;
 
-                        disc = sqrt(disc);
+                        disc = pz_sqrt(disc);
 
                         t = (-q[1] + disc) / (2*q[0]);
                         cx[cn] = xt[0]*t + xt[1];
@@ -1402,7 +1459,7 @@ void grid_find_incentre(grid_face *f)
     f->has_incentre = true;
     f->ix = xbest + 0.5;               /* round to nearest */
     f->iy = ybest + 0.5;
-    f->iradius = sqrt(bestdist);
+    f->iradius = pz_sqrt(bestdist);
 }
 
 /* ------ Generate various types of grid ------ */
@@ -1486,7 +1543,7 @@ static grid *grid_new_square(int width, int height, const char *desc)
 }
 
 #define HONEY_TILESIZE 45
-/* Vector for side of hexagon - ratio is close to sqrt(3) */
+/* Vector for side of hexagon - ratio is close to pz_sqrt(3) */
 #define HONEY_A 15
 #define HONEY_B 26
 
@@ -1559,7 +1616,7 @@ static grid *grid_new_honeycomb(int width, int height, const char *desc)
 }
 
 #define TRIANGLE_TILESIZE 18
-/* Vector for side of triangle - ratio is close to sqrt(3) */
+/* Vector for side of triangle - ratio is close to pz_sqrt(3) */
 #define TRIANGLE_VEC_X 15
 #define TRIANGLE_VEC_Y 26
 
@@ -1611,7 +1668,7 @@ static grid *grid_new_triangular(int width, int height, const char *desc)
     int x,y;
     int version = (desc == NULL ? -1 : atoi(desc));
     
-    /* Vector for side of triangle - ratio is close to sqrt(3) */
+    /* Vector for side of triangle - ratio is close to pz_sqrt(3) */
     int vec_x = TRIANGLE_VEC_X;
     int vec_y = TRIANGLE_VEC_Y;
     
@@ -1765,7 +1822,7 @@ static grid *grid_new_triangular(int width, int height, const char *desc)
 }
 
 #define SNUBSQUARE_TILESIZE 18
-/* Vector for side of triangle - ratio is close to sqrt(3) */
+/* Vector for side of triangle - ratio is close to pz_sqrt(3) */
 #define SNUBSQUARE_A 15
 #define SNUBSQUARE_B 26
 
@@ -1884,7 +1941,7 @@ static grid *grid_new_snubsquare(int width, int height, const char *desc)
 }
 
 #define CAIRO_TILESIZE 40
-/* Vector for side of pentagon - ratio is close to (4+sqrt(7))/3 */
+/* Vector for side of pentagon - ratio is close to (4+pz_sqrt(7))/3 */
 #define CAIRO_A 14
 #define CAIRO_B 31
 
@@ -1994,7 +2051,7 @@ static grid *grid_new_cairo(int width, int height, const char *desc)
 }
 
 #define GREATHEX_TILESIZE 18
-/* Vector for side of triangle - ratio is close to sqrt(3) */
+/* Vector for side of triangle - ratio is close to pz_sqrt(3) */
 #define GREATHEX_A 15
 #define GREATHEX_B 26
 
@@ -2132,7 +2189,7 @@ static grid *grid_new_greathexagonal(int width, int height, const char *desc)
 }
 
 #define KAGOME_TILESIZE 18
-/* Vector for side of triangle - ratio is close to sqrt(3) */
+/* Vector for side of triangle - ratio is close to pz_sqrt(3) */
 #define KAGOME_A 15
 #define KAGOME_B 26
 
@@ -2232,7 +2289,7 @@ static grid *grid_new_kagome(int width, int height, const char *desc)
 }
 
 #define OCTAGONAL_TILESIZE 40
-/* b/a approx sqrt(2) */
+/* b/a approx pz_sqrt(2) */
 #define OCTAGONAL_A 29
 #define OCTAGONAL_B 41
 
@@ -2413,7 +2470,7 @@ static grid *grid_new_octagonal2(int width, int height, const char *desc)
 }
 
 #define KITE_TILESIZE 40
-/* b/a approx sqrt(3) */
+/* b/a approx pz_sqrt(3) */
 #define KITE_A 15
 #define KITE_B 26
 
@@ -2537,7 +2594,7 @@ static grid *grid_new_kites(int width, int height, const char *desc)
 }
 
 #define FLORET_TILESIZE 150
-/* -py/px is close to tan(30 - atan(sqrt(3)/9))
+/* -py/px is close to tan(30 - atan(pz_sqrt(3)/9))
  * using py=26 makes everything lean to the left, rather than right
  */
 #define FLORET_PX 75
@@ -2576,7 +2633,7 @@ static grid *grid_new_floret(int width, int height, const char *desc)
 {
     int x, y;
     /* Vectors for sides; weird numbers needed to keep puzzle aligned with window
-     * -py/px is close to tan(30 - atan(sqrt(3)/9))
+     * -py/px is close to tan(30 - atan(pz_sqrt(3)/9))
      * using py=26 makes everything lean to the left, rather than right
      */
     int px = FLORET_PX, py = FLORET_PY;         /* |( 75, -26)| = 79.43 */
@@ -2654,7 +2711,7 @@ static grid *grid_new_floret(int width, int height, const char *desc)
 
 /* DODEC_* are used for dodecagonal and great-dodecagonal grids. */
 #define DODEC_TILESIZE 26
-/* Vector for side of triangle - ratio is close to sqrt(3) */
+/* Vector for side of triangle - ratio is close to pz_sqrt(3) */
 #define DODEC_A 15
 #define DODEC_B 26
 
@@ -2768,7 +2825,7 @@ static void grid_size_greatdodecagonal(int width, int height,
 static grid *grid_new_greatdodecagonal(int width, int height, const char *desc)
 {
     int x, y;
-    /* Vector for side of triangle - ratio is close to sqrt(3) */
+    /* Vector for side of triangle - ratio is close to pz_sqrt(3) */
     int a = DODEC_A;
     int b = DODEC_B;
 
@@ -2887,7 +2944,7 @@ static void grid_size_greatgreatdodecagonal(int width, int height,
 static grid *grid_new_greatgreatdodecagonal(int width, int height, const char *desc)
 {
     int x, y;
-    /* Vector for side of triangle - ratio is close to sqrt(3) */
+    /* Vector for side of triangle - ratio is close to pz_sqrt(3) */
     int a = DODEC_A;
     int b = DODEC_B;
 
@@ -3061,7 +3118,7 @@ static void grid_size_compassdodecagonal(int width, int height,
 static grid *grid_new_compassdodecagonal(int width, int height, const char *desc)
 {
     int x, y;
-    /* Vector for side of triangle - ratio is close to sqrt(3) */
+    /* Vector for side of triangle - ratio is close to pz_sqrt(3) */
     int a = DODEC_A;
     int b = DODEC_B;
 
@@ -3237,12 +3294,12 @@ static const char *grid_validate_desc_penrose_legacy(
 
     penrose_legacy_calculate_size(which, tilesize, width, height,
                                   &outer_radius, &startsz, &depth);
-    inner_radius = (int)(outer_radius - sqrt(width*width + height*height));
+    inner_radius = (int)(outer_radius - pz_sqrt(width*width + height*height));
 
     if (sscanf(desc, "G%d,%d,%d", &xoff, &yoff, &aoff) != 3)
         return "Invalid format grid description string.";
 
-    if (sqrt(xoff*xoff + yoff*yoff) > inner_radius)
+    if (pz_sqrt(xoff*xoff + yoff*yoff) > inner_radius)
         return "Patch offset out of bounds.";
     if ((aoff % 36) != 0 || aoff < 0 || aoff >= 360)
         return "Angle offset out of bounds.";
@@ -3352,7 +3409,7 @@ static grid *grid_new_penrose_legacy(int width, int height, int which,
  * Combinatorial-coordinate generation.
  *
  * We receive coordinates from the generator in the form of x,y pairs
- * each of which is an integer combination of 1 and sqrt(5), but those
+ * each of which is an integer combination of 1 and pz_sqrt(5), but those
  * pairs have different scale units in the x and y directions. The
  * scale units are 1/4 for x and sin(pi/5)/2 for y, which makes their
  * ratio equal to 2 sin(pi/5) ~= 1.1756. We fudge that irrational
@@ -3362,8 +3419,8 @@ static grid *grid_new_penrose_legacy(int width, int height, int which,
  * doesn't accumulate over a large patch of tiling, so it won't make
  * anything end up totally out of place.
  *
- * (However, we compute the subsequent combination of 1 and sqrt(5)
- * exactly, because using an approximation to sqrt(5) _could_ mean
+ * (However, we compute the subsequent combination of 1 and pz_sqrt(5)
+ * exactly, because using an approximation to pz_sqrt(5) _could_ mean
  * that in a sufficiently large patch of tiling two such combinations
  * ended up misordered.)
  *
@@ -3385,7 +3442,7 @@ static grid *grid_new_penrose_legacy(int width, int height, int which,
  * between the two tilings is one that makes them fit about the same
  * number of tiles into the same area - and since tile area is
  * proportional to _square_ of length, it follows that the P2 and P3
- * length unit should differ by a factor of sqrt(phi).
+ * length unit should differ by a factor of pz_sqrt(phi).
  */
 #define PENROSE_XUNIT_P2 37
 #define PENROSE_YUNIT_P2 44

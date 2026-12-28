@@ -3263,7 +3263,10 @@ static void game_print(drawing *dr, const game_state *state, const game_ui *ui,
     /* I don't think this wants a border. */
 
     /* Bridges */
-    loff = ts / (8 * sqrt((state->params.maxb - 1)));
+    /* 0.10: Auch im Druckpfad keine Wurzel in double;
+     * ganzzahlig (x256). */
+    loff = (int)((long)ts * 256 /
+                 (8L * pz_isqrt((long)(state->params.maxb - 1) << 16)));
     print_line_width(dr, ts / 12);
     for (x = 0; x < state->w; x++) {
         for (y = 0; y < state->h; y++) {

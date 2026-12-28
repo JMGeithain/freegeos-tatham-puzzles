@@ -364,7 +364,8 @@ static void enum_grid_squares(const game_params *params, egc_callback callback,
             }
     } else {
         int row, rowlen, other, i, firstix = -1;
-        float theight = (float)(sqrt(3) / 2.0);
+        /* 0.10: Wurzel(3)/2 als Konstante statt Aufruf. */
+        float theight = 0.8660254F;
 
         for (row = 0; row < params->d1 + params->d2; row++) {
             if (row < params->d2) {
@@ -847,8 +848,16 @@ static struct solid *transform_poly(const struct solid *solid, bool flip,
     vmatrix[1] = -vy; vmatrix[4] = vx; vmatrix[7] = 0;
     vmatrix[2] =   0; vmatrix[5] =  0; vmatrix[8] = 1;
 
-    ax = (float)cos(angle);
-    ay = (float)sin(angle);
+    /* 0.10: Rollwinkel immer aus der Ganzzahl-Tabelle
+     * statt cos/sin in double (0.9 vermied nur angle==0;
+     * die Animation lief bei Johannes noch ueber die
+     * Mathe-Library). */
+    {
+        int s10000, c10000;
+        pz_sincos((int)(angle * 5729.57795F), &s10000, &c10000);
+        ax = c10000 / 10000.0F;
+        ay = s10000 / 10000.0F;
+    }
 
     amatrix[0] = 1; amatrix[3] =   0; amatrix[6] =  0;
     amatrix[1] = 0; amatrix[4] =  ax; amatrix[7] = ay;
@@ -1139,14 +1148,15 @@ static char *interpret_move(const game_state *state, game_ui *ui,
          * square's centre.
          */
         int cx, cy;
-        double angle;
+        int angle; /* Hundertstel-Grad (0.10) */
 
         cx = (int)(state->grid->squares[state->current].x * GRID_SCALE) + ds->ox;
         cy = (int)(state->grid->squares[state->current].y * GRID_SCALE) + ds->oy;
 
         if (x == cx && y == cy)
             return MOVE_NO_EFFECT;     /* clicked in exact centre!  */
-        angle = atan2(y - cy, x - cx);
+        /* 0.10: Klickrichtung ganzzahlig statt atan2. */
+        angle = pz_atan2_deg100(y - cy, x - cx);
 
         /*
          * There are three possibilities.
@@ -1169,9 +1179,9 @@ static char *interpret_move(const game_state *state, game_ui *ui,
          */
         if (state->grid->squares[state->current].npoints == 4) {
             /* Square. */
-            if (fabs(angle) > 3*PI/4)
+            if (angle > 13500 || angle < -13500)
                 direction = LEFT;
-            else if (fabs(angle) < PI/4)
+            else if (angle > -4500 && angle < 4500)
                 direction = RIGHT;
             else if (angle > 0)
                 direction = DOWN;
@@ -1179,18 +1189,18 @@ static char *interpret_move(const game_state *state, game_ui *ui,
                 direction = UP;
         } else if (state->grid->squares[state->current].directions[UP] == 0) {
             /* Up-pointing triangle. */
-            if (angle < -PI/2 || angle > 5*PI/6)
+            if (angle < -9000 || angle > 15000)
                 direction = LEFT;
-            else if (angle > PI/6)
+            else if (angle > 3000)
                 direction = DOWN;
             else
                 direction = RIGHT;
         } else {
             /* Down-pointing triangle. */
             assert(state->grid->squares[state->current].directions[DOWN] == 0);
-            if (angle > PI/2 || angle < -5*PI/6)
+            if (angle > 9000 || angle < -15000)
                 direction = LEFT;
-            else if (angle < -PI/6)
+            else if (angle < -3000)
                 direction = UP;
             else
                 direction = RIGHT;
@@ -1299,7 +1309,25 @@ static game_state *execute_move(const game_state *from, const char *move)
         for (i = 0; i < 3; i++)
             dp += (from->solid->normals[f[0]*3+i] *
                    from->solid->normals[f[1]*3+i]);
-        angle = (float)acos(dp);
+        /* 0.10: acos ganzzahlig per Bisektion auf der
+         * Kosinus-Tabelle statt double-Mathe-Library.
+         * dp = Skalarprodukt der Flaechennormalen (-1..1);
+         * Ergebnis als Radiant-float fuer transform_poly. */
+        {
+            int lo = 0, hi = 18000, mid, s10000, c10000;
+            int target = (int)(dp * 10000.0F);
+            if (target > 10000) target = 10000;
+            if (target < -10000) target = -10000;
+            while (lo < hi) {
+                mid = (lo + hi) / 2;
+                pz_sincos(mid, &s10000, &c10000);
+                if (c10000 > target)
+                    lo = mid + 1;
+                else
+                    hi = mid;
+            }
+            angle = lo / 5729.57795F;
+        }
     }
 
     /*
@@ -1671,8 +1699,18 @@ static void game_redraw(drawing *dr, game_drawstate *ds,
         }
 
         for (j = 0; j < poly->order; j++) {
-            coords[j*2] = (int)floor(points[j*2] * GRID_SCALE) + ds->ox;
-            coords[j*2+1] = (int)floor(points[j*2+1] * GRID_SCALE) + ds->oy;
+            /* 0.9: floor (double) durch ganzzahliges Abrunden
+             * ersetzen; Punkte koennen negativ sein, darum
+             * nicht einfach abschneiden. */
+            {
+                float px = points[j*2] * GRID_SCALE;
+                float py = points[j*2+1] * GRID_SCALE;
+                int ix = (int)px, iy = (int)py;
+                if (px < 0 && (float)ix != px) ix--;
+                if (py < 0 && (float)iy != py) iy--;
+                coords[j*2] = ix + ds->ox;
+                coords[j*2+1] = iy + ds->oy;
+            }
         }
 
         /*

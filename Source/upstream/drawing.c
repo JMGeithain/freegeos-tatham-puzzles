@@ -124,7 +124,10 @@ void draw_thick_line(drawing *dr, float thickness,
 	 * thickness empirically compensates for rounding errors, because
 	 * polygon rendering uses integer coordinates.
 	 */
-	float len = sqrt((x2 - x1)*(x2 - x1) + (y2 - y1)*(y2 - y1));
+	/* 0.10: Laenge ganzzahlig (x256) statt Wurzelaufruf. */
+	float len = pz_isqrt((long)(((x2-x1)*(x2-x1) +
+	                             (y2-y1)*(y2-y1)) * 65536.0F))
+	            / 256.0F;
 	float tvhatx = (x2 - x1)/len * (thickness/2 - 0.2F);
 	float tvhaty = (y2 - y1)/len * (thickness/2 - 0.2F);
 	int p[8];
@@ -391,7 +394,10 @@ void print_line_width(drawing *dr, int width)
      * _square root_ of the main puzzle scale. Double the puzzle
      * size, and the line width multiplies by 1.4.
      */
-    DRAWCALL_line_width(dri->pub.api, dr, (float)sqrt(dri->scale) * width);
+    /* 0.10: Skalenwurzel ganzzahlig (x256). */
+    DRAWCALL_line_width(dri->pub.api, dr,
+                        pz_isqrt((long)(dri->scale * 65536.0F))
+                        / 256.0F * width);
 }
 
 void print_line_dotted(drawing *dr, bool dotted)

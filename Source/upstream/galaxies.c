@@ -1267,6 +1267,29 @@ noexpand:
 
 #define MAX_TILE_PERC 20
 
+/*
+ * 0.9: Ganzzahlige Wurzel statt sqrt (double) im
+ * Erzeugungs- und Zeichenpfad (Johannes' KR-09 bei
+ * "Diag 5b1: vor Farben", Verdacht sqrt-/double-Pfad
+ * seiner Umgebung, siehe misc.c).
+ */
+static int galaxies_isqrt(long v)
+{
+    long r = 0, bit = 1L << 16;
+    while (bit > v)
+        bit >>= 2;
+    while (bit) {
+        if (v >= r + bit) {
+            v -= r + bit;
+            r = (r >> 1) + bit;
+        } else {
+            r >>= 1;
+        }
+        bit >>= 2;
+    }
+    return (int)r;
+}
+
 static bool generate_try_block(game_state *state, random_state *rs,
                                int x1, int y1, int x2, int y2)
 {
@@ -1278,7 +1301,7 @@ static bool generate_try_block(game_state *state, random_state *rs,
     /* We limit the maximum size of tiles to be ~2*sqrt(area); so,
      * a 5x5 grid shouldn't have anything >10 tiles, a 20x20 grid
      * nothing >40 tiles. */
-    maxsz = (int)sqrt((double)(state->w * state->h)) * 2;
+    maxsz = galaxies_isqrt((long)state->w * state->h) * 2;
     debug(("generate_try_block, maxsz %d\n", maxsz));
 
     /* Make a static list of the spaces; if any space is already
@@ -3557,13 +3580,16 @@ static void draw_arrow(drawing *dr, game_drawstate *ds,
     int sqdist = ddx*ddx+ddy*ddy;
     if (sqdist == 0)
         return;                        /* avoid division by zero */
-    float vlen = (float)sqrt(sqdist);
-    float xdx = ddx/vlen, xdy = ddy/vlen;
-    float ydx = -xdy, ydy = xdx;
-    int e1x = cx + (int)(xdx*TILE_SIZE/3), e1y = cy + (int)(xdy*TILE_SIZE/3);
-    int e2x = cx - (int)(xdx*TILE_SIZE/3), e2y = cy - (int)(xdy*TILE_SIZE/3);
-    int adx = (int)((ydx-xdx)*TILE_SIZE/8), ady = (int)((ydy-xdy)*TILE_SIZE/8);
-    int adx2 = (int)((-ydx-xdx)*TILE_SIZE/8), ady2 = (int)((-ydy-xdy)*TILE_SIZE/8);
+    /* 0.9: Richtungsvektor als Festkomma (x256) statt
+     * float/sqrt, gleiche Geometrie bis auf Rundung. */
+    int vlen = galaxies_isqrt((long)sqdist << 16); /* Laenge x256 */
+    int xdx = (int)((long)ddx * 65536L / vlen);    /* x256 */
+    int xdy = (int)((long)ddy * 65536L / vlen);
+    int ydx = -xdy, ydy = xdx;
+    int e1x = cx + xdx*TILE_SIZE/(3*256), e1y = cy + xdy*TILE_SIZE/(3*256);
+    int e2x = cx - xdx*TILE_SIZE/(3*256), e2y = cy - xdy*TILE_SIZE/(3*256);
+    int adx = (ydx-xdx)*TILE_SIZE/(8*256), ady = (ydy-xdy)*TILE_SIZE/(8*256);
+    int adx2 = (-ydx-xdx)*TILE_SIZE/(8*256), ady2 = (-ydy-xdy)*TILE_SIZE/(8*256);
 
     draw_line(dr, e1x, e1y, e2x, e2y, col);
     draw_line(dr, e1x, e1y, e1x+adx, e1y+ady, col);
