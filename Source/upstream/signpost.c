@@ -1502,7 +1502,7 @@ struct game_drawstate {
     int w, h, n;
     int *nums, *dirp;
     unsigned int *f;
-    double angle_offset;
+    int angle_offset; /* Hundertstel-Grad (0.10) */
 
     bool dragging;
     int dx, dy;
@@ -1830,7 +1830,7 @@ static game_drawstate *game_new_drawstate(drawing *dr, const game_state *state)
         ds->f[i] = 0;
     }
 
-    ds->angle_offset = 0.0F;
+    ds->angle_offset = 0;
 
     ds->dragging = false;
     ds->dx = ds->dy = 0;
@@ -1850,21 +1850,30 @@ static void game_free_drawstate(drawing *dr, game_drawstate *ds)
 }
 
 /* cx, cy are top-left corner. sz is the 'radius' of the arrow.
- * ang is in radians, clockwise from 0 == straight up. */
-static void draw_arrow(drawing *dr, int cx, int cy, int sz, double ang,
-                       int cfill, int cout)
+ * 0.10: Richtung als Sinus/Kosinus x10000 aus der
+ * Ganzzahl-Tabelle (pz_sincos in misc.c) statt sin/cos in
+ * double - Signpost 0.9 fror bei Johannes beim Erstbild
+ * ein, weil jeder Pfeil so gezeichnet wurde. Der Winkel
+ * laeuft im Uhrzeigersinn ab 0 == geradeaus nach oben. */
+static void draw_arrow_sc(drawing *dr, int cx, int cy, int sz,
+                          int s10000, int c10000,
+                          int cfill, int cout)
 {
     int coords[14];
     int xdx, ydx, xdy, ydy, xdx3, xdy3;
-    double s = sin(ang), c = cos(ang);
 
-    xdx3 = (int)(sz * (c/3 + 1) + 0.5) - sz;
-    xdy3 = (int)(sz * (s/3 + 1) + 0.5) - sz;
-    xdx = (int)(sz * (c + 1) + 0.5) - sz;
-    xdy = (int)(sz * (s + 1) + 0.5) - sz;
+    /* Gerundete Komponenten; das Drittel fuer die
+     * Pfeilschulter wie bisher. */
+    xdx3 = (int)(((long)sz * c10000 + (c10000 >= 0 ? 15000 : -15000))
+                 / 30000);
+    xdy3 = (int)(((long)sz * s10000 + (s10000 >= 0 ? 15000 : -15000))
+                 / 30000);
+    xdx = (int)(((long)sz * c10000 + (c10000 >= 0 ? 5000 : -5000))
+                / 10000);
+    xdy = (int)(((long)sz * s10000 + (s10000 >= 0 ? 5000 : -5000))
+                / 10000);
     ydx = -xdy;
     ydy = xdx;
-
 
     coords[2*0 + 0] = cx - ydx;
     coords[2*0 + 1] = cy - ydy;
@@ -1885,30 +1894,36 @@ static void draw_arrow(drawing *dr, int cx, int cy, int sz, double ang,
 }
 
 static void draw_arrow_dir(drawing *dr, int cx, int cy, int sz, int dir,
-                           int cfill, int cout, double angle_offset)
+                           int cfill, int cout, int angle_offset)
 {
-    double ang = 2.0 * PI * (double)dir / 8.0 + angle_offset;
-    draw_arrow(dr, cx, cy, sz, ang, cfill, cout);
+    int s10000, c10000;
+    /* Acht Richtungen = je 45 Grad, plus Drehversatz der
+     * Loesungs-Animation (Hundertstel-Grad). */
+    pz_sincos(dir * 4500 + angle_offset, &s10000, &c10000);
+    draw_arrow_sc(dr, cx, cy, sz, s10000, c10000, cfill, cout);
 }
 
 /* cx, cy are centre coordinates.. */
 static void draw_star(drawing *dr, int cx, int cy, int rad, int npoints,
-                      int cfill, int cout, double angle_offset)
+                      int cfill, int cout, int angle_offset)
 {
     int *coords, n;
-    double a, r;
 
     assert(npoints > 0);
 
     coords = snewn(npoints * 2 * 2, int);
 
     for (n = 0; n < npoints * 2; n++) {
-        a = 2.0 * PI * ((double)n / ((double)npoints * 2.0)) + angle_offset;
-        r = (n % 2) ? (double)rad/2.0 : (double)rad;
+        int s10000, c10000;
+        /* Aussen-/Innenradius abwechselnd; der halbe Radius
+         * bleibt als Bruch (rad/2) erhalten. */
+        int rnum = (n % 2) ? rad : 2 * rad;
+        pz_sincos(n * 18000 / npoints + angle_offset,
+                  &s10000, &c10000);
 
         /* We're rotating the point at (0, -r) by a degrees */
-        coords[2*n+0] = cx + (int)( r * sin(a));
-        coords[2*n+1] = cy + (int)(-r * cos(a));
+        coords[2*n+0] = cx + (int)((long)rnum * s10000 / 20000);
+        coords[2*n+1] = cy - (int)((long)rnum * c10000 / 20000);
     }
     draw_polygon(dr, coords, npoints*2, cfill, cout);
     sfree(coords);
@@ -1934,7 +1949,7 @@ static int num2col(game_drawstate *ds, int num)
 
 static void tile_redraw(drawing *dr, game_drawstate *ds, int tx, int ty,
                         int dir, int dirp, int num, unsigned int f,
-                        double angle_offset, int print_ink)
+                        int angle_offset, int print_ink)
 {
     int cb = TILE_SIZE / 16, textsz;
     char buf[20];
@@ -2075,44 +2090,36 @@ static void draw_drag_indicator(drawing *dr, game_drawstate *ds,
 {
     int dir, w = ds->w, acol = COL_ARROW;
     int fx = FROMCOORD(ui->dx), fy = FROMCOORD(ui->dy);
-    double ang;
+    int s10000, c10000;
 
     if (validdrag && INGRID(state, fx, fy)) {
         /* If we could move here, lock the arrow to the appropriate direction. */
         dir = ui->drag_is_from ? state->dirs[ui->sy*w+ui->sx] : state->dirs[fy*w+fx];
-
-        ang = (2.0 * PI * dir) / 8.0; /* similar to calculation in draw_arrow_dir. */
+        pz_sincos(dir * 4500, &s10000, &c10000);
     } else {
-        /* Draw an arrow pointing away from/towards the origin cell. */
+        /* Draw an arrow pointing away from/towards the origin cell.
+         * 0.10: Richtungsvektor direkt normieren (ganzzahlige
+         * Wurzel) statt atan in double. Sinus ist der
+         * x-Anteil, Kosinus der negative y-Anteil, weil der
+         * Winkel ab "oben" im Uhrzeigersinn zaehlt. */
         int ox = COORD(ui->sx) + TILE_SIZE/2, oy = COORD(ui->sy) + TILE_SIZE/2;
-        double tana, offset;
-        double xdiff = abs(ox - ui->dx), ydiff = abs(oy - ui->dy);
-
-        if (xdiff == 0) {
-            ang = (oy > ui->dy) ? 0.0F : PI;
-        } else if (ydiff == 0) {
-            ang = (ox > ui->dx) ? 3.0F*PI/2.0F : PI/2.0F;
+        int dx = ui->dx - ox, dy = ui->dy - oy;
+        int len = pz_isqrt((long)dx * dx + (long)dy * dy);
+        if (len == 0) {
+            s10000 = 0;
+            c10000 = 10000;
         } else {
-            if (ui->dx > ox && ui->dy < oy) {
-                tana = xdiff / ydiff;
-                offset = 0.0F;
-            } else if (ui->dx > ox && ui->dy > oy) {
-                tana = ydiff / xdiff;
-                offset = PI/2.0F;
-            } else if (ui->dx < ox && ui->dy > oy) {
-                tana = xdiff / ydiff;
-                offset = PI;
-            } else {
-                tana = ydiff / xdiff;
-                offset = 3.0F * PI / 2.0F;
-            }
-            ang = atan(tana) + offset;
+            s10000 = (int)((long)dx * 10000 / len);
+            c10000 = (int)(-(long)dy * 10000 / len);
         }
-
-        if (!ui->drag_is_from) ang += PI; /* point to origin, not away from. */
-
+        if (!ui->drag_is_from) {
+            /* point to origin, not away from. */
+            s10000 = -s10000;
+            c10000 = -c10000;
+        }
     }
-    draw_arrow(dr, ui->dx, ui->dy, ARROW_HALFSZ, ang, acol, acol);
+    draw_arrow_sc(dr, ui->dx, ui->dy, ARROW_HALFSZ,
+                  s10000, c10000, acol, acol);
 }
 
 static void game_redraw(drawing *dr, game_drawstate *ds,
@@ -2123,11 +2130,11 @@ static void game_redraw(drawing *dr, game_drawstate *ds,
     int x, y, i, w = ds->w, dirp;
     bool force = false;
     unsigned int f;
-    double angle_offset = 0.0;
+    int angle_offset = 0; /* Hundertstel-Grad (0.10) */
     game_state *postdrop = NULL;
 
     if (flashtime > 0.0F)
-        angle_offset = 2.0 * PI * (flashtime / FLASH_SPIN);
+        angle_offset = (int)(36000.0F * flashtime / FLASH_SPIN);
     if (angle_offset != ds->angle_offset) {
         ds->angle_offset = angle_offset;
         force = true;

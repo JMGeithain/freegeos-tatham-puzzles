@@ -2598,16 +2598,20 @@ static void game_free_drawstate(drawing *dr, game_drawstate *ds)
 static void draw_circle_sleepers(drawing *dr, game_drawstate *ds,
                                  float cx, float cy, float r2, float thickness, int c)
 {
-    float qr6 = (float)PI/12, qr3 = (float)PI/6, th, x1, y1, x2, y2;
+    float x1, y1, x2, y2;
     float t6 = THIRDSZ/2.0F, r1 = t6;
     int i;
 
+    /* 0.10: Schwellenwinkel 15+30*i Grad aus der
+     * Ganzzahl-Tabelle statt cos/sin in double (siehe
+     * misc.c); Tracks zeichnet Kurven bei jedem Bild. */
     for (i = 0; i < 12; i++) {
-        th = qr6 + (i*qr3);
-        x1 = r1*(float)cos(th);
-        x2 = r2*(float)cos(th);
-        y1 = r1*(float)sin(th);
-        y2 = r2*(float)sin(th);
+        int s10000, c10000;
+        pz_sincos(1500 + i * 3000, &s10000, &c10000);
+        x1 = r1 * c10000 / 10000.0F;
+        x2 = r2 * c10000 / 10000.0F;
+        y1 = r1 * s10000 / 10000.0F;
+        y2 = r2 * s10000 / 10000.0F;
         draw_thick_line(dr, thickness, cx+x1, cy+y1, cx+x2, cy+y2, c);
     }
 }
@@ -2616,18 +2620,23 @@ static void draw_thick_circle_outline(drawing *dr, float thickness,
                                       float cx, float cy, float r,
                                       int colour)
 {
-    float circ4 = 0.5F * (float)PI * r, ang, x1, y1, x2, y2;
+    float circ4 = 0.5F * (float)PI * r, x1, y1, x2, y2;
     int i, nseg;
 
     nseg = (int)(circ4 / 4.0F)*4; /* ensure a quarter-circle has a whole #segs */
-    ang = 2.0F*(float)PI / nseg;
+    if (nseg < 4)
+        nseg = 4;
 
+    /* 0.10: Segmentwinkel ganzzahlig (Hundertstel-Grad),
+     * Sinus/Kosinus aus der Tabelle statt double. */
     for (i = 0; i < nseg; i++) {
-        float th = ang * i, th2 = ang * (i+1);
-        x1 = cx + r*(float)cos(th);
-        x2 = cx + r*(float)cos(th2);
-        y1 = cy + r*(float)sin(th);
-        y2 = cy + r*(float)sin(th2);
+        int s1, c1, s2, c2;
+        pz_sincos(i * 36000 / nseg, &s1, &c1);
+        pz_sincos((i + 1) * 36000 / nseg, &s2, &c2);
+        x1 = cx + r * c1 / 10000.0F;
+        x2 = cx + r * c2 / 10000.0F;
+        y1 = cy + r * s1 / 10000.0F;
+        y2 = cy + r * s2 / 10000.0F;
         debug(("circ outline: x=%.2f -> %.2f, thick=%.2f\n",
                x1, x2, thickness));
         draw_thick_line(dr, thickness, x1, y1, x2, y2, colour);

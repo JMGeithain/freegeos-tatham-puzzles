@@ -420,6 +420,16 @@ unsigned char *hex2bin(const char *in, int outlen);
  * dflt may be a third value if it needs to be. */
 int getenv_bool(const char *name, int dflt);
 
+/* Ganzzahlige Trigonometrie/Wurzel (0.10): sqrt/sin/cos/
+ * atan in double laufen ueber die GEOS-Mathe-Library und
+ * stuerzen auf Johannes' System ab (siehe misc.c); diese
+ * Helfer rechnen nur mit ganzen Zahlen. Winkel in
+ * Hundertstel-Grad, Sinus/Kosinus x10000. */
+int pz_isqrt(long v);
+double pz_sqrt(double v);
+void pz_sincos(int deg100, int *sin10000, int *cos10000);
+int pz_atan2_deg100(int y, int x);
+
 /* Mixes two colours in specified proportions. */
 void colour_mix(const float src1[3], const float src2[3], float p,
                 float dst[3]);

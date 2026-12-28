@@ -423,7 +423,12 @@ static int penrose_p3_small(penrose_legacy_state *state, int depth, int flip,
 
 double penrose_legacy_side_length(double start_size, int depth)
 {
-  return start_size / pow(PHI, depth);
+  /* 0.10: PHI^depth als Schleife statt pow in double. */
+  double result = start_size;
+  int i;
+  for (i = 0; i < depth; i++)
+    result /= PHI;
+  return result;
 }
 
 /*
@@ -492,7 +497,7 @@ void penrose_legacy_calculate_size(
     else
         tilesize = tilesize * 5 / 4;
 
-    rradius = tilesize * 3.11 * sqrt((double)(w*w + h*h));
+    rradius = tilesize * 3.11 * pz_sqrt((double)(w*w + h*h));
     size = tilesize;
 
     while ((size * INCIRCLE_RADIUS) < rradius) {

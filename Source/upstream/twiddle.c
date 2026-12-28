@@ -1062,7 +1062,9 @@ static float game_anim_length_real(const game_state *oldstate,
      * non-const, but we still need this version to call from within
      * game_redraw which only has a const ui available.
      */
-    return (float)(ANIM_PER_BLKSIZE_UNIT * sqrt(newstate->n-1));
+    /* 0.10: Animationsdauer wurzelfrei (x256). */
+    return ANIM_PER_BLKSIZE_UNIT *
+        (pz_isqrt((long)(newstate->n - 1) << 16) / 256.0F);
 }
 
 static float game_anim_length(const game_state *oldstate,
@@ -1173,8 +1175,14 @@ static void game_redraw(drawing *dr, game_drawstate *ds,
 	rot->ox = rot->cx + rot->cw/2;
 	rot->oy = rot->cy + rot->ch/2;
 	angle = ((-(float)PI/2 * lastr) * (1.0F - animtime / anim_max));
-	rot->c = (float)cos(angle);
-	rot->s = (float)sin(angle);
+	/* 0.10: Drehmatrix aus der Ganzzahl-Tabelle statt
+	 * cos/sin in double (Winkel in Hundertstel-Grad). */
+	{
+	    int s10000, c10000;
+	    pz_sincos((int)(angle * 5729.57795F), &s10000, &c10000);
+	    rot->c = c10000 / 10000.0F;
+	    rot->s = s10000 / 10000.0F;
+	}
 
 	/*
 	 * Sort out the colours of the various sides of the tile.
