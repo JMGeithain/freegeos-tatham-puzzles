@@ -65,6 +65,19 @@ my %size_caps = (
 );
 
 my %allgames = map { $_->{name} => 1 } @games;
+# Hilfe nur, wo groessere Erklaerungen noetig sind (0.11,
+# Johannes: Die Kurzanleitung ersetzt die Hilfe; nur dort,
+# wo es groessere Erklaerungen braucht, eine Hilfe
+# vorsehen, die er in GeoWrite selbst baut). Massstab:
+# Laenge/Komplexitaet der Anleitung. Solo (6043 Byte,
+# Sudoku-Varianten), Bridges (5673, Inselregeln/Bruecken-
+# zaehlung), Black Box (5583, Strahlengang), Mines (4629,
+# viele Optionen), Undead (4456) und Unequal (4438,
+# Sudoku-artig mit Ungleichungen) sind die laengsten;
+# Loopy (3968) kommt wegen der vielen Gitterarten und
+# Optionen dazu. Alle anderen erklaert die Kurzanleitung.
+my %needs_help = map { $_ => 1 }
+    qw(solo bridges blackbox mines undead unequal loopy);
 my %wanted = map { $_ => 1 } @ARGV;
 @games = grep { $wanted{$_->{name}} } @games if @ARGV;
 die "No matching game names\n" unless @games;
@@ -80,7 +93,7 @@ sub quote_c {
     return PuzzlesLocale::quote_c($text) if $language eq 'de';
     $text =~ s/\\/\\\\/g;
     $text =~ s/"/\\"/g;
-    $text =~ s/\r//g;
+    $text =~ s/\r/\\r/g;
     $text =~ s/\n/\\n"\n"/g;
     return '"'.$text.'"';
 }
@@ -163,19 +176,123 @@ for my $game (@games) {
     } elsif ($language eq 'de') {
         die "Missing German help: $name\n";
     }
+    # GEOS-Text kennt \r als Absatzende; \n wuerde im Hilfefenster
+    # spurlos verschwinden und Saetze aneinanderkleben lassen
+    # (Johannes' Befund "Hilfe zu eng"). Einfache Zeilenumbrueche
+    # werden Leerzeichen, Absatzgrenzen bleiben Absaetze.
+    $help =~ s/\r\n/\n/g;
+    $help =~ s/\n\n+/\x01/g;
+    $help =~ s/\n/ /g;
+    $help =~ s/\x01/\r\r/g;
+    # Kurzanleitung (0.11): Startbildschirm wie bei Snake/Vier.
+    # Inhalt sind die ersten Absaetze der Anleitung bis zur
+    # Ueberschrift "Bedienung"/"Controls" (Titelzeilen davor
+    # fallen weg, der Spielname steht schon im Dialog), dazu
+    # ein Schlusssatz mit den Menuewegen. \r ist Absatzende.
+    my $quick = $help;
+    $quick =~ s/\r\r(?:Parameter|Parameters)\r\r.*//s;
+    my @qparas = split /\r\r/, $quick;
+    shift @qparas while @qparas && $qparas[0] !~ /[.!?]\s/ && length($qparas[0]) < 80;
+    $quick = join("\r\r", @qparas);
+    $quick = substr($quick, 0, 2400) if length($quick) > 2400;
+    $quick .= $language eq 'de'
+        ? "\r\rMen\x{fc}s: Spiel (Neu, Kurzanleitung, Info), "
+          . "Typ (Vorgaben, Benutzerdefiniert), Optionen "
+          . "(Einstellungen, Vollbild F11), Kurzanleitung (F1). "
+          . "ESC oder OK schlie\x{df}t dieses Fenster."
+        : "\r\rMenus: Game (New, Quick Start, About), "
+          . "Type (Presets, Custom), Options (Preferences, "
+          . "Full Screen F11), Quick Start (F1). Esc or OK closes "
+          . "this window.";
+    my $quick_literal = quote_c($quick);
+    $quick_literal =~ s/\n/ \\\n/g;
     my $help_literal = quote_c($help);
     $help_literal =~ s/\n/ \\\n/g;
-    write_text("$dir/gamecfg.h", '#define PUZZLE_TITLE '.quote_c($title)."\n".
+    # Diagnose-Fassung (nur auf ausdruecklichen Wunsch ueber
+    # die Umgebungsvariable): dieselbe Codebasis, aber das
+    # Frontend zeigt im "Neu"-Pfad Pruefmarken in der
+    # Statuszeile (siehe geos/puzzle.goc, PUZZLE_DIAGNOSE).
+    # Normaler Bau setzt das Define nicht.
+    my $diag = $ENV{PUZZLES_DIAGNOSE} ? "#define PUZZLE_DIAGNOSE 1\n" : '';
+    # Infobox 0.10: Titel und Menuepunkt heissen "Info ueber
+    # <Spiel>" (englisch "About <Spiel>"), wie Johannes es
+    # verlangt hat; der Infotext mit Herkunft, Lizenz und
+    # Kurzanleitung steht als PUZZLE_ABOUT_TEXT in gamecfg.h
+    # und wird in ein Textobjekt mit Rollbalken eingesetzt
+    # (siehe geos/puzzle.goc). \r ist das Absatzende im
+    # GEOS-Text. Umlaute als \x{..}, damit quote_c sie in die
+    # GEOS-Zeichen umwandelt. Hotkey deutsch 'n' (iNfo), weil
+    # 'I' im Datei-Menue schon die Spiel-ID hat.
+    my $about_title = $language eq 'de' ? "Info \x{fc}ber $title" : "About $title";
+    my $about_hotkey = $language eq 'de' ? 'e' : 'A';
+    # Infobox 0.13 entschlackt (Johannes am 22. Dezember
+    # 2026: "In dem Info ueber sind zu viele Infos, die
+    # dort unnoetig sind und noch entfernt werden
+    # koennen"). Bleibt nur das Noetige: Sammlung,
+    # Original von Simon Tatham, PC/GEOS-Fassung von
+    # Daniel Nesbitt, MIT-Lizenz kurz. Weg: URL,
+    # Originalversionsnummer, Vollbild-/Groessenwache-
+    # Hinweise und der Kurzanleitungstext. Spielname,
+    # Version und JME-Logo stehen schon ueber dem Text.
+    my $about_text = $language eq 'de'
+        ? "Simon Tathams Portable Puzzle Collection\r\r"
+        . "Originalr\x{e4}tsel von Simon Tatham und Mitwirkenden.\r"
+        . "PC/GEOS-Fassung von Daniel Nesbitt.\r"
+        . "MIT-Lizenz."
+        : "Simon Tatham's Portable Puzzle Collection\r\r"
+        . "Original puzzles by Simon Tatham and contributors.\r"
+        . "PC/GEOS edition by Daniel Nesbitt.\r"
+        . "MIT licence.";
+    write_text("$dir/gamecfg.h", $diag.
+        '#define PUZZLE_TITLE '.quote_c($title)."\n".
         '#define PUZZLE_CATEGORY '.quote_c("Tatham$name")."\n".
         '#define PUZZLE_TOKEN '.quote_c($token)."\n".
         '#define PUZZLE_LANGUAGE '.quote_c($language)."\n".
         '#define PUZZLE_MAX_CELLS '.($size_caps{$name} ? $size_caps{$name}[0] : 1600)."\n".
         '#define PUZZLE_MAX_DIM '.($size_caps{$name} ? $size_caps{$name}[1] : 64)."\n".
-        '#define PUZZLE_HELP '.$help_literal."\n");
-        write_text("$dir/gametext.goh", '@visMoniker PuzzleTextMoniker = '.quote_c($title).";\n");
+        '#define PUZZLE_ABOUT_TEXT '.quote_c($about_text)."\n".
+        '#define PUZZLE_NEEDS_HELP '.($needs_help{$name} ? 1 : 0)."\n".
+        '#define PUZZLE_HELPFILE '.quote_c($title)."\n".
+        '#define PUZZLE_QUICK '.$quick_literal."\n");
+        # Hilfe-Datei nur bei den sieben Spielen mit
+        # vorgesehener GeoWrite-Hilfe (0.12, siehe
+        # geos/puzzle.goc): sonst kein Fragezeichen in
+        # Neu/Oeffnen-Box und Dateidialogen.
+        write_text("$dir/gametext.goh",
+            '@visMoniker PuzzleTextMoniker = '.quote_c($title).";\n".
+            '@visMoniker PuzzleAboutTitleMoniker = '.quote_c($about_title).";\n".
+            '@visMoniker PuzzleAboutMenuMoniker = \''.$about_hotkey.'\', '.
+            quote_c($about_title).";\n");
     copy("$root/icons/$name.goh", "$dir/gameicon.goh") or die $!;
     my $frontend = PuzzlesLocale::read_raw("$root/geos/puzzle.goc");
     $frontend = PuzzlesLocale::translate($frontend, $translations, 'puzzle') if $language eq 'de';
+    # Hotkey fuer "Oeffnen" ist deutsch das f (0.12).
+    $frontend =~ s/'O', "\\205ffnen"/'f', "\\205ffnen"/ if $language eq 'de';
+    # Hilfe-Datei nur bei den sieben Hilfe-Spielen (0.12):
+    # Zeile sonst entfernen, damit Neu/Oeffnen-Box und
+    # Dateidialoge kein Fragezeichen zeigen.
+    $frontend =~ s/^\s*ATTR_GEN_HELP_FILE\s*=.*\n//m
+        unless $needs_help{$name};
+    # Hilfeknopf oben rechts nur bei den sieben Hilfe-
+    # Spielen (0.13, Johannes am 22. Dezember 2026: "Bei
+    # Solo fehlt der Hilfeknopf im Hauptspielfeld oben
+    # rechts. bei Bridges und Black Box und bei Mines und
+    # Undead und Unequal bei Loopy auch."). Ohne den
+    # HINT_PRIMARY_NO_HELP_BUTTON setzt die Oberflaeche
+    # ihren echten Hilfe-Knopf (Fragezeichen) oben rechts
+    # ins Hauptfenster; er oeffnet die eingetragene
+    # Hilfedatei (ATTR_GEN_HELP_FILE), also dieselbe
+    # Hilfe wie Spiel > Hilfe und F1, bis zum GeoWrite-
+    # Bau mit der ehrlichen HP-01-Meldung. Bei den
+    # anderen 33 bleibt der Hint und damit kein Knopf.
+    $frontend =~ s/^\s*HINT_PRIMARY_NO_HELP_BUTTON;\n//m
+        if $needs_help{$name};
+    # Umgekehrt der Hilfe-Kontext (0.13): Er loest den
+    # Hilfeknopf der Oberflaeche aus und steht deshalb
+    # nur bei den sieben Hilfe-Spielen; bei den anderen
+    # 33 Zeile entfernen, damit kein Knopf erscheint.
+    $frontend =~ s/^\s*ATTR_GEN_HELP_CONTEXT\s*=.*\n//m
+        unless $needs_help{$name};
     write_text("$dir/puzzle.goc", $frontend);
     run_log("$dir/goc.log", "$tools/goc", '-cw', '-D__GEOS__', "-I$root/geos/include", "-I$root/upstream",
         "-I$root/geos", "-I$dir", "-I$sdk/CInclude", "-I$sdk/CInclude/Ansi", '-w', '-l',
@@ -203,11 +320,48 @@ for my $game (@games) {
         }
     }
     my @selected = ("$dir/puzzle.obj", sort grep { $_ ne "$dir/puzzle.obj" } keys %selected);
+    # 0.9: "library math" ausdruecklich deklarieren wie alle
+    # Referenz-Apps (WatcomCFloat, GeoCalc, GrafCalc). Bisher
+    # kam die Mathe-Library nur transitiv ueber watcomc/ansic
+    # dazu (Glue-Auto-Link); der Float-Stapel pro Thread
+    # (FloatInit) haengt aber an der Benachrichtigung der
+    # math-Library. Johannes' KR-09 bei "Diag 5b1: vor
+    # Farben" passt mechanisch zu einem fehlenden
+    # FP-Stapel-Handle (FloatEnter -> MemLock). Ob das die
+    # Ursache ist, ist unbewiesen; sein Retest entscheidet.
+    # Speicheranmeldung 0.14 (Johannes am 22. Dezember 2026:
+    # KR-16 "Hauptspeicher unterhalb 640 K ist voll", wenn er
+    # Bridges, Black Box, Mines und GeoWecker gleichzeitig
+    # startet). Hauptfehler bis 0.13: Hier stand
+    # "heapspace 16000" ohne k. Glue/Kernel lesen die Zahl
+    # ohne k als Paragraphen (16-Byte-Einheiten), also
+    # 16000 x 16 = 256000 Byte = 250 K Anmeldung je Spiel,
+    # obwohl ein Spiel wirklich nur etwa 45-72 KB resident
+    # braucht. Drei Spiele melden damit schon 750 K an und
+    # sprengen die 640-K-Grenze, egal wie viel RAM eingebaut
+    # ist; in Basebox gingen nur 3-4 Spiele gleichzeitig.
+    # Der Wert stammte aus Daniel Nesbitts 0.3. Jetzt mit k
+    # (Kilobyte): 64k fuer alle Spiele, 96k fuer Loopy,
+    # Mines und Pearl, deren feste HAT-Tabellen allein
+    # 17368 Byte belegen. Snake/Vier melden gar nichts an
+    # (Standard 160 K), Sokoban 60k, Taipei 46k; 64k/96k
+    # liegt also im ueblichen Rahmen und ueber dem
+    # gemessenen Resident-Bedarf.
+    # Stapel 0.14: 24000 Byte war eine unbewiesene
+    # 0.5-Haertung. Tiefste Rekursion: Range etwa 10-13 KB,
+    # Filling etwa 6-8 KB, Solo etwa 3,9 KB, groesste
+    # lokale Puffer 512 Byte; das Original mit 8000 war zu
+    # knapp. Darum 16000 fuer alle, 20000 fuer Filling und
+    # Range mit der tiefsten Rekursion. Der Stapel liegt in
+    # der DGROUP und zaehlt zur Anmeldung dazu, 8000 Byte
+    # weniger je Spiel helfen beim Mehrfachstart direkt.
+    my $heapspace = ($name =~ /^(?:loopy|mines|pearl)$/) ? '96k' : '64k';
+    my $stack = ($name =~ /^(?:filling|range)$/) ? 20000 : 16000;
     my $gp = "name $geode.app\nlongname \"$title\"\ntype appl, process, single\n".
         "class PuzzleProcessClass\nappobj PuzzleApp\n".
-        "export PuzzleApplicationClass\nexport PuzzlePrimaryClass\nexport PuzzleDialogClass\nexport PuzzleDocumentGroupClass\n".
+        "export PuzzleApplicationClass\nexport PuzzlePrimaryClass\nexport PuzzleDialogClass\nexport PuzzleDocumentGroupClass\nexport PuzzleDocumentControlClass\n".
         "tokenchars \"$token\"\ntokenid 0\n".
-        "heapspace 16000\nstack 8000\nlibrary geos\nlibrary ui\nlibrary ansic\n".
+        "heapspace $heapspace\nstack $stack\nlibrary geos\nlibrary ui\nlibrary ansic\nlibrary math\n".
         "resource AppResource ui-object\nresource Interface ui-object\nresource DocumentUI object\n".
         "resource Dialogs ui-object\nresource IconResource data read-only shared\n";
     my (%segments, %far_data);
@@ -226,7 +380,34 @@ for my $game (@games) {
             $segments{$segment->{name}} = 1;
         }
     }
-    # Engine callback pointers use the GEOS movable-call trampoline.
+    # 0.7: Code-Ressourcen wieder beweglich wie im Original
+    # (Daniel Nesbitts 0.3), das "fixed" aus 0.6 wird
+    # zurueckgenommen. Die 0.6-Annahme war falsch: Direkte
+    # Far-Aufrufe zwischen den Code-Ressourcen sind in der
+    # .geo-Datei als GRT_CALL-Relocationen (Info-Byte 0x24,
+    # GRS_RESOURCE + GRT_CALL) eingetragen - bei Fifteen
+    # 471 Stueck in 0.3. Der Kernel ersetzt sie beim Laden
+    # durch ein INT-Trampolin, das die Zielressource laedt
+    # und sperrt, bevor der Aufruf weitergeht; Rueckspruenge
+    # laufen ebenfalls ueber den Kernel. Beweglicher,
+    # verwerfbarer Code ist damit auch fuer direkte Aufrufe
+    # korrekt verdrahtet, und Funktionszeiger gehen ohnehin
+    # ueber ProcCallFixedOrMovable (geos/calls.h). So machen
+    # es auch echte GEOS-Programme wie Sokoban oder der
+    # PDFViewer: beweglicher Code, "fixed" nur fuer kleine
+    # residente Teile.
+    # "fixed" war dagegen teuer: Bei Fifteen stieg die
+    # Fixed-Summe von 7.248 auf 111.684 Byte, 104.468 Byte
+    # Code waren sofort resident und nie verwerfbar. Folge
+    # (in Basebox nachgewiesen): Eine zweite Tatham-App
+    # liess sich bei keiner Speichergroesse (1-16 MB) neben
+    # einer offenen oeffnen (FM-33), GeoWrite mit
+    # beweglichem Code dagegen schon. Alle uebrigen
+    # 0.6-Haertungen (kein Doppel-Erzeugen, verspaetetes
+    # Einpassen, kein verschachteltes Zeichnen, Blitter,
+    # Arena-Ausrichtung, Status-Laengenbegrenzung) bleiben.
+    # Die Absturzursache bei Johannes bleibt unbewiesen;
+    # sein Retest entscheidet.
     $gp .= "resource $_ code read-only shared\n" for sort keys %segments;
     $gp .= "resource $_ data fixed read-only shared\n" for sort keys %far_data;
     write_text("$dir/$name.gp", $gp);

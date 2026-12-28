@@ -20,8 +20,10 @@ my %plain = (0x2013=>'-',0x2014=>'--',0x2018=>"'",0x2019=>"'",
 my %mnemonic = ('File'=>'D','Edit'=>'B','Type'=>'T','Help'=>'H',
     'Restart Game'=>'t','Game ID...'=>'I','Random Seed...'=>'Z',
     'About...'=>'r','Exit'=>'B','Undo'=>'R','Redo'=>'W','Solve'=>'L',
-    'Presets...'=>'V','Custom...'=>'B','Preferences...'=>'E','How to Play...'=>'S',
-    'View'=>'A','Full Screen (F11)'=>'V');
+    'Presets...'=>'V','Presets'=>'V','Custom...'=>'B','Preferences...'=>'E','How to Play...'=>'S',
+    'View'=>'A','Full Screen (F11)'=>'V','Game'=>'S','Options'=>'O',
+    'Quick Start'=>'K','Show Quick Start on Startup'=>'K',
+    'Show on Startup'=>'B');
 
 sub read_raw {
     my ($path) = @_;
@@ -37,7 +39,8 @@ sub write_raw {
 }
 sub quote_c {
     my ($text) = @_;
-    $text =~ s/\r//g;
+    # \r bleibt: Absatzende im GEOS-Hilfetext (0.5)
+
     my $out = '';
     for my $u (unpack('U*', $text)) {
         if (exists $plain{$u}) {
@@ -47,7 +50,7 @@ sub quote_c {
         } elsif ($u < 128) {
             my $c = chr($u);
             $out .= $c eq '\\' ? '\\\\' : $c eq '"' ? '\\"' :
-                $c eq "\n" ? '\\n' : $c eq "\t" ? '\\t' :
+                $c eq "\n" ? '\\n' : $c eq "\r" ? '\\r' : $c eq "\t" ? '\\t' :
                 $u < 32 ? sprintf('\\%03o',$u) : $c;
         } elsif (exists $geos{$u}) {
             $out .= sprintf('\\%03o',$geos{$u});
