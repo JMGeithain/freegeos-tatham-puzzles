@@ -27,7 +27,7 @@ static Boolean failed;
 static char errorText[ERROR_TEXT_LENGTH + 1];
 
 /* Ob der Fehlerweg schon laeuft; die Oberflaeche fragt
- * das vor jedem Engine-Zugriff, damit nach fatal nichts
+ * das vor Engine-Zugriffen, damit nach fatal nichts
  * mehr angefasst wird. */
 Boolean _pascal PuzzleHasFailed(void)
 {

@@ -6,8 +6,9 @@
  * am Dateiende; jede bekommt als erstes Argument die
  * drawing-Struktur, deren handle auf unseren PuzzleDraw
  * zeigt (context). Gezeichnet wird direkt ins Fenster,
- * ohne Bildpuffer: start_draw setzt Ursprung, Ausschnitt
- * und Zeichenwerte, end_draw stellt den alten Zustand
+ * ohne Bildpuffer (0.10, siehe puzzle.goc): start_draw
+ * setzt Ursprung, Ausschnitt und Zeichenwerte, end_draw
+ * stellt den alten Zustand
  * wieder her. Farben kommen als Nummern in eine Palette,
  * die puzzle.goc von der Engine holt; hier werden sie in
  * RGB-Werte verwandelt und nur bei Wechsel gesetzt.
@@ -49,11 +50,10 @@ extern byte _far PuzzleImSetPtrFlags(word changes);
 #pragma aux PuzzleImSetPtrFlags "ImSetPtrFlags" parm [ax] value [al] modify [ax];
 
 /* Mauszeiger verstecken beziehungsweise alten Zustand
- * wiederherstellen, ueber die Kernel-Funktion oben. In
- * diesem Stand hat das Paar keinen Aufrufer in Source/geos;
- * der Blitter unten versteckt den Zeiger ueber den
- * Videotreiber. Rueckgabe ist der alte Flag-Zustand, damit
- * ein aeusseres Verstecken nicht aufgehoben wird. */
+ * wiederherstellen, ueber die Kernel-Funktion oben
+ * (0.6, siehe geos_blitter_save unten, der Aufrufer).
+ * Rueckgabe ist der alte Flag-Zustand, damit ein
+ * aeusseres Verstecken nicht aufgehoben wird. */
 byte _pascal PuzzleDrawHidePointer(void)
 {
     return PuzzleImSetPtrFlags(HIDE_POINTER_FLAG);
@@ -91,21 +91,35 @@ static PuzzleDraw *context(drawing *dr)
     return (PuzzleDraw *)dr->handle;
 }
 
-/* Farbkanal der Engine (0.0 bis 1.0) als Byte 0 bis 255,
- * gerundet; Werte ausserhalb werden geklemmt. */
+/*
+ * 0.9: Farbkanal float 0.0..1.0 als Byte, nur Bitrechnung
+ * statt Gleitkomma (siehe game_mkhighlight in misc.c:
+ * Johannes' KR-09 bei "Diag 5b1: vor Farben"). Das
+ * IEEE-754-Bitbild wird ganzzahlig ausgewertet; Ergebnis
+ * wie bisher gerundet auf 0..255.
+ */
 static word channel(float f)
 {
-    if (f <= 0.0F)
+    unsigned long bits = *(unsigned long *)&f;
+    unsigned long mant;
+    int exp, shift;
+    if (bits & 0x80000000UL)
         return 0;
-    if (f >= 1.0F)
+    exp = (int)((bits >> 23) & 0xFF) - 127;
+    if (exp >= 0)
         return 255;
-    return (word)(f * 255.0F + 0.5F);
+    if (exp < -9)
+        return 0;
+    mant = (bits & 0x7FFFFFUL) | 0x800000UL;
+    shift = 23 - exp;
+    return (word)((mant * 255UL + (1UL << (shift - 1))) >> shift);
 }
 
 /* Palette vorbereiten: Die ersten
  * PUZZLE_CACHED_COLOURS Farben werden einmal in Bytes
- * verwandelt, damit nicht jedes Zeichenelement Gleitkomma
- * rechnet; der Rest wird bei Bedarf umgerechnet (colour).
+ * verwandelt, damit nicht jedes Zeichenelement neu
+ * umrechnet; der Rest wird bei Bedarf umgerechnet
+ * (colour, ganzzahlig seit 0.9).
  * Die Farb-Merker werden zurueckgesetzt, weil eine neue
  * Palette alte Nummern bedeutungslos macht. */
 void _pascal PuzzleDrawPrepareColours(PuzzleDraw *drawP)
@@ -157,15 +171,61 @@ static void colour(PuzzleDraw *drawP, int index, int target)
 
 /* Vor jedem Zeichenlauf: frischen Grafikzustand
  * uebernehmen und alle Merker (Ausschnitt-Tiefe, Schrift,
- * Farben) zuruecksetzen, weil der neue GState nichts vom
- * vorigen weiss. */
+ * Farben, geaenderter Ausschnitt) zuruecksetzen, weil der
+ * neue GState nichts vom vorigen weiss. */
 void _pascal PuzzleDrawReset(PuzzleDraw *drawP, GStateHandle gs)
 {
     drawP->gs = gs;
     drawP->clipDepth = 0;
     drawP->drawing = false;
+    drawP->dirtyValid = false;
     drawP->lastFontSize = 0;
     drawP->lastColour[0] = drawP->lastColour[1] = drawP->lastColour[2] = -1;
+}
+
+/* ------------------------------------------------------------------
+ * Diagnose-Marken 5c bis 5f (nur Diagnose-Fassung, 0.8).
+ *
+ * Johannes' Diagnose-Fifteen (0.7) fror bei "Diag 5: erstes
+ * Zeichnen" mit weisser Spielflaeche ein. Die Marken 5a/5b
+ * setzt puzzle.goc rund um das Einpassen; 5c/5d (vor/nach dem
+ * ersten Polygon bzw. Kreis), 5e (vor dem ersten Text) und 5f
+ * (nach dem letzten Text, am Ende des Zeichenlaufs) muessen
+ * hier in der Zeichenroutine entstehen, weil nur sie weiss,
+ * wann das erste Polygon und der erste Text wirklich kommen.
+ * Der Rueckruf zeigt die Marke sofort in der Statuszeile und
+ * haelt kurz inne (DiagMark in puzzle.goc, VUM_NOW plus kurze
+ * Pause), damit ein Screenshot nach einem Einfrieren die
+ * letzte erreichte Marke zeigt. Aufgerufen wird ueber
+ * dieselbe Bruecke wie alle Rueckrufe in beweglichen Code
+ * (ProcCallFixedOrMovable, siehe geos/calls.h); ein roher
+ * Funktionszeiger-Aufruf waere auf GEOS nicht sicher.
+ * In der normalen Fassung ist diagHook immer 0 und
+ * diagArmed immer falsch, dann passiert hier nichts.
+ * ------------------------------------------------------------------ */
+#define DIAG_MARK_5C 3
+#define DIAG_MARK_5D 4
+#define DIAG_MARK_5E 5
+#define DIAG_MARK_5F 6
+
+void _pascal PuzzleDrawDiagArm(PuzzleDraw *drawP, void *hook)
+{
+    drawP->diagHook = hook;
+    drawP->diagArmed = 1;
+    drawP->diagPolySeen = 0;
+    drawP->diagTextSeen = 0;
+}
+
+void _pascal PuzzleDrawDiagDisarm(PuzzleDraw *drawP)
+{
+    drawP->diagArmed = 0;
+    drawP->diagHook = (void *)0;
+}
+
+static void diag_mark(PuzzleDraw *drawP, int mark)
+{
+    if (drawP->diagArmed && drawP->diagHook)
+        C_CALLBACK(void, drawP->diagHook, mark);
 }
 
 /* Zeichenlauf beginnen: Zustand sichern, Ursprung auf
@@ -220,6 +280,16 @@ static void geos_end_draw(drawing *dr)
     }
     GrRestoreState(drawP->gs);
     drawP->drawing = false;
+    /* Marke 5f: Der ganze Zeichenlauf ist durch, also auch
+     * die letzte Kachel und der letzte Text. Danach kommen
+     * nur noch Aufraeumen und Marke 6 in puzzle.goc. */
+    if (drawP->diagArmed && drawP->diagTextSeen) {
+        /* Erst Marke zeigen, dann abschalten: diag_mark
+         * prueft diagArmed selbst, andersherum kaeme 5f
+         * nie an (im Diagnose-Test aufgefallen). */
+        diag_mark(drawP, DIAG_MARK_5F);
+        drawP->diagArmed = 0;
+    }
     drawP->lastColour[0] = drawP->lastColour[1] = drawP->lastColour[2] = -1;
 }
 
@@ -256,10 +326,11 @@ static int geos_snap_font_size(int fontsize)
 }
 
 /* Text auf dem Spielfeld: Schriftart der Engine
- * (fonttype) wird ignoriert, es gilt die Systemschrift
- * oben. Ausrichtung links/mitte/rechts ueber die gemessene
- * Textbreite, senkrecht ueber die feste Grundlinie.
- * Farbe ist Ziel 2 in colour(). */
+ * (fonttype) wird ignoriert, es gelten die Systemschriften
+ * unten (Berkeley, gross University). Ausrichtung
+ * links/mitte/rechts ueber die gemessene Textbreite,
+ * senkrecht ueber die Grundlinie. Farbe ist Ziel 2 in
+ * colour(). */
 static void geos_text(drawing *dr, int x, int y, int fonttype,
                       int fontsize, int align, int colourIndex,
                       const char *textP)
@@ -272,6 +343,13 @@ static void geos_text(drawing *dr, int x, int y, int fonttype,
     drawP = context(dr);
     if (!drawP->gs || fontsize <= 0)
         return;
+    /* Marke 5e steht vor dem ersten Text, also auch vor dem
+     * Setzen der Schrift: Friert es hier ein, ist es der
+     * Text-/Schriftpfad, nicht mehr Polygon oder Kreis. */
+    if (drawP->diagArmed && !drawP->diagTextSeen) {
+        drawP->diagTextSeen = 1;
+        diag_mark(drawP, DIAG_MARK_5E);
+    }
     size = geos_snap_font_size(fontsize);
     /* Ueber 18 Punkt gibt es Berkeley nicht mehr als Bitmap;
      * dann traegt University in 24 Punkt die grossen Zahlen
@@ -330,62 +408,385 @@ static void geos_line(drawing *dr, int x1, int y1, int x2, int y2,
     GrDrawLine(drawP->gs, x1, y1, x2, y2);
 }
 
+/* ------------------------------------------------------------------
+ * Polygone und Kreise selbst rasterisieren (0.8).
+ *
+ * Warum: Johannes' Diagnose-Fifteen (0.7) fror bei ihm bei
+ * "Diag 5: erstes Zeichnen" mit weisser Spielflaeche ein, ohne
+ * Fehlercode. Das Audit danach zeigte eine perfekte Trennung:
+ * Alle zehn bei ihm fehlerhaften Spiele (Fifteen, Bridges,
+ * Cube, Galaxies, Mines, Loopy, Pearl, Black Box, Untangle,
+ * Net) rufen beim allerersten Bild draw_polygon und/oder
+ * draw_circle auf; alle vier laufenden (Dominosa, Filling,
+ * Flip, Solo) zeichnen beim ersten Bild nur Rechtecke, Linien
+ * und Text. Schrift und Kachelgroesse trennen nicht (beide
+ * Gruppen nutzen University 24, fuenf fehlerhafte Spiele
+ * zeichnen erstbildlich gar keinen Text). Verdacht ist also
+ * der Polygon-/Ellipsen-Pfad des Grafiksystems auf seinem
+ * GLOBALPC (Video-Treiber/ISUI), unter Verschiebung,
+ * Clip-Rechteck, Dither-Farbabbildung und runden Linienenden
+ * aus geos_start_draw. Bewiesen ist das nicht: In Basebox
+ * liess sich das Einfrieren unter keiner Bedingung
+ * nachstellen (1280x1024 ISUI 64K, 545x465, maximiert,
+ * 1/2/4 MB, Motif, 256 Farben und TrueColor).
+ *
+ * Darum zeichnet 0.8 Polygone und Kreise nur noch mit den
+ * beiden Primitiven, die auf seinem System nachweislich
+ * laufen: gefuellte Rechtecke und Linien. Die Treiber-
+ * Aufrufe fuer Polygon- und Ellipsen-Fuellung/-Umriss kommen
+ * im Code nicht mehr vor. Verschiebung und Clip bleiben
+ * unveraendert im GState (geos_start_draw/geos_clip), Farben
+ * kommen weiter ueber colour(), Linienbreite und -stil
+ * gelten fuer den Umriss wie bisher.
+ *
+ * Wie die Fuellung geht (Scanline, Zeile fuer Zeile):
+ * Fuer jede Bildzeile y im Hoehenbereich des Polygons wird
+ * gesammelt, wo die Polygonkanten diese Zeile schneiden.
+ * Eine Kante von (x1,y1) nach (x2,y2) zaehlt fuer die Zeilen
+ * ab ihrem oberen bis vor ihren unteren Endpunkt
+ * (halb-offen: obere Zeile ja, untere nein). So zaehlt ein
+ * gemeinsamer Eckpunkt zweier Kanten nie doppelt, und ein
+ * Rechteck-Polygon fuellt genau seine Hoehe in Zeilen.
+ * Die Schnitt-x-Werte werden der Groesse nach sortiert und
+ * paarweise verbunden: 1. mit 2., 3. mit 4. und so weiter.
+ * Das ist die Even-Odd-Regel (wie vorher ODD_EVEN):
+ * Selbstueberschneidende Polygone bleiben an den Stellen
+ * leer, die eine gerade Anzahl von Kanten kreuzen muss.
+ * Jeder Streifen wird als ein gefuelltes Rechteck von einer
+ * Zeile Hoehe gezeichnet, vom linken Schnitt bis vor den
+ * rechten (rechte Kante gehoert dem Umriss bzw. der
+ * Nachbarflaeche, so gibt es keine doppelt gemalten
+ * Nahtpixel); eine einzelne Spitze (links gleich rechts)
+ * bekommt ein Pixel, damit sie nicht verschwindet.
+ * Schnittpunkte werden in 32-Bit (long) gerechnet und
+ * gerundet; alle Koordinaten werden vorher auf einen
+ * grosszuegigen Bereich geklemmt, damit kein Produkt in
+ * 16 Bit ueberlaeuft. Alle Schleifen sind durch
+ * Hoehenbereich, Punktzahl und eine feste Obergrenze fuer
+ * Schnittpunkte begrenzt.
+ * ------------------------------------------------------------------ */
+#define RASTER_COORD_LIMIT 4096
+#define RASTER_MAX_POINTS 512
+#define RASTER_MAX_CUTS 128
+
+static int raster_clamp(int v)
+{
+    if (v < -RASTER_COORD_LIMIT)
+        return -RASTER_COORD_LIMIT;
+    if (v > RASTER_COORD_LIMIT)
+        return RASTER_COORD_LIMIT;
+    return v;
+}
+
+/* Gefuelltes Polygon als Rechteck-Streifen (siehe oben).
+ * Die Flaechenfarbe muss schon gesetzt sein. */
+static void raster_fill_polygon(PuzzleDraw *drawP, const int *coordsP,
+                                int npoints)
+{
+    /* Fester Puffer statt Speicheranforderung: kein fatal()
+     * bei Speichermangel mitten im Zeichnen. Zeichnen laeuft
+     * nie verschachtelt (Guard in puzzle.goc), der Puffer
+     * wird also nie von zwei Laeufen gleichzeitig benutzt. */
+    static int cuts[RASTER_MAX_CUTS];
+    int i, j, y, ymin, ymax, ncuts, x1, y1, x2, y2, left, right;
+
+    if (npoints < 3)
+        return;
+    if (npoints > RASTER_MAX_POINTS)
+        npoints = RASTER_MAX_POINTS;
+    ymin = RASTER_COORD_LIMIT;
+    ymax = -RASTER_COORD_LIMIT;
+    for (i = 0; i < npoints; ++i) {
+        y = raster_clamp(coordsP[2 * i + 1]);
+        if (y < ymin)
+            ymin = y;
+        if (y > ymax)
+            ymax = y;
+    }
+    /* Zeile fuer Zeile von oben nach unten. Die unterste
+     * Zeile (ymax) bleibt frei: Sie ist die untere Kante,
+     * die der Umriss zieht (halb-offene Regel oben). */
+    for (y = ymin; y < ymax; ++y) {
+        ncuts = 0;
+        for (i = 0; i < npoints; ++i) {
+            j = (i + 1 == npoints) ? 0 : i + 1;
+            x1 = raster_clamp(coordsP[2 * i]);
+            y1 = raster_clamp(coordsP[2 * i + 1]);
+            x2 = raster_clamp(coordsP[2 * j]);
+            y2 = raster_clamp(coordsP[2 * j + 1]);
+            if (y1 == y2)
+                continue;   /* waagerechte Kante schneidet nie */
+            /* Kante nur fuer Zeilen ab oberem, vor unterem Ende. */
+            if (!((y1 <= y && y < y2) || (y2 <= y && y < y1)))
+                continue;
+            if (ncuts >= RASTER_MAX_CUTS)
+                break;
+            /* Schnitt-x auf dieser Zeile, in long gerechnet
+             * (dx und dy sind je hoechstens 8192, das Produkt
+             * bleibt weit unter der 32-Bit-Grenze) und auf
+             * ganze Pixel gerundet, auch bei negativem dx:
+             * Erst den Zaehler um den halben Nenner verschieben,
+             * Vorzeichen von Zaehler und Nenner beachten. */
+            {
+                long num = (long)(x2 - x1) * (long)(y - y1);
+                long den = (long)(y2 - y1);
+                long off;
+                if ((num < 0) == (den < 0))
+                    off = (num + den / 2) / den;
+                else
+                    off = (num - den / 2) / den;
+                cuts[ncuts++] = raster_clamp(x1 + (int)off);
+            }
+        }
+        /* Schnittpunkte aufsteigend sortieren (Einfuege-
+         * Sortierung; es sind je Zeile nur wenige). */
+        for (i = 1; i < ncuts; ++i) {
+            int v = cuts[i];
+            for (j = i - 1; j >= 0 && cuts[j] > v; --j)
+                cuts[j + 1] = cuts[j];
+            cuts[j + 1] = v;
+        }
+        /* Paarweise verbinden (Even-Odd): Streifen vom linken
+         * Schnitt bis vor den rechten; Spitze = ein Pixel. */
+        for (i = 0; i + 1 < ncuts; i += 2) {
+            left = cuts[i];
+            right = cuts[i + 1];
+            if (right > left)
+                GrFillRect(drawP->gs, left, y, right, y + 1);
+            else
+                GrFillRect(drawP->gs, left, y, left + 1, y + 1);
+        }
+    }
+}
+
 /* Polygon: erst fuellen (gerade/ungerade Regel), dann
  * Umriss, jeweils nur wenn die Farbnummer nicht -1 ist.
- * Die Koordinatenpaare der Engine passen direkt auf das
- * GEOS-Point-Format (siehe Layout-Pruefung oben). */
+ * Seit 0.8 selbst rasterisiert statt ueber den Treiber
+ * (siehe den grossen Kommentar oben). */
 static void geos_polygon(drawing *dr, const int *coordsP, int npoints,
                          int fillcolour, int outlinecolour)
 {
     PuzzleDraw *drawP;
+    int i, j;
 
     drawP = context(dr);
     if (!drawP->gs || npoints <= 0)
         return;
-    if (fillcolour >= 0) {
-        colour(drawP, fillcolour, 0);
-        GrFillPolygon(drawP->gs, ODD_EVEN, (const Point *)coordsP, npoints);
+    /* Marken 5c/5d: vor und nach dem ersten Polygon (bzw.
+     * Kreis, siehe geos_circle). Friert es dazwischen ein,
+     * steht 5c im Screenshot und der Verdacht ist bewiesen;
+     * kommt 5d, war das erste Polygon unschuldig. */
+    if (drawP->diagArmed && !drawP->diagPolySeen) {
+        drawP->diagPolySeen = 1;
+        diag_mark(drawP, DIAG_MARK_5C);
+        if (fillcolour >= 0 && npoints >= 3) {
+            colour(drawP, fillcolour, 0);
+            raster_fill_polygon(drawP, coordsP, npoints);
+        }
+        if (outlinecolour >= 0) {
+            colour(drawP, outlinecolour, 1);
+            for (i = 0; i < npoints; ++i) {
+                j = (i + 1 == npoints) ? 0 : i + 1;
+                GrDrawLine(drawP->gs,
+                           raster_clamp(coordsP[2 * i]),
+                           raster_clamp(coordsP[2 * i + 1]),
+                           raster_clamp(coordsP[2 * j]),
+                           raster_clamp(coordsP[2 * j + 1]));
+            }
+        }
+        diag_mark(drawP, DIAG_MARK_5D);
+        return;
     }
+    if (fillcolour >= 0 && npoints >= 3) {
+        colour(drawP, fillcolour, 0);
+        raster_fill_polygon(drawP, coordsP, npoints);
+    }
+    /* Umriss als Linienzug Kante fuer Kante, geschlossen
+     * vom letzten Punkt zurueck zum ersten. Linien laufen
+     * auf Johannes' System nachweislich (alle laufenden
+     * Spiele zeichnen welche), Polygon-Umriss des Treibers
+     * wird nicht mehr benutzt. */
     if (outlinecolour >= 0) {
         colour(drawP, outlinecolour, 1);
-        GrDrawPolygon(drawP->gs, (const Point *)coordsP, npoints);
+        for (i = 0; i < npoints; ++i) {
+            j = (i + 1 == npoints) ? 0 : i + 1;
+            GrDrawLine(drawP->gs,
+                       raster_clamp(coordsP[2 * i]),
+                       raster_clamp(coordsP[2 * i + 1]),
+                       raster_clamp(coordsP[2 * j]),
+                       raster_clamp(coordsP[2 * j + 1]));
+        }
     }
 }
 
-/* Kreis als Ellipse mit gleichem Breiten- und
- * Hoehenradius; Fuellung und Umriss wie beim Polygon
- * getrennt abschaltbar. Radius 0 ergibt einen Punkt. */
+/* Wurzel aus einer nichtnegativen 32-Bit-Zahl, abgerundet.
+ * Newton-Verfahren mit begrenzter Schrittzahl; der Startwert
+ * ist der Radius selbst, also konvergiert es in wenigen
+ * Schritten von oben gegen die Wurzel. */
+static int raster_isqrt(long v)
+{
+    long r, next;
+    int i;
+
+    if (v <= 0)
+        return 0;
+    r = v;
+    if (r > 8192L)
+        r = 8192L;
+    for (i = 0; i < 24; ++i) {
+        next = (r + v / r) / 2;
+        if (next >= r)
+            break;
+        r = next;
+    }
+    while ((r + 1) * (r + 1) <= v)
+        ++r;
+    while (r * r > v)
+        --r;
+    return (int)r;
+}
+
+/* Kreis: Fuellung zeilenweise, Umriss als Liniensegmente
+ * (0.8, siehe oben); beides wie beim Polygon getrennt
+ * abschaltbar. Radius 0 ergibt einen Punkt. */
 static void geos_circle(drawing *dr, int cx, int cy, int radius,
                         int fillcolour, int outlinecolour)
 {
     PuzzleDraw *drawP;
+    int dy, half, prevX, prevY, firstX, firstY, x, y, steps, i;
+    int diagFirst;
 
     drawP = context(dr);
     if (!drawP->gs || radius < 0)
         return;
+    cx = raster_clamp(cx);
+    cy = raster_clamp(cy);
+    if (radius > RASTER_COORD_LIMIT)
+        radius = RASTER_COORD_LIMIT;
+    /* Marken 5c/5d wie beim Polygon: Ein Kreis kann das
+     * erste verdächtige Primitiv sein (Bridges, Loopy,
+     * Pearl, Untangle zeichnen zuerst Kreise). */
+    diagFirst = 0;
+    if (drawP->diagArmed && !drawP->diagPolySeen) {
+        drawP->diagPolySeen = 1;
+        diagFirst = 1;
+        diag_mark(drawP, DIAG_MARK_5C);
+    }
+    if (radius == 0) {
+        /* Punkt: ein Pixel in Fuell- bzw. Umrissfarbe. */
+        if (fillcolour >= 0) {
+            colour(drawP, fillcolour, 0);
+            GrFillRect(drawP->gs, cx, cy, cx + 1, cy + 1);
+        } else if (outlinecolour >= 0) {
+            colour(drawP, outlinecolour, 1);
+            GrDrawLine(drawP->gs, cx, cy, cx, cy);
+        }
+        if (diagFirst)
+            diag_mark(drawP, DIAG_MARK_5D);
+        return;
+    }
+    /* Fuellung zeilenweise wie beim Polygon: Fuer jede Zeile
+     * im Abstand dy von der Mitte ist die halbe Breite die
+     * Wurzel aus r*r - dy*dy (Kreisgleichung), gerechnet in
+     * long (r ist hoechstens 4096, r*r passt in 32 Bit).
+     * Der Streifen reicht von cx-half bis vor cx+half+1,
+     * damit die Zeile symmetrisch um die Mitte liegt und
+     * der Kreis insgesamt 2*r+1 Pixel breit und hoch wird,
+     * wie die fruehere Ellipsen-Fuellung von cx-r bis cx+r. */
     if (fillcolour >= 0) {
         colour(drawP, fillcolour, 0);
-        GrFillEllipse(drawP->gs, cx - radius, cy - radius,
-                      cx + radius, cy + radius);
+        for (dy = -radius; dy <= radius; ++dy) {
+            half = raster_isqrt((long)radius * radius -
+                                (long)dy * dy);
+            GrFillRect(drawP->gs, cx - half, cy + dy,
+                       cx + half + 1, cy + dy + 1);
+        }
     }
+    /* Umriss als Liniensegmente rund um den Kreis: Die Zahl
+     * der Segmente waechst mit dem Radius (etwa alle 6 Grad
+     * bei grossen Kreisen, mindestens 12), begrenzt auf 72,
+     * damit die Schleife auch bei Riesenradien endet. Die
+     * Punkte kommen aus einer festen Sinus-Tabelle fuer den
+     * ersten Quadranten (Werte mal 1000), die anderen drei
+     * Quadranten entstehen durch Spiegeln; so braucht der
+     * Umriss keine Gleitkomma-Rechnung. */
     if (outlinecolour >= 0) {
+        static const short sinTab[19] = {
+            0, 87, 174, 259, 342, 423, 500, 574, 643, 707,
+            766, 819, 866, 906, 940, 966, 985, 996, 1000
+        };
         colour(drawP, outlinecolour, 1);
-        GrDrawEllipse(drawP->gs, cx - radius, cy - radius,
-                      cx + radius, cy + radius);
+        steps = radius / 2;
+        if (steps < 12)
+            steps = 12;
+        if (steps > 72)
+            steps = 72;
+        /* steps durch 4 teilbar machen (Quadranten). */
+        steps = (steps + 3) / 4 * 4;
+        prevX = firstX = cx + radius;
+        prevY = firstY = cy;
+        for (i = 1; i <= steps; ++i) {
+            int quad = (i * 4) / steps;      /* 0..3, am Ende 4 */
+            int within = i - quad * (steps / 4);
+            int idx = (within * 18) / (steps / 4);
+            int s = sinTab[idx];
+            int c = sinTab[18 - idx];
+            int dx, ddy;
+            if (quad == 0)      { dx = c;  ddy = s; }
+            else if (quad == 1) { dx = -s; ddy = c; }
+            else if (quad == 2) { dx = -c; ddy = -s; }
+            else                { dx = s;  ddy = -c; }
+            /* Gerundet auf ganze Pixel (Vorzeichen beachten). */
+            /* long-Rechnung: Radius mal Tabellenwert (bis
+             * 4096 mal 1000) wuerde 16 Bit sprengen. */
+            x = cx + (int)(dx >= 0 ? ((long)radius * dx + 500) / 1000
+                                   : -(((long)radius * -dx + 500) / 1000));
+            y = cy + (int)(ddy >= 0 ? ((long)radius * ddy + 500) / 1000
+                                    : -(((long)radius * -ddy + 500) / 1000));
+            if (i == steps) {
+                x = firstX;
+                y = firstY;
+            }
+            GrDrawLine(drawP->gs, prevX, prevY, x, y);
+            prevX = x;
+            prevY = y;
+        }
     }
+    if (diagFirst)
+        diag_mark(drawP, DIAG_MARK_5D);
 }
 
-/* Die Engine meldet hier einen geaenderten Ausschnitt.
- * Weil direkt ins Fenster gezeichnet wird, ist schon
- * alles sichtbar; es gibt nichts nachzutragen. */
+/* Geaenderten Ausschnitt merken (0.10): Die Engines rufen
+ * draw_update fuer jede geaenderte Kachel auf. Frueher war
+ * das hier ein Leerlauf, weil direkt auf den Bildschirm
+ * gezeichnet wurde - sichtbar als mehrfaches Aufbauen und
+ * Flackern (Johannes, 20. Dezember 2026). Jetzt zeichnet
+ * das Frontend in einen Bildpuffer und gibt danach nur die
+ * hier gesammelte Vereinigung aller Ausschnitte eines
+ * Zeichenlaufs in einem Stueck aus. */
 static void geos_update(drawing *dr, int x, int y, int width, int height)
 {
-    /* GEOS primitives draw synchronously; no backing surface needs flushing. */
-    IGNOREARG(dr);
-    IGNOREARG(x);
-    IGNOREARG(y);
-    IGNOREARG(width);
-    IGNOREARG(height);
+    PuzzleDraw *drawP;
+
+    drawP = context(dr);
+    if (width <= 0 || height <= 0)
+        return;
+    if (!drawP->dirtyValid) {
+        drawP->dirtyX = x;
+        drawP->dirtyY = y;
+        drawP->dirtyR = x + width;
+        drawP->dirtyB = y + height;
+        drawP->dirtyValid = true;
+        return;
+    }
+    if (x < drawP->dirtyX)
+        drawP->dirtyX = x;
+    if (y < drawP->dirtyY)
+        drawP->dirtyY = y;
+    if (x + width > drawP->dirtyR)
+        drawP->dirtyR = x + width;
+    if (y + height > drawP->dirtyB)
+        drawP->dirtyB = y + height;
 }
 
 /* Ausschnitt enger setzen: Zustand sichern und mit dem
@@ -487,28 +888,31 @@ static void geos_blitter_free(drawing *dr, blitter *blP)
 }
 
 /* Hintergrund sichern, bevor ein gezogenes Teil darueber
- * gemalt wird. Der Mauszeiger wird ueber den Videotreiber
- * versteckt, damit er nicht im Bild landet, und in jedem
- * Weg wieder gezeigt. Jede Kachel wird auf das Spielfeld
- * beschnitten; was ganz ausserhalb liegt, bleibt leer.
- * Alte Bitmaps derselben Kachel werden vorher freigegeben.
- * Kein Speicher fuer eine Kachel ist fatal. */
+ * gemalt wird. Der Mauszeiger wird ueber die
+ * Kernel-Funktion versteckt, damit er nicht im Bild
+ * landet, und in jedem Weg wieder gezeigt. Jede Kachel
+ * wird auf das Spielfeld beschnitten; was ganz ausserhalb
+ * liegt, bleibt leer. Alte Bitmaps derselben Kachel werden
+ * vorher freigegeben; kein Speicher fuer eine Kachel
+ * laesst sie leer statt fatal zu enden (Haertung 0.5). */
 static void geos_blitter_save(drawing *dr, blitter *blP, int x, int y)
 {
     PuzzleDraw *drawP;
     BlitTile *tileP;
     int row, col, i, sx, sy, right, bottom;
     XYSize copied;
-    void _far *videoStrategy;
+    byte previousFlags;
 
     drawP = context(dr);
     if (!drawP->gs)
         return;
-    videoStrategy = (void _far *)0;
-    WinGetInfo(GrGetWinHandle(drawP->gs), WIT_STRATEGY, &videoStrategy);
-    if (!videoStrategy)
-        fatal("Could not find the drawing display driver");
-    PuzzleVideoPointerCall(&videoStrategy, VID_HIDE_POINTER);
+    /* 0.6: Zeiger ueber die Kernelfunktion verstecken statt
+     * direkt in die Video-Treiber-Strategie zu springen. Der
+     * direkte Sprung (ES:BX, DI=Operation) haengt am genauen
+     * Treiber; auf Johannes' GLOBALPC zeigten sich bei Cube
+     * Grafikstreifen und Einfrieren. ImSetPtrFlags ist der
+     * vorgesehene Weg und stellt den alten Zustand wieder her. */
+    previousFlags = PuzzleDrawHidePointer();
     i = 0;
     for (row = 0; row < blP->rows; ++row) {
         for (col = 0; col < blP->columns; ++col) {
@@ -533,12 +937,15 @@ static void geos_blitter_save(drawing *dr, blitter *blP, int x, int y)
             tileP->bitmapH = GrGetBitmap(drawP->gs, sx, sy,
                                          right - sx, bottom - sy, &copied);
             if (!tileP->bitmapH) {
-                PuzzleVideoPointerCall(&videoStrategy, VID_SHOW_POINTER);
-                fatal("Not enough memory for a drag bitmap");
+                /* Haertung 0.5: Kein Speicher fuer die Zieh-
+                 * Momentaufnahme ist kein Grund, das Programm
+                 * zu beenden. Die Kachel bleibt leer, das
+                 * Spielfeld zeichnet sich danach neu. */
+                continue;
             }
         }
     }
-    PuzzleVideoPointerCall(&videoStrategy, VID_SHOW_POINTER);
+    PuzzleDrawRestorePointer(previousFlags);
 }
 
 /* Gesicherten Hintergrund wieder hinlegen: jede
@@ -563,7 +970,7 @@ static void geos_blitter_load(drawing *dr, blitter *blP, int x, int y)
             continue;
         bitmapP = MemLock(tileP->bitmapH);
         if (!bitmapP)
-            fatal("Could not lock a drag bitmap");
+            continue;       /* Kachel nicht sperrbar: ueberspringen */
         GrDrawBitmap(drawP->gs, x + tileP->x, y + tileP->y,
                       bitmapP, (void *)0);
         MemUnlock(tileP->bitmapH);

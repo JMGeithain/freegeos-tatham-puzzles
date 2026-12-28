@@ -1,0 +1,20 @@
+Hilfe-Texte der Tatham Puzzles 0.12
+==================================
+
+Die Kurzanleitung im Programm ersetzt die Hilfe als
+Regelfall; diese Texte sind keine benoetigte Hilfe.
+Nur sieben Spiele mit groesseren Erklaerungen haben
+zusaetzlich "Hilfe" im Spiel-Menue fuer die in
+GeoWrite zu bauende Hilfedatei (USERDATA\HELP):
+Solo, Bridges, Black Box, Mines, Undead, Unequal
+und Loopy. Ihre Textdateien (solo.txt, bridges.txt,
+blackbox.txt, mines.txt, undead.txt, unequal.txt,
+loopy.txt) sind die Vorlage fuer diesen Bau.
+
+Je Spiel eine Textdatei Deutsch (Ordner Deutsch) und
+Englisch (Ordner English), 40 + 40 Dateien. Format:
+CP850, CR+LF als Zeilenenden, 8.3-Dateinamen, damit
+sie sich in GeoWrite oeffnen und kopieren lassen.
+
+Original: Simon Tatham und Mitwirkende, MIT-Lizenz.
+PC/GEOS-Fassung 0.3: Daniel Nesbitt.

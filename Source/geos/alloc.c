@@ -1,4 +1,12 @@
-/* Locked, coalescing GEOS arenas for the upstream engines' stable pointers. */
+/* Locked, coalescing GEOS arenas for the upstream engines' stable pointers.
+ *
+ * Haertung 0.5 (Absturzberichte KR-07/KR-09 bei "Neu" auf
+ * Johannes' GLOBALPC, hier nicht reproduziert): Jeder Zeiger
+ * wird vor dem Freigeben gegen die Arena-Grenzen und den
+ * Blockkopf geprueft. Ein ungueltiger oder doppelt freigegebener
+ * Zeiger wird ignoriert, statt ueber fatal() das Programm zu
+ * beenden oder die Arena-Liste zu beschaedigen; ein beschaedigter
+ * Blockkopf bricht die Suche ab, statt endlos weiterzulaufen. */
 /*
  * Lesehilfe: Speicher fuer die Engine. Sie fordert viele
  * kleine Bloecke an und haelt Zeiger darauf fest; GEOS
@@ -8,10 +16,11 @@
  * Bloecke werden geteilt, Nachbarn beim Freigeben
  * zusammengelegt, eine leere Arena geht an GEOS zurueck.
  * Jeder Block traegt einen Kopf (Groesse, frei/belegt)
- * direkt vor den Nutzdaten. Fehler sind fatal (errors.c),
- * weil die Engine mit Fehlschlaegen beim Anfordern nicht
- * rechnet; die Groessenwache in puzzle.goc soll verhindern,
- * dass es so weit kommt.
+ * direkt vor den Nutzdaten. Anfordern ist fatal (errors.c),
+ * weil die Engine mit Fehlschlaegen dabei nicht rechnet;
+ * die Groessenwache in puzzle.goc soll verhindern, dass
+ * es so weit kommt. Ungueltiges Freigeben wird dagegen
+ * ignoriert (Haertung oben).
  */
 #include <geos.h>
 #include <heap.h>
@@ -26,18 +35,19 @@
 #define MAX_BLOCK_BYTES 32752
 
 /* Arena-Kopf am Anfang jedes GEOS-Blocks: naechste Arena,
- * eigenes Handle zum Freigeben, Gesamtgroesse und Zahl der
- * belegten Bloecke (live). Bei live gleich 0 wird die
- * Arena zurueckgegeben. */
+ * eigenes Handle zum Freigeben, Gesamtgroesse, Zahl der
+ * belegten Bloecke (live) und ein Fuellwort. Bei live
+ * gleich 0 wird die Arena zurueckgegeben. */
 typedef struct Arena {
     struct Arena *nextP;
     MemHandle handleH;
     word bytes;
     word live;
+    word reserved;      /* Kopf auf 12 Byte, Bloecke 4-ausgerichtet */
 } Arena;
 
 /* Blockkopf vor jedem Stueck Speicher: Nutzgroesse in
- * Byte (gerade, siehe smalloc) und frei/belegt. Der
+ * Byte (Vielfaches von 4, siehe smalloc) und frei/belegt. Der
  * naechste Block folgt direkt hinter den Nutzdaten. */
 typedef struct Block {
     word bytes;
@@ -48,12 +58,12 @@ typedef struct Block {
 static Arena *arenasP;
 
 /* Speicher anfordern, immer genullt, weil die Engine
- * sich darauf verlaesst. Ablauf: Groesse auf gerade Byte
- * runden, in allen Arenen den ersten passenden freien
- * Block nehmen (und den Rest abspalten, wenn noch ein
- * Kopf plus 2 Byte uebrig bleiben), sonst eine neue Arena
- * holen, als einen freien Block einrichten und den
- * Aufruf wiederholen. 0 Byte ergibt NULL, ueber der
+ * sich darauf verlaesst. Ablauf: Groesse auf ein
+ * Vielfaches von 4 runden, in allen Arenen den ersten
+ * passenden freien Block nehmen (und den Rest abspalten,
+ * wenn noch ein Kopf plus 2 Byte uebrig bleiben), sonst
+ * eine neue Arena holen, als einen freien Block
+ * einrichten und den Aufruf wiederholen. 0 Byte ergibt NULL, ueber der
  * Grenze ist fatal. */
 void *smalloc(size_t size)
 {
@@ -67,11 +77,16 @@ void *smalloc(size_t size)
 
     if (!size) return (void *)0;
     if (size > MAX_BLOCK_BYTES) fatal("Puzzle allocation exceeds 32 KB");
-    needed = (word)((size + 1) & ~1);
+    /* 0.6: Vier Byte Ausrichtung, damit Zeiger, dword und
+     * float in den Bloecken immer ausgerichtet liegen. */
+    needed = (word)((size + 3) & ~3);
     for (arenaP = arenasP; arenaP; arenaP = arenaP->nextP) {
         endP = (char *)arenaP + arenaP->bytes;
         for (blockP = (Block *)(arenaP + 1); (char *)blockP < endP;
              blockP = (Block *)((char *)(blockP + 1) + blockP->bytes)) {
+            if (!blockP->bytes || (blockP->bytes & 1) ||
+                (char *)(blockP + 1) + blockP->bytes > endP)
+                break;              /* beschaedigter Blockkopf */
             if (blockP->free && blockP->bytes >= needed) {
                 if (blockP->bytes >= needed + sizeof(Block) + 2) {
                     splitP = (Block *)((char *)(blockP + 1) + needed);
@@ -88,9 +103,11 @@ void *smalloc(size_t size)
     }
     bytes = needed + sizeof(Arena) + sizeof(Block);
     if (bytes < ARENA_BYTES) bytes = ARENA_BYTES;
+    bytes = (word)((bytes + 3) & ~3);
     arenaH = MemAlloc(bytes, HF_SHARABLE, HAF_ZERO_INIT);
     if (!arenaH) fatal("Not enough memory for this puzzle");
     arenaP = (Arena *)MemLock(arenaH);
+    if (!arenaP) fatal("Not enough memory for this puzzle");
     arenaP->nextP = arenasP;
     arenaP->handleH = arenaH;
     arenaP->bytes = bytes;
@@ -107,8 +124,8 @@ void *smalloc(size_t size)
  * aus der Liste genommen und an GEOS zurueckgegeben; sonst
  * werden benachbarte freie Bloecke zusammengelegt, damit
  * groessere Anforderungen wieder Platz finden. NULL ist
- * erlaubt, ein fremder oder doppelt freigegebener Zeiger
- * ist in diesem Stand fatal. */
+ * erlaubt; ein fremder, veralteter oder doppelt
+ * freigegebener Zeiger wird ignoriert (Haertung oben). */
 void sfree(void *ptrP)
 {
     Arena *arenaP;
@@ -124,9 +141,16 @@ void sfree(void *ptrP)
         if (PtrToSegment(arenaP) == PtrToSegment(ptrP)) break;
         previousP = arenaP;
     }
-    if (!arenaP) fatal("Invalid puzzle memory pointer");
+    if (!arenaP) return;            /* veralteter Zeiger: ignorieren */
+    if ((char *)ptrP < (char *)(arenaP + 1) + sizeof(Block) ||
+        (char *)ptrP >= (char *)arenaP + arenaP->bytes)
+        return;                     /* ausserhalb der Arena */
     blockP = (Block *)ptrP - 1;
-    if (blockP->free) fatal("Puzzle memory freed twice");
+    if (blockP->free) return;       /* doppelt freigegeben: ignorieren */
+    if (!blockP->bytes || (blockP->bytes & 1) ||
+        (char *)(blockP + 1) + blockP->bytes >
+            (char *)arenaP + arenaP->bytes)
+        return;                     /* Blockkopf beschaedigt */
     blockP->free = 1;
     arenaP->live--;
     if (!arenaP->live) {
@@ -140,6 +164,9 @@ void sfree(void *ptrP)
     endP = (char *)arenaP + arenaP->bytes;
     blockP = (Block *)(arenaP + 1);
     while ((char *)blockP < endP) {
+        /* 0.6: Beschaedigter Blockkopf darf die Schleife
+         * nicht endlos machen (Einfrieren). */
+        if (!blockP->bytes || (blockP->bytes & 3)) break;
         nextP = (Block *)((char *)(blockP + 1) + blockP->bytes);
         if ((char *)nextP >= endP) break;
         if (blockP->free && nextP->free)
@@ -163,6 +190,12 @@ void *srealloc(void *ptrP, size_t size)
         return (void *)0;
     }
     if (!ptrP) return smalloc(size);
+    /* 0.6: Blockkopf vor dem Lesen pruefen; ein veralteter
+     * Zeiger darf keine falsche Groesse liefern. */
+    if (((Block *)ptrP - 1)->free ||
+        !((Block *)ptrP - 1)->bytes ||
+        (((Block *)ptrP - 1)->bytes & 3))
+        return smalloc(size);
     oldSize = ((Block *)ptrP - 1)->bytes;
     if (size <= oldSize) return ptrP;
     newP = smalloc(size);

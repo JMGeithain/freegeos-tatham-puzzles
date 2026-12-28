@@ -1,11 +1,93 @@
 Simon Tathams Rätselsammlung für PC/GEOS
-Version 0.4
+Version 0.14
 
 Originalrätsel von Simon Tatham und Mitwirkenden (MIT-Lizenz).
-PC/GEOS-Fassung 0.3 von Daniel Nesbitt; Version 0.4 bringt Vollbild
+PC/GEOS-Fassung 0.3 von Daniel Nesbitt; Version 0.4 brachte Vollbild
 (F11), Schutz vor Abstürzen bei zu großen Rätseln, Systemschriften
-auf dem Spielfeld und ESC in allen Dialogen. Einzelheiten stehen
-in CHANGELOG.md.
+auf dem Spielfeld und ESC in allen Dialogen. Version 0.5 härtet den
+Neu-/Erzeugungspfad gegen die von Johannes gemeldeten Abstürze
+und bringt eine Infobox mit Logo und ein breiteres
+Hilfefenster. Version 0.6 erklärte die Code-Ressourcen für
+fest (fixed); diese Annahme ist widerlegt, Version 0.7 macht sie
+wieder beweglich wie in Daniel Nesbitts Original 0.3. Johannes'
+Diagnose-Fifteen (0.7) fror bei ihm bei „Diag 5: erstes
+Zeichnen“ mit weißer Spielfläche ein. Alle zehn bei ihm
+fehlerhaften Spiele zeichnen beim ersten Bild Polygone
+und/oder Kreise, alle vier laufenden nur Rechtecke, Linien
+und Text. Version 0.8 rasterisiert Polygone und Kreise
+deshalb selbst (Füllung als Rechteck-Streifen, Umriss als
+Linien) und benutzt die Polygon-/Ellipsen-Aufrufe des
+Grafiksystems nicht mehr. Die 0.8 scheiterte bei Johannes
+ebenfalls; die Diagnose-Fifteen 3 stürzte mit KR-09 bei
+„Diag 5b1: vor Farben“ ab, also im Farben-Pfad mit
+sqrt (double). Neun der zehn fehlerhaften Spiele führen
+beim „Neu“ oder Erstbild sqrt/Trigonometrie aus, keines
+der vier laufenden. Version 0.9 rechnet den Farben-Pfad
+deshalb ganzzahlig und ersetzt die sqrt-/Trig-Aufrufe im
+„Neu“- und Erstbild-Ablauf (Galaxies, Cube, Untangle,
+Net, Standardgitter) durch ganzzahlige Rechnung und
+Tabellen; außerdem ist „library math“ jetzt ausdrücklich
+deklariert. Fifteen 0.9 stürzt bei Johannes bei „Neu“
+erstmals nicht mehr ab; dafür zeigte das Info-Fenster bei
+ihm nur Titel, Version und Logo und fror danach ein.
+Version 0.10 baut die Infobox in der bewährten Bauart
+seiner anderen Programme neu (Textobjekt mit Rollbalken
+statt langer Glyph-Zeilen, OK mit ESC-Kürzel und
+Tastatur-Suchpfad) und nennt sie „Info über <Spiel>“.
+Net 0.9 läuft bei Johannes sogar gelöst; Typ > Vorgaben
+ist jetzt ein echtes Untermenü, die blauen Ein-Zeilen-
+Listen in Einstellungen/Benutzerdefiniert sind behoben,
+der Bildaufbau flackert nicht mehr durch mehrfaches
+Neuzeichnen. Signpost 0.9 fror beim Erstbild ein (Pfeile
+mit sin/cos in double); 0.10 ersetzt diese und alle
+übrigen erreichbaren sqrt/Trig-Stellen aller 40 Spiele
+ganzzahlig. Die Hilfe-Texte aller Spiele liegen als
+Textdateien (CP850, CR+LF) im Ordner Hilfe-Texte und
+als hilfe-texte.zip für den eigenen GeoWrite-Hilfe-Bau.
+Johannes hat 0.10 auf seinem System bestätigt („Alles
+funktioniert prima 1 bis 5.“). Version 0.11 baut die
+Menüs aller Spiele PC/GEOS-like wie bei Snake und Vier
+im SDK um: Spiel-Menü mit Kurzanleitung und Info über
+<Spiel>, Optionen mit echten Knöpfen und Häkchen,
+Typ > Vorgaben als echtes Untermenü, Einstellungen und
+Benutzerdefiniert mit allen Einträgen gleichzeitig als
+echte Zeilen (Textfeld, Häkchen-Knopf, Auswahl-Liste).
+Der abschaltbare Startbildschirm „Kurzanleitung“ ersetzt
+die Hilfe; kein Hilfe-Menü, kein Fragezeichen-Knopf. Nur
+Solo, Bridges, Black Box, Mines, Undead, Unequal und
+Loopy bekommen zusätzlich „Hilfe“ im Spiel-Menü für die
+von Johannes in GeoWrite zu bauende Hilfedatei; ihre
+Textdateien liegen als Vorlage im Paket. Version 0.12
+entfernt die Neu/Öffnen-Box beim Start aus allen
+Spielen außer den sieben mit vorgesehener GeoWrite-
+Hilfe: Die Box (der „big dialog“ der Dokumentsteuerung)
+zeigte ein Fragezeichen, weil sie die Hilfe-Datei der
+Anwendung übernimmt; dadurch hätte jedes Spiel eine
+Hilfedatei gebraucht. Die anderen 33 Spiele starten
+jetzt direkt mit einem neuen Rätsel, ohne Dialog und
+ohne Fragezeichen; Öffnen und Speichern bleibt im
+Spiel-Menü. Johannes hat bestätigt, dass die anderen
+33 Spiele wie gewünscht ohne Neu/Öffnen-Fenster
+starten; bei den sieben Hilfe-Spielen fehlte aber der
+Hilfeknopf oben rechts im Hauptfenster, und die
+Infobox enthielt zu viele unnötige Infos. Version 0.13
+gibt Solo, Bridges, Black Box, Mines, Undead, Unequal
+und Loopy den echten Hilfeknopf der Oberfläche oben
+rechts (öffnet dieselbe Hilfe wie Spiel > Hilfe und
+F1) und entschlackt die Infobox auf Spielname,
+Version, Logo, Simon Tatham, Daniel Nesbitt und
+MIT-Lizenz. Solo klappte bei Johannes unter Punkt 1
+(Box, Neu, Hilfeknopf); beim Start mehrerer Spiele
+gleichzeitig kam aber KR-16 „Hauptspeicher (unterhalb
+640 K) ist voll“. Ursache: In den Baudaten stand
+„heapspace 16000“ ohne k; der Kernel liest die Zahl
+als Paragraphen, also meldete jedes Spiel 250 K
+Heap-Bedarf, obwohl es wirklich nur etwa 45 bis
+72 KB braucht. Version 0.14 meldet ehrliche 64k
+(Loopy, Mines und Pearl 96k), senkt den Stapel auf
+das gemessene Maß und gibt den Text von
+Kurzanleitung und Infobox beim Schließen frei.
+Einzelheiten in CHANGELOG.md.
 
 INSTALLATION (genau so)
 
@@ -17,8 +99,9 @@ INSTALLATION (genau so)
    English/WORLD/PUZZLES) in den WORLD-Ordner der GEOS-Installation
    kopieren, sodass die 40 .GEO-Dateien danach in
    WORLD\PUZZLES liegen, zum Beispiel WORLD\PUZZLES\GALAXIES.GEO.
-   Eine vorhandene 0.3-Installation im selben Ordner wird dabei
-   vollständig ersetzt; alte Dateien nicht mischen.
+   Eine vorhandene Installation (0.3 bis 0.9) im selben Ordner
+   wird dabei vollständig ersetzt; alte und neue Dateien
+   nicht mischen, nur eine Sprache in WORLD\PUZZLES.
 4. PC/GEOS starten, World und dann Puzzles öffnen und ein Spiel
    mit Doppelklick starten. Mit Neu ein Rätsel beginnen oder mit
    Öffnen einen Spielstand laden.
@@ -33,7 +116,7 @@ Testdateien ersetzen.
 BEDIENUNG
 
 Datei: Neu, Öffnen, Speichern, Neustart, Spiel-ID,
-Zufallsstartwert, Über, Beenden.
+Zufallsstartwert, Info über das Spiel, Beenden.
 Bearbeiten: Rückgängig, Wiederholen, Lösen.
 Typ: Vorgaben, Benutzerdefiniert, Einstellungen.
 Ansicht: Vollbild ein/aus.
@@ -64,22 +147,20 @@ Züge zu verlieren. Alle Vorgaben bleiben spielbar. Große Vorgaben
 brauchen trotzdem viel Speicher und Zeit; bei Speichermangel
 kleinere Vorgabe wählen und andere Programme schließen.
 
-TESTSCHRITTE FÜR JOHANNES
+TESTSCHRITTE FÜR JOHANNES (0.14, begrenzt)
 
-1. Galaxies starten, Neu, ein paar Züge, F11 (Vollbild),
-   ESC (zurück), Fenster ziehen/vergrößern.
-2. Typ > Benutzerdefiniert: Breite 200 eingeben, Anwenden.
-   Erwartung: Meldung „zu groß“, das laufende Spiel bleibt da,
-   kein Absturz. (In 0.3 beendete sich Galaxies hier.)
-3. Fifteen oder Solo maximiert: Zahlen müssen scharf und
-   gut lesbar sein (Berkeley/University).
-4. Datei > Über: Version 0.4, ESC schließt die Infobox.
-5. Ein großes Spiel nach Wahl (z. B. Mines, Loopy, Bridges,
-   Black Box) mit größter Vorgabe, Lösen, Schließen und
-   Wiederöffnen.
-6. Bitte melden, welche Spiele in 0.3 bei dir abgestürzt sind
-   (Spiel, Vorgabe/Größe, Aktion, Meldung), damit wir genau
-   diese Fälle in 0.4 gegenprüfen können.
+Vorher: 0.13 in WORLD\PUZZLES vollständig durch 0.14
+ersetzen (nur eine Sprache), PC/GEOS neu starten.
+
+1. Mehrere Spiele nacheinander starten und offen
+   lassen, wie auf dem Screenshot: Bridges, Black Box
+   und Mines, dazu GeoWecker daneben. Kein KR-16 darf
+   kommen. Stopp-Punkt: Kommt KR-16 doch, bitte
+   Screenshot mit der Zahl der offenen Programme
+   melden und hier stoppen.
+2. Fifteen und Net dazu öffnen, je ein Zug.
+3. Solo: Box, „Neu“, Hilfeknopf oben rechts;
+   Info über Fifteen zeigt Version 0.14, ESC.
 
 QUELLCODE UND LIZENZ
 

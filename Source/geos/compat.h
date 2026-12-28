@@ -3,8 +3,9 @@
 /* Ersatz-Schnittstelle fuer C-Library-Teile der Engine
  * (Umsetzung in compat.c, Speicher in alloc.c). Die Makros
  * unten biegen die Namen im Engine-Code auf die eigenen
- * Fassungen um, ohne upstream anzufassen. floor bleibt
- * Library, ceil und round werden daraus abgeleitet;
+ * Fassungen um, ohne upstream anzufassen. floor und fabs
+ * sind eigene Fassungen ohne Library-Aufruf (0.10, siehe
+ * compat.c), ceil und round werden daraus abgeleitet;
  * sqrtf geht ueber sqrt, labs/abs sind Makros statt
  * Funktionen. */
 #include <math.h>
@@ -14,6 +15,8 @@
  * vor dem Multiplizieren. */
 char *puzzles_getenv(const char *nameP);
 long puzzles_strtol(const char *textP, char **endP, int base);
+double puzzles_floor(double value);
+double puzzles_fabs(double value);
 double puzzles_ceil(double value);
 double puzzles_round(double value);
 double puzzles_atof(const char *textP);
@@ -28,6 +31,8 @@ void *srealloc_array(void *arrayP, unsigned long count, size_t bytes);
 #define qsort puzzles_qsort
 #define atol(text) puzzles_strtol((text), (char **)0, 10)
 #define atof puzzles_atof
+#define floor puzzles_floor
+#define fabs puzzles_fabs
 #define ceil puzzles_ceil
 #define round puzzles_round
 #define sqrtf(value) ((float)sqrt(value))

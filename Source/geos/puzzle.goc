@@ -2,8 +2,9 @@
 /*
  * Lesehilfe: Diese eine Datei ist die gemeinsame Oberflaeche
  * aller Spiele. Jedes Spiel wird als eigenes Programm gebaut;
- * was sich je Spiel unterscheidet (Name, Symbol, Hilfetext,
- * Groessengrenzen, die Engine selbst als thegame), kommt aus
+ * was sich je Spiel unterscheidet (Name, Symbol,
+ * Kurzanleitung beziehungsweise Hilfedatei, Groessengrenzen,
+ * die Engine selbst als thegame), kommt aus
  * den vom Bauskript erzeugten Dateien gamecfg.h, gametext.goh
  * und gameicon.goh. Die Spielregeln stehen nicht hier, sondern
  * in der Engine (midend, upstream); hier wird nur uebersetzt:
@@ -39,9 +40,10 @@
 /* Eigene Klassen, weil an mehreren Stellen Verhalten
  * ueberschrieben wird: Der Prozess empfaengt alle eigenen
  * Nachrichten und die Dokument-Rueckrufe, die Anwendung
- * faengt Beenden und Hilfe ab, das Hauptfenster die Hilfe,
- * Dialoge die ESC-Taste und die Dokumentgruppe das
- * abgebrochene "Speichern unter" beim Ersetzen eines Spiels.
+ * faengt Beenden und Hilfe ab, Dialoge ESC-Taste und Hilfe,
+ * die Dokumentgruppe das abgebrochene "Speichern unter"
+ * beim Ersetzen eines Spiels und die Dokumentsteuerung
+ * die Neu/Oeffnen-Box (0.12, siehe unten).
  * MSG_PZ_* sind die eigenen Nachrichten dieser Oberflaeche;
  * Knoepfe und Menuepunkte senden sie an den Prozess, statt
  * selbst Logik zu enthalten. MSG_PZ_KEY ist deklariert, hat
@@ -54,7 +56,9 @@
 @message void MSG_PZ_TICK();
 @message void MSG_PZ_ABOUT();
 @message void MSG_PZ_HELP();
-@message void MSG_PZ_TYPE();
+@message void MSG_PZ_QUICK();
+@message void MSG_PZ_QUICK_STARTUP();
+@message void MSG_PZ_QUICK_TOGGLE();
 @message void MSG_PZ_CUSTOM();
 @message void MSG_PZ_PREFS();
 @message void MSG_PZ_ID();
@@ -70,6 +74,7 @@
 @message void MSG_PZ_FINISH_NEW(optr closedDocument);
 @message void MSG_PZ_CANCEL_NEW();
 @message void MSG_PZ_CHECK_REPLACE(word timer = bp);
+@message void MSG_PZ_DEFERRED_FIT();
 /* Die folgenden Nachrichten kommen von dynamischen Listen
  * (GenDynamicList): GEOS uebergibt Auswahl und Zeilennummer
  * in Registern (cx/bp/dl beziehungsweise cx:dx fuer die Liste
@@ -100,6 +105,13 @@
 @class PuzzleDocumentGroupClass, GenDocumentGroupClass;
 @endc
 @classdecl PuzzleDocumentGroupClass;
+/* 0.12: Eigene Dokumentsteuerung, damit die Neu/Oeffnen-Box
+ * (der "big dialog" der Oberflaeche) nur bei den sieben
+ * Spielen mit vorgesehener GeoWrite-Hilfe erscheint
+ * (siehe MSG_GEN_DOCUMENT_CONTROL_DISPLAY_DIALOG unten). */
+@class PuzzleDocumentControlClass, GenDocumentControlClass;
+@endc
+@classdecl PuzzleDocumentControlClass;
 
 /* Zustand der Oberflaeche. Es gibt genau ein Exemplar (fe),
  * weil immer nur ein Dokument offen ist (siehe
@@ -127,6 +139,11 @@ struct frontend {
 static frontend fe;
 static optr currentDoc;
 static FileHandle currentFile;
+/* 0.6: Datei, deren Raetsel INITIALIZE gerade erzeugt hat.
+ * ATTACH darf dieselbe Engine dann weiterverwenden, statt sie
+ * sofort zu zerstoeren, neu zu erzeugen und aus der Datei zu
+ * laden (doppelte Erzeugung bei jedem "Neu"). */
+static FileHandle initializedFile;
 static config_item *config;
 static int configKind, configIndex, configCount, idKind;
 static struct preset_menu *pzPresets;
@@ -147,6 +164,16 @@ static game_params *pendingParams;
 static char *pendingID;
 static Boolean newRequested;
 static Boolean newOpening;
+/* 0.12: Schutz gegen eine Schleife, falls das automatische
+ * neue Raetsel statt der Neu/Oeffnen-Box fehlschlaegt und
+ * die Oberflaeche die Box gleich wieder verlangt.
+ * docEverAttached begrenzt das automatische Raetsel auf
+ * den Programmstart: Wer spaeter das Dokument schliesst
+ * (Close oder ESC), bekommt ein leeres Fenster ohne Box
+ * und startet mit Neu oder Oeffnen selbst neu, statt dass
+ * ungefragt ein neues Raetsel erzeugt wird. */
+static Boolean autoNewTried;
+static Boolean docEverAttached;
 static optr newClosingDoc;
 static TimerHandle newTimerH;
 static word newTimerID;
@@ -156,7 +183,27 @@ static Boolean updateActive;
  * Zeichenlauf Menues und Statuszeile neu setzt. */
 static Boolean controlsKnown, lastUndo, lastRedo;
 static char lastStatus[256];
+#ifdef PUZZLE_DIAGNOSE
+/* Nur Diagnose-Fassung (Bau mit PUZZLES_DIAGNOSE=1, siehe
+ * tools/build.pl): sichtbare Pruefmarken in der Statuszeile
+ * bei jedem Schritt des "Neu"-Pfads, damit ein Screenshot
+ * nach einem Absturz die letzte erreichte Marke zeigt und
+ * wir wissen, welcher Schritt danach abgestuerzt ist.
+ * diagActive haelt die Marke stehen, bis der Spieler ins
+ * Feld klickt oder eine Taste drueckt; diagStage merkt sich
+ * die letzte Marke, damit das verspaetete Einpassen nur im
+ * laufenden "Neu"-Pfad die Marken 5 und 6 setzt. Diagnose 2
+ * (0.8) verfeinert den Abschnitt zwischen 5 und 6, an dem
+ * Johannes' Diagnose-Fifteen (0.7) mit weisser Spielflaeche
+ * einfror: 5a vor dem Einpassen (midend_size), 5b danach
+ * mit Kachelgroesse, 5c/5d vor/nach dem ersten Polygon
+ * bzw. Kreis, 5e vor dem ersten Text, 5f nach dem letzten
+ * Text, dann 6. Die normale 0.8 enthaelt davon nichts. */
+static Boolean diagActive;
+static int diagStage;
+#endif
 static void _pascal LoadPrefs(void);
+static void _pascal RefreshPresets(void);
 static void _pascal SavePrefs(void);
 
 /* Anwendungsobjekt: Symbole und Textname je Spiel aus
@@ -176,33 +223,122 @@ static void _pascal SavePrefs(void);
     gcnList(MANUFACTURER_ID_GEOWORKS, MGCNLT_APP_STARTUP) = @PuzzleDocuments;
     gcnList(MANUFACTURER_ID_GEOWORKS, GAGCNLT_SELF_LOAD_OPTIONS) = @PuzzleDocuments;
     ATTR_GEN_INIT_FILE_CATEGORY = PUZZLE_CATEGORY;
+    /* 0.12: ATTR_GEN_HELP_FILE steht nur noch bei den sieben
+     * Spielen mit vorgesehener GeoWrite-Hilfe eingetragen
+     * (PUZZLE_NEEDS_HELP). Die Neu/Oeffnen-Box und die Dateidialoge
+     * uebernehmen die Hilfe-Datei der Anwendung und zeigen
+     * dann ein Fragezeichen, das eine Hilfedatei oeffnen
+     * wuerde; bei den anderen 33 Spielen ersetzt die
+     * Kurzanleitung die Hilfe, es gibt keine Hilfedatei und
+     * kein Fragezeichen (Johannes, 22. Dezember 2026).
+     * Das Bauskript entfernt die folgende Zeile bei den
+     * 33 Spielen ohne Hilfe (GOC kennt kein #if im Objekt). */
+    ATTR_GEN_HELP_FILE = PUZZLE_HELPFILE;
 }
 @include "gametext.goh"
 @end AppResource;
 @include "gameicon.goh"
+/* Johannes' JME-Logo fuer die Infobox (0.5), bytegleich
+ * aus GeoLemminge uebernommen (72 x 72). */
+@start IconResource, data;
+@include "jmelogo.goh"
+@end IconResource;
 
 @start Interface;
-/* GA_KBD_SEARCH_PATH: GEOS sucht Tastenkuerzel (GI_kbdAccelerator) nur in
- * so gekennzeichneten Zweigen. Noetig, sobald ein Knopf der Werkzeugleiste
- * den Fokus hat; sonst wertet MSG_META_KBD_CHAR die Tasten selbst aus. */
 @object PuzzlePrimaryClass PuzzlePrimary = {
-    GI_attrs = @default | GA_KBD_SEARCH_PATH;
-    GI_comp = @FileMenu, @EditMenu, @TypeMenu, @ViewMenu, @HelpMenu, @Body, @HiddenDialogs;
+    GI_comp = @GameMenu, @EditMenu, @TypeMenu, @OptionsMenu, @Body, @HiddenDialogs, @AboutDialog, @QuickDialog;
     HINT_SIZE_WINDOW_AS_DESIRED;
+    /* 0.5: gleich zentriert an der endgueltigen Position oeffnen,
+     * statt erst an der Standardposition zu erscheinen, kurz zu
+     * verschwinden und versetzt wiederzukommen (Johannes'
+     * Filling-Start). Wie bei seinen anderen Programmen. */
+    HINT_CENTER_WINDOW;
+    /* 0.11/0.13: Kein Hilfe-Fragezeichen oben rechts,
+     * ausser bei den sieben Spielen mit vorgesehener
+     * GeoWrite-Hilfe (Solo, Bridges, Black Box, Mines,
+     * Undead, Unequal, Loopy): Bei ihnen entfernt das
+     * Bauskript diese Zeile, und die Oberflaeche setzt
+     * ihren echten Hilfeknopf oben rechts ins
+     * Hauptfenster (Johannes am 22. Dezember 2026:
+     * "Bei Solo fehlt der Hilfeknopf im Hauptspielfeld
+     * oben rechts."). Er oeffnet dieselbe Hilfedatei
+     * wie Spiel > Hilfe und F1. Bei den anderen 33
+     * ersetzt die Kurzanleitung die Hilfe, kein Knopf. */
+    HINT_PRIMARY_NO_HELP_BUTTON;
+    /* 0.13: Hilfe-Kontext nur bei den sieben Spielen mit
+     * vorgesehener GeoWrite-Hilfe. Die Oberflaeche setzt
+     * ihren echten Hilfeknopf (Fragezeichen) oben rechts
+     * ins Hauptfenster, wenn ein ATTR_GEN_HELP_CONTEXT
+     * auf dem Fenster steht und kein
+     * HINT_PRIMARY_NO_HELP_BUTTON ihn unterdrueckt
+     * (gPrimC.def). Das Bauskript entfernt bei den sieben
+     * den Hint und bei den anderen 33 diese Zeile.
+     * Der Knopf oeffnet dieselbe Hilfedatei
+     * (ATTR_GEN_HELP_FILE) wie Spiel > Hilfe und F1;
+     * bis zum GeoWrite-Bau meldet das System HP-01. */
+    ATTR_GEN_HELP_CONTEXT = "TOC";
 }
-/* Datei-Menue: Die Dokumentsteuerung bringt Neu/Oeffnen/
- * Speichern selbst mit; daneben stehen Neustart, Spiel-ID,
- * Zufalls-Seed, Info und Beenden. Die Eintraege mit
- * GS_ENABLED aus sind erst mit offenem Spiel bedienbar;
- * welche Objekte die Dokumentsteuerung mit dem Dokument
- * ein- und ausschaltet, steht in PuzzleUIEnableList. */
-@object GenInteractionClass FileMenu = {
-    GI_visMoniker = 'F', "File";
+/* Menues 0.11 nach Snake/Vier-Vorbild (Johannes' Wunsch vom
+ * 22. Dezember 2026: "solche Menues wie Typ - Vorgaben -
+ * Benutzerdefiniert und Einstellungen sind nicht
+ * PC/GEOS-like. Baue es am besten auf, wie bei Snake oder
+ * Vier im SDK"). Snake hat ein Spiel-Menue (Game, mit
+ * GIGT_FILE_MENU, damit Neu/Oeffnen/Speichern der
+ * Dokumentsteuerung dort stehen) und ein Optionen-Menue,
+ * in dem Geschwindigkeit und Klang als Auswahlgruppen
+ * (Radioknoepfe) in Untermenues stehen statt in Dialogen.
+ * So auch hier: Spiel (Neu/Oeffnen/Speichern, Neustart,
+ * Spiel-ID, Zufallsstartwert, Kurzanleitung, Info ueber
+ * <Spiel>, Beenden), Bearbeiten, Typ (Vorgaben als
+ * Untermenue, Benutzerdefiniert), Optionen (Einstellungen,
+ * Vollbild, Kurzanleitung beim Start als Haekchen),
+ * Hilfe (Spielanleitung, Kurzanleitung). */
+@object GenInteractionClass GameMenu = {
+    GI_visMoniker = 'G', "Game";
     GII_visibility = GIV_POPUP;
     ATTR_GEN_INTERACTION_GROUP_TYPE = (GIGT_FILE_MENU);
-    GI_comp = @PuzzleDocuments, @Restart, @GameID, @RandomSeed, @About, @ExitGroup;
+    /* 0.12: Neu und Oeffnen als eigene Menuepunkte statt
+     * des "Neu/Open"-Punkts der Dokumentsteuerung, der die
+     * Neu/Oeffnen-Box oeffnet; der eigene Oeffnen-Punkt der
+     * Dokumentsteuerung bleibt ohne globale UI-Option
+     * (DCO_HAVE_FILE_OPEN) versteckt. Die Box selbst kommt
+     * nur noch beim Start der sieben Hilfe-Spiele. */
+    GI_comp = @NewGameMenu, @OpenGameMenu, @PuzzleDocuments, @Restart, @GameID, @RandomSeed, @QuickGroup, @ExitGroup;
 }
-/* Dokumentsteuerung: Ein Spiel ist ein GEOS-Dokument mit
+@object GenTriggerClass NewGameMenu = {
+    GI_visMoniker = 'N', "New";
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_NEW;
+}
+@object GenTriggerClass OpenGameMenu = {
+    GI_visMoniker = 'O', "Open";
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_OPEN;
+    HINT_TRIGGER_BRINGS_UP_WINDOW;
+}
+@object GenInteractionClass QuickGroup = {
+    GI_comp = @QuickStart, @HelpTrigger, @About;
+}
+/* Kurzanleitung (0.11): Startbildschirm wie bei Snake/Vier,
+ * im Spiel-Menue und im Hilfe-Menue wieder aufrufbar,
+ * abschaltbar ueber das Haekchen im Dialog und in Optionen
+ * (INI-Schluessel "showTips" je Spiel). */
+@object GenTriggerClass QuickStart = {
+    GI_visMoniker = 'Q', "Quick Start";
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_QUICK;
+    HINT_TRIGGER_BRINGS_UP_WINDOW;
+}
+/* Hilfe-Punkt nur fuer Spiele mit groesseren Erklaerungen
+ * (PUZZLE_NEEDS_HELP aus gamecfg.h, Liste im Bauskript);
+ * bei allen anderen wird er beim Start unsichtbar gemacht,
+ * die Kurzanleitung reicht dort. Er oeffnet die von
+ * Johannes in GeoWrite gebaute Hilfedatei
+ * (USERDATA\HELP, ATTR_GEN_HELP_FILE); solange sie fehlt,
+ * sagt ein Hinweis ehrlich Bescheid statt Fake-Hilfe. */
+@object GenTriggerClass HelpTrigger = {
+    GI_visMoniker = 'H', "Help";
+    GTI_destination = process; GTI_actionMsg = MSG_PZ_HELP;
+    HINT_TRIGGER_BRINGS_UP_WINDOW;
+}
+/* Zum Dokumentmodell: Ein Spiel ist ein GEOS-Dokument mit
  * eigenem Token (PUZZLE_TOKEN, je Spiel verschieden, damit
  * ein Doppelklick das richtige Programm startet). Nur ein
  * Dokument gleichzeitig; der Dateiname steht im
@@ -210,15 +346,25 @@ static void _pascal SavePrefs(void);
  * Spielstand keinen Sinn ergibt (Sicherungskopie, Kopieren,
  * Export, Umbenennen, Notizen, Typ, Passwort, Vorlage,
  * leeres Dokument, Standarddokument). */
-@object GenDocumentControlClass PuzzleDocuments = {
+/* Dokumentsteuerung (0.12): eigene Klasse, damit die
+ * Neu/Oeffnen-Box nur bei den sieben Hilfe-Spielen kommt;
+ * alle anderen starten direkt mit einem neuen Raetsel
+ * (MSG_GEN_DOCUMENT_CONTROL_DISPLAY_DIALOG unten).
+ * Oeffnen/Speichern bleibt ueber das Spiel-Menue. */
+@object PuzzleDocumentControlClass PuzzleDocuments = {
     GDCI_documentToken = { PUZZLE_TOKEN, 0 };
     GDCI_noNameText = "No Game";
     GDCI_documentGroup = PuzzleDocumentGroup;
     GDCI_enableDisableList = PuzzleUIEnableList;
     GDCI_features = GDCF_NAME_ON_PRIMARY | GDCF_SINGLE_DOCUMENT |
         GDCF_SINGLE_FILE_CLEAN_CAN_NEW_OPEN;
-    ATTR_GEN_CONTROL_REQUIRE_UI = (GDCF_NEW | GDCF_OPEN_CLOSE | GDCF_SAVE | GDCF_SAVE_AS);
-    ATTR_GEN_CONTROL_PROHIBIT_UI = (GDCF_QUICK_BACKUP | GDCF_COPY | GDCF_EXPORT |
+    /* 0.12: GDCF_NEW verboten, damit der "Neu/Open"-Punkt
+     * der Dokumentsteuerung (oeffnet die Box) nicht im
+     * Spiel-Menue steht; Neu/Oeffnen sind eigene Punkte
+     * oben. Schliessen/Speichern/Speichern unter bleiben
+     * von der Dokumentsteuerung. */
+    ATTR_GEN_CONTROL_REQUIRE_UI = (GDCF_OPEN_CLOSE | GDCF_SAVE | GDCF_SAVE_AS);
+    ATTR_GEN_CONTROL_PROHIBIT_UI = (GDCF_NEW | GDCF_QUICK_BACKUP | GDCF_COPY | GDCF_EXPORT |
         GDCF_RENAME | GDCF_EDIT_USER_NOTES | GDCF_SET_TYPE | GDCF_SET_PASSWORD |
         GDCF_SAVE_AS_TEMPLATE | GDCF_SET_EMPTY_DOCUMENT | GDCF_SET_DEFAULT_DOCUMENT);
 }
@@ -240,9 +386,15 @@ static void _pascal SavePrefs(void);
     GI_visMoniker = 'S', "Random Seed...";
     GTI_destination = process; GTI_actionMsg = MSG_PZ_SEED;
 }
+/* 0.10: Menuepunkt heisst wie der Dialogtitel "Info ueber
+ * <Spiel>" (englisch "About <Spiel>"); der Text wird je Spiel
+ * und Sprache vom Bauskript erzeugt (gametext.goh). Keine
+ * eigenen Punkte im Namen: Die Oberflaeche haengt bei einem
+ * Knopf, der ein Fenster oeffnet, selbst "..." an. */
 @object GenTriggerClass About = {
-    GI_visMoniker = 'A', "About...";
+    GI_visMoniker = list { @PuzzleAboutMenuMoniker };
     GTI_destination = process; GTI_actionMsg = MSG_PZ_ABOUT;
+    HINT_TRIGGER_BRINGS_UP_WINDOW;
 }
 @object GenInteractionClass ExitGroup = {
     GI_comp = @Exit;
@@ -257,22 +409,19 @@ static void _pascal SavePrefs(void);
     HINT_SEEK_REPLY_BAR;
 }
 /* Bearbeiten: Rueckgaengig/Wiederholen mit Strg+Z/Strg+Y
- * (Tastatur-Suchpfad siehe PuzzlePrimary oben) und Loesen.
+ * und Loesen.
  * Menuepunkte und Werkzeugleisten-Knoepfe senden dieselben
  * Nachrichten an den Prozess. */
 @object GenInteractionClass EditMenu = {
-    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GI_states = @default & ~GS_ENABLED;
     GI_visMoniker = 'E', "Edit"; GII_visibility = GIV_POPUP;
     GI_comp = @Undo, @Redo, @SolveGroup;
 }
 @object GenTriggerClass Undo = {
-    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GI_visMoniker = 'U', "Undo"; GI_kbdAccelerator = @specificUI ctrl 'z';
     GTI_destination = process; GTI_actionMsg = MSG_PZ_UNDO;
 }
 @object GenTriggerClass Redo = {
-    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GI_visMoniker = 'R', "Redo"; GI_kbdAccelerator = @specificUI ctrl 'y';
     GTI_destination = process; GTI_actionMsg = MSG_PZ_REDO;
 }
@@ -283,18 +432,39 @@ static void _pascal SavePrefs(void);
     GI_visMoniker = 'S', "Solve";
     GTI_destination = process; GTI_actionMsg = MSG_PZ_SOLVE;
 }
-/* Typ: Vorgabenliste, benutzerdefinierte Groesse und
- * Einstellungen. Alle drei oeffnen Dialoge weiter unten;
- * Vorgaben und Benutzerdefiniert ersetzen das Spiel erst
- * nach der Groessenwache (ParamsAcceptable). */
+/* Typ: Vorgaben als Untermenue und benutzerdefinierte
+ * Groesse als Dialog (Einstellungen stehen seit 0.11 in
+ * Optionen). Vorgaben und Benutzerdefiniert ersetzen das
+ * Spiel erst nach der Groessenwache (ParamsAcceptable). */
 @object GenInteractionClass TypeMenu = {
     GI_states = @default & ~GS_ENABLED;
     GI_visMoniker = 'T', "Type"; GII_visibility = GIV_POPUP;
-    GI_comp = @ChooseType, @Custom, @Preferences;
+    GI_comp = @PresetMenu, @Custom;
 }
-@object GenTriggerClass ChooseType = {
-    GI_visMoniker = 'P', "Presets...";
-    GTI_destination = process; GTI_actionMsg = MSG_PZ_TYPE;
+/* Vorgaben als echtes Untermenue (0.10, Johannes' Wunsch
+ * vom 20. Dezember 2026: Der Dialog "Raetseltyp" war keine
+ * typische PC/GEOS-Auswahl-Liste wie in einem Menue, sondern
+ * eine grosse blaue Liste mit Rollbalken, in der nur ein
+ * Eintrag sichtbar war). Die Vorgaben stehen jetzt als
+ * Auswahl-Liste direkt im Untermenue "Vorgaben" des
+ * Typ-Menues, mit der aktuellen Vorgabe markiert; ein Klick
+ * startet das neue Spiel. Die Liste ist scrollbar, damit
+ * auch Loopy mit 45 Vorgaben (oben plus "Mehr") und Solo
+ * mit 17 auf 640 x 480 ins Menue passen; die Hoehe ist auf
+ * 300 Punkte begrenzt. Gefuellt wird die Liste beim
+ * Anhaengen des Dokuments (RefreshPresets unten), nicht
+ * erst beim Oeffnen eines Dialogs. "Benutzerdefiniert"
+ * bleibt ein Dialog. */
+@object GenInteractionClass PresetMenu = {
+    GI_visMoniker = 'P', "Presets"; GII_visibility = GIV_POPUP;
+    GI_comp = @TypeList;
+}
+@object GenDynamicListClass TypeList = {
+    GIGI_destination = process; GIGI_applyMsg = MSG_PZ_TYPE_APPLY;
+    GDLI_queryMsg = MSG_PZ_TYPE_QUERY;
+    GIGI_numSelections = 1;
+    HINT_ITEM_GROUP_SCROLLABLE;
+    HINT_INITIAL_SIZE = { SST_PIXELS | 200, SST_LINES_OF_TEXT | 12, 12 };
 }
 @object GenTriggerClass Custom = {
     GI_visMoniker = 'C', "Custom...";
@@ -304,32 +474,29 @@ static void _pascal SavePrefs(void);
     GI_visMoniker = 'r', "Preferences...";
     GTI_destination = process; GTI_actionMsg = MSG_PZ_PREFS;
 }
-/* Ansicht-Menue (0.4): Vollbild ist wie bei Johannes' anderen
- * FreeGEOS-Programmen das maximierte Hauptfenster; F11 und der
- * Menuepunkt schalten zwischen Normalgroesse und Vollbild um,
- * ESC verlaesst das Vollbild wieder. Das Spielfeld waechst
- * dabei ueber FitPuzzle() mit dem Fenster mit. */
-@object GenInteractionClass ViewMenu = {
-    GI_visMoniker = 'i', "View"; GII_visibility = GIV_POPUP;
-    GI_comp = @FullScreen;
+/* Optionen-Menue (0.11, Snake/Vier-Vorbild): Einstellungen
+ * als Dialog mit echten Knoepfen (siehe ConfigDialog),
+ * Vollbild (F11, maximiertes Hauptfenster wie bei Johannes'
+ * anderen FreeGEOS-Programmen, ESC verlaesst es wieder) und
+ * das Haekchen fuer den Kurzanleitung-Startbildschirm als
+ * echte Auswahlgruppe wie die Klang-Knoepfe in Vier. */
+@object GenInteractionClass OptionsMenu = {
+    GI_visMoniker = 'O', "Options"; GII_visibility = GIV_POPUP;
+    ATTR_GEN_INTERACTION_GROUP_TYPE = (GIGT_OPTIONS_MENU);
+    GI_comp = @Preferences, @FullScreen, @QuickToggleGroup;
+}
+@object GenBooleanGroupClass QuickToggleGroup = {
+    GI_comp = @QuickToggle;
+    GBGI_destination = process;
+    GBGI_applyMsg = MSG_PZ_QUICK_TOGGLE;
+}
+@object GenBooleanClass QuickToggle = {
+    GI_visMoniker = 'S', "Show Quick Start on Startup";
+    GBI_identifier = 1;
 }
 @object GenTriggerClass FullScreen = {
     GI_visMoniker = 'F', "Full Screen (F11)";
     GTI_destination = process; GTI_actionMsg = MSG_PZ_FULLSCREEN;
-}
-/* Hilfe: In diesem Stand ein eigenes Fenster mit dem
- * Hilfetext des Spiels (PUZZLE_HELP aus gamecfg.h), kein
- * GEOS-Hilfesystem. F1 wirkt auch ohne Menue (siehe
- * MSG_META_KBD_CHAR und die BRING_UP_HELP-Methoden). */
-@object GenInteractionClass HelpMenu = {
-    GI_attrs = @default | GA_KBD_SEARCH_PATH;
-    GI_visMoniker = 'H', "Help"; GII_visibility = GIV_POPUP;
-    GI_comp = @Instructions;
-}
-@object GenTriggerClass Instructions = {
-    GI_attrs = @default | GA_KBD_SEARCH_PATH;
-    GI_visMoniker = 'H', "How to Play..."; GI_kbdAccelerator = @specificUI F1;
-    GTI_destination = process; GTI_actionMsg = MSG_PZ_HELP;
 }
 /* Fensterinhalt unter den Menues: Werkzeugleiste,
  * Spielflaeche und Statuszeile uebereinander. Die Flaeche
@@ -397,7 +564,7 @@ static void _pascal SavePrefs(void);
 
 /* Dokumentgruppe: Protokoll 1.0, Ausgabe an den Prozess
  * (er empfaengt die MSG_META_DOC_OUTPUT_*-Rueckrufe weiter
- * unten), Steuerung ist PuzzleDocuments im Datei-Menue. */
+ * unten), Steuerung ist PuzzleDocuments im Spiel-Menue. */
 @start DocumentUI;
 @object PuzzleDocumentGroupClass PuzzleDocumentGroup = {
     GDGI_untitledName = "Unsaved Game";
@@ -407,70 +574,258 @@ static void _pascal SavePrefs(void);
 }
 @end DocumentUI;
 
-/* Dialoge haengen unsichtbar unter HiddenDialogs und
+/* Die modalen Dialoge (Einstellungen/Benutzerdefiniert
+ * und Spiel-ID) haengen unsichtbar unter HiddenDialogs und
  * werden per Nachricht geoeffnet; keiner ist vom Benutzer
- * direkt startbar. Vorgaben, Einstellungen und Spiel-ID
- * sind modal, Hilfe und Info sind Benachrichtigungen mit
- * nur lesbarem, rollbarem Text. */
+ * direkt startbar. Info und Kurzanleitung haengen seit
+ * 0.11 direkt unter PuzzlePrimary (siehe Interface oben). */
 @start Dialogs;
 @object GenInteractionClass HiddenDialogs = {
-    GI_comp = @TypeDialog, @ConfigDialog, @IDDialog, @HelpDialog, @AboutDialog;
+    GI_comp = @ConfigDialog, @IDDialog;
     GII_type = GIT_ORGANIZATIONAL;
     GII_visibility = GIV_DIALOG;
     GII_attrs = @default | GIA_NOT_USER_INITIATABLE;
 }
-/* Vorgaben-Dialog: eine dynamische Liste. GEOS fragt
- * jeden sichtbaren Eintrag per MSG_PZ_TYPE_QUERY ab, statt
- * alle Texte zu speichern; Anwenden meldet die Auswahl per
- * MSG_PZ_TYPE_APPLY. Dasselbe Muster nutzen die Listen im
- * Einstellungsdialog. */
-@object PuzzleDialogClass TypeDialog = {
-    GI_visMoniker = "Puzzle type"; GII_visibility = GIV_DIALOG; GII_type = GIT_PROPERTIES;
-    GI_comp = @TypeList;
-    HINT_INTERACTION_MODAL;
-}
-@object GenDynamicListClass TypeList = {
-    GIGI_destination = process; GIGI_applyMsg = MSG_PZ_TYPE_APPLY;
-    GDLI_queryMsg = MSG_PZ_TYPE_QUERY;
-    GIGI_numSelections = 1;
-    HINT_ITEM_GROUP_SCROLLABLE;
-    HINT_INITIAL_SIZE = {240, 150, 0};
-}
-/* Einstellungsdialog fuer "Benutzerdefiniert" und
- * "Einstellungen": links die Liste der Eintraege, daneben
- * je nach Typ ein Textfeld (Zahl/Text) oder eine
- * Auswahl-Liste (Ja/Nein beziehungsweise Auswahlwerte).
- * Es wird immer nur ein Eintrag gezeigt; beim Wechsel
- * schreibt SaveConfigField ihn zurueck. */
+/* Einstellungen/Benutzerdefiniert (0.11 nach Snake/Vier):
+ * Alle Eintraege stehen gleichzeitig als echte
+ * PC/GEOS-Elemente im Dialog - Beschriftung links, daneben
+ * Textfeld fuer Zahlen, Haekchen-Knopf fuer Ja/Nein und
+ * Auswahl-Liste (Radioknoepfe) fuer Auswahlwerte, wie die
+ * Klang-/Geschwindigkeits-Knoepfe in Vier und Snake. Keine
+ * Einstellungs-Liste mehr, in der man erst einen Eintrag
+ * anwaehlen muss. Acht Zeilen reichen fuer alle Spiele
+ * (hoechstens sechs Eintraege); ungenutzte Zeilen werden
+ * beim Oeffnen unsichtbar gemacht. Anwenden/Abbrechen als
+ * echte Knoepfe nebeneinander, ESC bricht ab. */
 @object PuzzleDialogClass ConfigDialog = {
     GI_visMoniker = "Custom puzzle"; GII_visibility = GIV_DIALOG;
     GII_type = GIT_COMMAND;
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     HINT_INTERACTION_MODAL;
-    GI_comp = @ConfigList, @ConfigValue, @ConfigChoices, @ConfigApply, @ConfigCancel;
+    GI_comp = @ConfigRow0, @ConfigRow1, @ConfigRow2, @ConfigRow3, @ConfigRow4, @ConfigRow5, @ConfigRow6, @ConfigRow7, @ConfigApply, @ConfigCancel;
 }
-@object GenDynamicListClass ConfigList = {
-    GIGI_destination = process;
-    ATTR_GEN_ITEM_GROUP_STATUS_MSG = MSG_PZ_CFG_SELECT;
-    GDLI_queryMsg = MSG_PZ_CFG_QUERY;
-    HINT_ITEM_GROUP_SCROLLABLE; HINT_INITIAL_SIZE = {240, 90, 0};
-    HINT_ITEM_GROUP_MINIMIZE_SIZE;
+@object GenInteractionClass ConfigRow0 = {
+    GI_comp = @ConfigLabel0, @ConfigValue0, @ConfigBoolGroup0, @ConfigChoices0;
+    HINT_ORIENT_CHILDREN_HORIZONTALLY;
+    HINT_CENTER_CHILDREN_VERTICALLY;
 }
-@object GenTextClass ConfigValue = {
-    GTXI_maxLength = 4096;
+@object GenGlyphClass ConfigLabel0 = {
+    GI_visMoniker = "Setting:";
+    HINT_FIXED_SIZE = {SST_PIXELS | 265, 0, 0};
+}
+@object GenTextClass ConfigValue0 = {
+    GTXI_maxLength = 256;
     GTXI_attrs = @default | GTA_SINGLE_LINE_TEXT;
-    HINT_EXPAND_WIDTH_TO_FIT_PARENT;
+    HINT_FIXED_SIZE = {SST_PIXELS | 110, 0, 0};
 }
-@object GenDynamicListClass ConfigChoices = {
+@object GenBooleanGroupClass ConfigBoolGroup0 = {
+    GI_comp = @ConfigBool0;
+}
+@object GenBooleanClass ConfigBool0 = {
+    GI_visMoniker = "Yes";
+    GBI_identifier = 1;
+}
+@object GenDynamicListClass ConfigChoices0 = {
     GDLI_queryMsg = MSG_PZ_CHOICE_QUERY; GIGI_destination = process;
-    HINT_ITEM_GROUP_SCROLLABLE; HINT_INITIAL_SIZE = {240, 90, 0};
+    HINT_ITEM_GROUP_SCROLLABLE;
+    HINT_FIXED_SIZE = {SST_PIXELS | 175, SST_LINES_OF_TEXT | 3, 3};
+}
+@object GenInteractionClass ConfigRow1 = {
+    GI_comp = @ConfigLabel1, @ConfigValue1, @ConfigBoolGroup1, @ConfigChoices1;
+    HINT_ORIENT_CHILDREN_HORIZONTALLY;
+    HINT_CENTER_CHILDREN_VERTICALLY;
+}
+@object GenGlyphClass ConfigLabel1 = {
+    GI_visMoniker = "Setting:";
+    HINT_FIXED_SIZE = {SST_PIXELS | 265, 0, 0};
+}
+@object GenTextClass ConfigValue1 = {
+    GTXI_maxLength = 256;
+    GTXI_attrs = @default | GTA_SINGLE_LINE_TEXT;
+    HINT_FIXED_SIZE = {SST_PIXELS | 110, 0, 0};
+}
+@object GenBooleanGroupClass ConfigBoolGroup1 = {
+    GI_comp = @ConfigBool1;
+}
+@object GenBooleanClass ConfigBool1 = {
+    GI_visMoniker = "Yes";
+    GBI_identifier = 1;
+}
+@object GenDynamicListClass ConfigChoices1 = {
+    GDLI_queryMsg = MSG_PZ_CHOICE_QUERY; GIGI_destination = process;
+    HINT_ITEM_GROUP_SCROLLABLE;
+    HINT_FIXED_SIZE = {SST_PIXELS | 175, SST_LINES_OF_TEXT | 3, 3};
+}
+@object GenInteractionClass ConfigRow2 = {
+    GI_comp = @ConfigLabel2, @ConfigValue2, @ConfigBoolGroup2, @ConfigChoices2;
+    HINT_ORIENT_CHILDREN_HORIZONTALLY;
+    HINT_CENTER_CHILDREN_VERTICALLY;
+}
+@object GenGlyphClass ConfigLabel2 = {
+    GI_visMoniker = "Setting:";
+    HINT_FIXED_SIZE = {SST_PIXELS | 265, 0, 0};
+}
+@object GenTextClass ConfigValue2 = {
+    GTXI_maxLength = 256;
+    GTXI_attrs = @default | GTA_SINGLE_LINE_TEXT;
+    HINT_FIXED_SIZE = {SST_PIXELS | 110, 0, 0};
+}
+@object GenBooleanGroupClass ConfigBoolGroup2 = {
+    GI_comp = @ConfigBool2;
+}
+@object GenBooleanClass ConfigBool2 = {
+    GI_visMoniker = "Yes";
+    GBI_identifier = 1;
+}
+@object GenDynamicListClass ConfigChoices2 = {
+    GDLI_queryMsg = MSG_PZ_CHOICE_QUERY; GIGI_destination = process;
+    HINT_ITEM_GROUP_SCROLLABLE;
+    HINT_FIXED_SIZE = {SST_PIXELS | 175, SST_LINES_OF_TEXT | 3, 3};
+}
+@object GenInteractionClass ConfigRow3 = {
+    GI_comp = @ConfigLabel3, @ConfigValue3, @ConfigBoolGroup3, @ConfigChoices3;
+    HINT_ORIENT_CHILDREN_HORIZONTALLY;
+    HINT_CENTER_CHILDREN_VERTICALLY;
+}
+@object GenGlyphClass ConfigLabel3 = {
+    GI_visMoniker = "Setting:";
+    HINT_FIXED_SIZE = {SST_PIXELS | 265, 0, 0};
+}
+@object GenTextClass ConfigValue3 = {
+    GTXI_maxLength = 256;
+    GTXI_attrs = @default | GTA_SINGLE_LINE_TEXT;
+    HINT_FIXED_SIZE = {SST_PIXELS | 110, 0, 0};
+}
+@object GenBooleanGroupClass ConfigBoolGroup3 = {
+    GI_comp = @ConfigBool3;
+}
+@object GenBooleanClass ConfigBool3 = {
+    GI_visMoniker = "Yes";
+    GBI_identifier = 1;
+}
+@object GenDynamicListClass ConfigChoices3 = {
+    GDLI_queryMsg = MSG_PZ_CHOICE_QUERY; GIGI_destination = process;
+    HINT_ITEM_GROUP_SCROLLABLE;
+    HINT_FIXED_SIZE = {SST_PIXELS | 175, SST_LINES_OF_TEXT | 3, 3};
+}
+@object GenInteractionClass ConfigRow4 = {
+    GI_comp = @ConfigLabel4, @ConfigValue4, @ConfigBoolGroup4, @ConfigChoices4;
+    HINT_ORIENT_CHILDREN_HORIZONTALLY;
+    HINT_CENTER_CHILDREN_VERTICALLY;
+}
+@object GenGlyphClass ConfigLabel4 = {
+    GI_visMoniker = "Setting:";
+    HINT_FIXED_SIZE = {SST_PIXELS | 265, 0, 0};
+}
+@object GenTextClass ConfigValue4 = {
+    GTXI_maxLength = 256;
+    GTXI_attrs = @default | GTA_SINGLE_LINE_TEXT;
+    HINT_FIXED_SIZE = {SST_PIXELS | 110, 0, 0};
+}
+@object GenBooleanGroupClass ConfigBoolGroup4 = {
+    GI_comp = @ConfigBool4;
+}
+@object GenBooleanClass ConfigBool4 = {
+    GI_visMoniker = "Yes";
+    GBI_identifier = 1;
+}
+@object GenDynamicListClass ConfigChoices4 = {
+    GDLI_queryMsg = MSG_PZ_CHOICE_QUERY; GIGI_destination = process;
+    HINT_ITEM_GROUP_SCROLLABLE;
+    HINT_FIXED_SIZE = {SST_PIXELS | 175, SST_LINES_OF_TEXT | 3, 3};
+}
+@object GenInteractionClass ConfigRow5 = {
+    GI_comp = @ConfigLabel5, @ConfigValue5, @ConfigBoolGroup5, @ConfigChoices5;
+    HINT_ORIENT_CHILDREN_HORIZONTALLY;
+    HINT_CENTER_CHILDREN_VERTICALLY;
+}
+@object GenGlyphClass ConfigLabel5 = {
+    GI_visMoniker = "Setting:";
+    HINT_FIXED_SIZE = {SST_PIXELS | 265, 0, 0};
+}
+@object GenTextClass ConfigValue5 = {
+    GTXI_maxLength = 256;
+    GTXI_attrs = @default | GTA_SINGLE_LINE_TEXT;
+    HINT_FIXED_SIZE = {SST_PIXELS | 110, 0, 0};
+}
+@object GenBooleanGroupClass ConfigBoolGroup5 = {
+    GI_comp = @ConfigBool5;
+}
+@object GenBooleanClass ConfigBool5 = {
+    GI_visMoniker = "Yes";
+    GBI_identifier = 1;
+}
+@object GenDynamicListClass ConfigChoices5 = {
+    GDLI_queryMsg = MSG_PZ_CHOICE_QUERY; GIGI_destination = process;
+    HINT_ITEM_GROUP_SCROLLABLE;
+    HINT_FIXED_SIZE = {SST_PIXELS | 175, SST_LINES_OF_TEXT | 3, 3};
+}
+@object GenInteractionClass ConfigRow6 = {
+    GI_comp = @ConfigLabel6, @ConfigValue6, @ConfigBoolGroup6, @ConfigChoices6;
+    HINT_ORIENT_CHILDREN_HORIZONTALLY;
+    HINT_CENTER_CHILDREN_VERTICALLY;
+}
+@object GenGlyphClass ConfigLabel6 = {
+    GI_visMoniker = "Setting:";
+    HINT_FIXED_SIZE = {SST_PIXELS | 265, 0, 0};
+}
+@object GenTextClass ConfigValue6 = {
+    GTXI_maxLength = 256;
+    GTXI_attrs = @default | GTA_SINGLE_LINE_TEXT;
+    HINT_FIXED_SIZE = {SST_PIXELS | 110, 0, 0};
+}
+@object GenBooleanGroupClass ConfigBoolGroup6 = {
+    GI_comp = @ConfigBool6;
+}
+@object GenBooleanClass ConfigBool6 = {
+    GI_visMoniker = "Yes";
+    GBI_identifier = 1;
+}
+@object GenDynamicListClass ConfigChoices6 = {
+    GDLI_queryMsg = MSG_PZ_CHOICE_QUERY; GIGI_destination = process;
+    HINT_ITEM_GROUP_SCROLLABLE;
+    HINT_FIXED_SIZE = {SST_PIXELS | 175, SST_LINES_OF_TEXT | 3, 3};
+}
+@object GenInteractionClass ConfigRow7 = {
+    GI_comp = @ConfigLabel7, @ConfigValue7, @ConfigBoolGroup7, @ConfigChoices7;
+    HINT_ORIENT_CHILDREN_HORIZONTALLY;
+    HINT_CENTER_CHILDREN_VERTICALLY;
+}
+@object GenGlyphClass ConfigLabel7 = {
+    GI_visMoniker = "Setting:";
+    HINT_FIXED_SIZE = {SST_PIXELS | 265, 0, 0};
+}
+@object GenTextClass ConfigValue7 = {
+    GTXI_maxLength = 256;
+    GTXI_attrs = @default | GTA_SINGLE_LINE_TEXT;
+    HINT_FIXED_SIZE = {SST_PIXELS | 110, 0, 0};
+}
+@object GenBooleanGroupClass ConfigBoolGroup7 = {
+    GI_comp = @ConfigBool7;
+}
+@object GenBooleanClass ConfigBool7 = {
+    GI_visMoniker = "Yes";
+    GBI_identifier = 1;
+}
+@object GenDynamicListClass ConfigChoices7 = {
+    GDLI_queryMsg = MSG_PZ_CHOICE_QUERY; GIGI_destination = process;
+    HINT_ITEM_GROUP_SCROLLABLE;
+    HINT_FIXED_SIZE = {SST_PIXELS | 175, SST_LINES_OF_TEXT | 3, 3};
 }
 @object GenTriggerClass ConfigApply = {
     GI_visMoniker = "Apply"; GTI_destination = process; GTI_actionMsg = MSG_PZ_CFG_APPLY;
+    GI_attrs = @default | GA_SIGNAL_INTERACTION_COMPLETE
+                        | GA_KBD_SEARCH_PATH;
+    HINT_SEEK_REPLY_BAR;
     HINT_DEFAULT_DEFAULT_ACTION;
 }
 @object GenTriggerClass ConfigCancel = {
     GI_visMoniker = "Cancel"; GTI_destination = process; GTI_actionMsg = MSG_PZ_CFG_CANCEL;
+    GI_attrs = @default | GA_SIGNAL_INTERACTION_COMPLETE
+                        | GA_KBD_SEARCH_PATH;
+    GI_kbdAccelerator = @specificUI ESCAPE;
     ATTR_GEN_TRIGGER_INTERACTION_COMMAND = {IC_DISMISS};
+    HINT_SEEK_REPLY_BAR;
 }
 /* Spiel-ID- beziehungsweise Seed-Dialog: ein Textfeld,
  * vorbelegt mit der aktuellen ID. "Play" prueft die
@@ -478,6 +833,7 @@ static void _pascal SavePrefs(void);
  * Spiel ersetzt wird. */
 @object PuzzleDialogClass IDDialog = {
     GI_visMoniker = "Game ID"; GII_visibility = GIV_DIALOG; GII_type = GIT_COMMAND;
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
     HINT_INTERACTION_MODAL;
     GI_comp = @IDValue, @IDApply, @IDCancel;
 }
@@ -487,44 +843,127 @@ static void _pascal SavePrefs(void);
 }
 @object GenTriggerClass IDApply = {
     GI_visMoniker = "Play"; GTI_destination = process; GTI_actionMsg = MSG_PZ_ID_APPLY;
+    GI_attrs = @default | GA_SIGNAL_INTERACTION_COMPLETE
+                        | GA_KBD_SEARCH_PATH;
+    HINT_SEEK_REPLY_BAR;
     HINT_DEFAULT_DEFAULT_ACTION;
 }
 @object GenTriggerClass IDCancel = {
     GI_visMoniker = "Cancel";
+    GI_attrs = @default | GA_SIGNAL_INTERACTION_COMPLETE
+                        | GA_KBD_SEARCH_PATH;
+    GI_kbdAccelerator = @specificUI ESCAPE;
     ATTR_GEN_TRIGGER_INTERACTION_COMMAND = {IC_DISMISS};
+    HINT_SEEK_REPLY_BAR;
 }
-/* Hilfefenster: Text wird beim Oeffnen eingesetzt und
- * an den Anfang gerollt; vergroesserbar, damit lange
- * Anleitungen lesbar bleiben. */
-@object PuzzleDialogClass HelpDialog = {
-    GI_visMoniker = "How to Play";
-    GII_visibility = GIV_DIALOG; GII_type = GIT_NOTIFICATION;
-    /* Help must accept input above an existing modal ID/options dialog. */
-    GII_attrs = @default | GIA_MODAL;
-    GI_comp = @HelpText;
-    HINT_INTERACTION_MAKE_RESIZABLE;
-}
-@object GenTextClass HelpText = {
-    GI_attrs = @default | GA_READ_ONLY;
-    GTXI_attrs = @default | GTA_INIT_SCROLLING;
-    HINT_INITIAL_SIZE = {360, 230, 0};
-    HINT_EXPAND_WIDTH_TO_FIT_PARENT;
-    HINT_EXPAND_HEIGHT_TO_FIT_PARENT;
-}
-/* Infobox: Text wird beim Oeffnen eingesetzt
- * (MSG_PZ_ABOUT), nur lesbar und rollbar. */
+/* Infobox (0.10 neu gebaut nach Johannes' Befund vom
+ * 20. Dezember 2026: Bei Fifteen 0.9 zeigte sie auf seinem
+ * System nur Titel, Spielname, Version und JME-Logo, darunter
+ * eine grosse leere graue Flaeche, und danach fror alles ein;
+ * in Basebox war dieselbe Box vollstaendig. Die alte Bauart
+ * (0.5) unterschied sich von Johannes' funktionierenden
+ * Infoboxen (GeoLemminge, Ti84, GTSFree) in mehreren Punkten:
+ * GIT_NOTIFICATION statt des ueblichen Dialogtyps, sieben
+ * lange Glyph-Zeilen (bis 57 Zeichen, Dialogbreite aus der
+ * laengsten Zeile), kein Tastatur-Suchpfad und kein
+ * ESC-Kuerzel am OK-Knopf, kein NOT_USER_INITIATABLE am
+ * Dialog selbst. Friert die Geometrie oder das Zeichnen der
+ * langen Zeilen in seiner Oberflaeche ein, bleibt ein modaler
+ * Dialog ohne erreichbares OK und ohne ESC-Weg stehen - das
+ * wirkt wie ein Einfrieren des ganzen Systems.
+ * Darum jetzt genau die bewaehrte Bauart seiner anderen
+ * Programme, plus ein echtes Textobjekt wie im Hilfefenster
+ * (das bei ihm nachweislich laeuft): Berkeley 12 als
+ * Systemschrift, echter Rollbalken der Oberflaeche ueber
+ * GTA_INIT_SCROLLING, feste Anfangsbreite statt Breite aus
+ * der laengsten Zeile. Titel und Menuepunkt "Info ueber
+ * <Spiel>" erzeugt das Bauskript je Spiel (gametext.goh).
+ * Hoehe: Titel, Version, 72 Pixel Logo, 185 Pixel Text und
+ * OK bleiben auch auf 640 x 480 vollstaendig sichtbar; was
+ * vom Text nicht passt, ist ueber den Rollbalken erreichbar. */
 @object PuzzleDialogClass AboutDialog = {
-    GI_visMoniker = "About";
-    GII_visibility = GIV_DIALOG; GII_type = GIT_NOTIFICATION;
-    GI_comp = @AboutText;
-    HINT_INTERACTION_MAKE_RESIZABLE;
+    GI_visMoniker = list { @PuzzleAboutTitleMoniker };
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
+    GII_visibility = GIV_DIALOG;
+    GII_attrs = @default | GIA_MODAL | GIA_NOT_USER_INITIATABLE;
+    GI_comp = @AboutTitle, @AboutVersion, @AboutLogoGlyph,
+        @AboutText, @AboutOK;
+    HINT_CENTER_CHILDREN_HORIZONTALLY;
 }
+@object GenGlyphClass AboutTitle = { GI_visMoniker = list { @PuzzleTextMoniker }; }
+@object GenGlyphClass AboutVersion = { GI_visMoniker = "Version 0.14"; }
+@object GenGlyphClass AboutLogoGlyph = {
+    GI_visMoniker = list { @PuzzleAboutLogo };
+}
+/* Der eigentliche Infotext (Herkunft, Lizenz, Kurzanleitung)
+ * steht als PUZZLE_ABOUT_TEXT in gamecfg.h und wird beim
+ * Oeffnen eingesetzt (MSG_PZ_ABOUT unten), wie der Hilfetext
+ * im Hilfefenster. Nur lesen, mit echtem Rollbalken. */
 @object GenTextClass AboutText = {
     GI_attrs = @default | GA_READ_ONLY;
     GTXI_attrs = @default | GTA_INIT_SCROLLING;
-    HINT_INITIAL_SIZE = {360, 150, 0};
-    HINT_EXPAND_WIDTH_TO_FIT_PARENT;
-    HINT_EXPAND_HEIGHT_TO_FIT_PARENT;
+    ATTR_GEN_TEXT_DEFAULT_CHAR_ATTR =
+        ((VTDS_12 << VTDCA_SIZE_OFFSET) |
+         (VTDF_BERKELEY << VTDCA_FONT_OFFSET));
+    /* Kein EXPAND_WIDTH: Damit blieb der Dialogkopf beim
+     * ersten Oeffnen in Basebox schwarz (Geometrie lief
+     * dem Malen davon); feste Breite malt sofort. */
+    HINT_INITIAL_SIZE = {400, 100, 0};
+}
+/* OK schliesst den Dialog und ist zugleich der ESC-Weg:
+ * Tastatur-Suchpfad plus ESC-Kuerzel wie bei GeoLemminge,
+ * damit ESC auch dann ankommt, wenn der Tastaturfokus noch
+ * im Spielfenster steht. Zusaetzlich schliesst das
+ * PuzzleDialogClass-Kuerzel oben jeden unserer Dialoge. */
+@object GenTriggerClass AboutOK = {
+    GI_visMoniker = "OK";
+    GI_attrs = @default | GA_SIGNAL_INTERACTION_COMPLETE
+                        | GA_KBD_SEARCH_PATH;
+    GI_kbdAccelerator = @specificUI ESCAPE;
+    ATTR_GEN_TRIGGER_INTERACTION_COMMAND = {IC_OK};
+    HINT_SEEK_REPLY_BAR;
+    HINT_DEFAULT_DEFAULT_ACTION;
+}
+/* Kurzanleitung-Dialog (0.11): Startbildschirm wie bei
+ * Snake/Vier. Kurzer Spieltext (erste Absaetze der
+ * Anleitung, PUZZLE_QUICK aus gamecfg.h) in einem echten
+ * Textobjekt mit Rollbalken, Berkeley 12, Haekchen
+ * "Beim Start anzeigen" zum Abschalten, OK und ESC
+ * schliessen. Passt in 640 x 480. */
+@object PuzzleDialogClass QuickDialog = {
+    GI_visMoniker = "Quick Start";
+    GI_attrs = @default | GA_KBD_SEARCH_PATH;
+    GII_visibility = GIV_DIALOG;
+    GII_attrs = @default | GIA_MODAL | GIA_NOT_USER_INITIATABLE;
+    GI_comp = @QuickTitle, @QuickText, @QuickShowGroup, @QuickOK;
+    HINT_CENTER_CHILDREN_HORIZONTALLY;
+}
+@object GenGlyphClass QuickTitle = { GI_visMoniker = list { @PuzzleTextMoniker }; }
+@object GenTextClass QuickText = {
+    GI_attrs = @default | GA_READ_ONLY;
+    GTXI_attrs = @default | GTA_INIT_SCROLLING;
+    ATTR_GEN_TEXT_DEFAULT_CHAR_ATTR =
+        ((VTDS_12 << VTDCA_SIZE_OFFSET) |
+         (VTDF_BERKELEY << VTDCA_FONT_OFFSET));
+    HINT_INITIAL_SIZE = {440, 230, 0};
+}
+@object GenBooleanGroupClass QuickShowGroup = {
+    GI_comp = @QuickShow;
+    GBGI_destination = process;
+    GBGI_applyMsg = MSG_PZ_QUICK_TOGGLE;
+}
+@object GenBooleanClass QuickShow = {
+    GI_visMoniker = 'S', "Show on Startup";
+    GBI_identifier = 1;
+}
+@object GenTriggerClass QuickOK = {
+    GI_visMoniker = "OK";
+    GI_attrs = @default | GA_SIGNAL_INTERACTION_COMPLETE
+                        | GA_KBD_SEARCH_PATH;
+    GI_kbdAccelerator = @specificUI ESCAPE;
+    ATTR_GEN_TRIGGER_INTERACTION_COMMAND = {IC_OK};
+    HINT_SEEK_REPLY_BAR;
+    HINT_DEFAULT_DEFAULT_ACTION;
 }
 @end Dialogs;
 
@@ -559,11 +998,6 @@ static void _pascal Notice(const char *message)
  * gesetzt, Host-Messung der Presets plus Reserve); ohne
  * Angabe gelten die sicheren Vorgabewerte hier.
  * ------------------------------------------------------------------ */
-/* Vorgabewerte der Groessenwache, falls gamecfg.h fuer
- * dieses Spiel keine gemessenen Grenzen setzt: hoechstens
- * 1600 Zellen und 64 je Seite. Die Herkunft der beiden
- * Zahlen ist hier nicht dokumentiert; die Begruendung der
- * Wache selbst steht im Block darueber. */
 #ifndef PUZZLE_MAX_CELLS
 #define PUZZLE_MAX_CELLS 1600
 #endif
@@ -668,6 +1102,35 @@ static void _pascal ToggleFullscreen(void)
     ToggleFullscreen();
 }
 
+/* Dialogtexte beim Schliessen leeren (0.14, Speicher):
+ * Kurzanleitung (etwa 2,6 KB) und Infotext werden beim
+ * Oeffnen in das GenText-Objekt kopiert; diese Kopie blieb
+ * bisher nach dem Schliessen im Dialogs-Block resident,
+ * weil sie nie geleert wurde. Bei mehreren gleichzeitig
+ * offenen Spielen summiert sich das. Darum ersetzen wir
+ * den Text beim Schliessen durch einen Leerstring; beim
+ * naechsten Oeffnen setzen MSG_PZ_QUICK und MSG_PZ_ABOUT
+ * den vollen Text ohnehin neu ein. Beide Texte zu leeren
+ * ist auch dann harmlos, wenn gerade ein anderer Dialog
+ * (Einstellungen, Spiel-ID) schliesst: Sie sind dann
+ * schon leer oder werden beim Oeffnen neu gefuellt. */
+static void _pascal ClearDialogTexts(void)
+{
+    @call QuickText::MSG_VIS_TEXT_REPLACE_ALL_PTR("", 0);
+    @call AboutText::MSG_VIS_TEXT_REPLACE_ALL_PTR("", 0);
+}
+
+/* OK- und ESC-Schliessen laufen ueber den Interaction-
+ * Command des Dialogs. Erst die Oberflaeche den Dialog
+ * schliessen lassen (@callsuper), dann die Textkopien
+ * leeren, damit kein leerer Dialog kurz sichtbar wird. */
+@method PuzzleDialogClass, MSG_GEN_INTERACTION_ACTIVATE_COMMAND
+{
+    @callsuper();
+    if (command == IC_OK || command == IC_DISMISS)
+        ClearDialogTexts();
+}
+
 /* ESC schliesst jeden unserer Dialoge (Infobox, Hilfe,
  * Vorgaben, Einstellungen, Spiel-ID), statt wirkungslos zu
  * bleiben. Andere Tasten gehen unveraendert an die
@@ -677,6 +1140,10 @@ static void _pascal ToggleFullscreen(void)
     if (!(flags & CF_RELEASE) && (character >> 8) == CS_CONTROL &&
         (byte)character == VC_ESCAPE) {
         @send self::MSG_GEN_GUP_INTERACTION_COMMAND(IC_DISMISS);
+        /* Falls der ESC-Weg den Interaction-Command oben
+         * nicht ausloest, hier sicherheitshalber auch
+         * leeren; doppelt leeren ist harmlos. */
+        ClearDialogTexts();
         return;
     }
     @callsuper();
@@ -691,6 +1158,44 @@ static void _pascal MarkChanged(void)
         @send currentDoc::MSG_GEN_DOCUMENT_MARK_DIRTY();
     }
 }
+
+#ifdef PUZZLE_DIAGNOSE
+/* Eine Pruefmarke setzen und sofort sichtbar machen:
+ * VUM_NOW zeichnet die Statuszeile noch in diesem Aufruf
+ * neu, danach eine kurze Pause (18 Ticks, etwa 0,3 s),
+ * damit die Marke sicher auf dem Bildschirm steht, bevor
+ * der naechste Schritt laeuft - und damit man sie auch
+ * ohne Absturz der Reihe nach sehen kann. Stuerzt der
+ * naechste Schritt ab, steht diese Marke im Screenshot. */
+static void _pascal DiagMark(int stage, const char *text)
+{
+    diagStage = stage;
+    diagActive = TRUE;
+    @call Status::MSG_GEN_REPLACE_VIS_MONIKER_TEXT((char *)text, VUM_NOW);
+    strncpy(lastStatus, text, sizeof(lastStatus) - 1);
+    lastStatus[sizeof(lastStatus) - 1] = 0;
+    TimerSleep(18);
+}
+
+/* Rueckruf aus geos/draw.c fuer die Marken 5c bis 5f: Nur
+ * die Zeichenroutine weiss, wann das erste Polygon bzw.
+ * der erste Kreis (5c davor, 5d danach), der erste Text
+ * (5e) und das Ende des Zeichenlaufs (5f) kommen. Sie ruft
+ * hierher ueber die Beweglich-Code-Bruecke zurueck
+ * (PuzzleDrawDiagArm in draw.c); die Marke wird wie jede
+ * andere sofort sichtbar gemacht und kurz gehalten. */
+void _cdecl DiagDrawMark(int mark)
+{
+    if (mark == 3)
+        DiagMark(53, "Diag 5c: vor erstem Polygon");
+    else if (mark == 4)
+        DiagMark(54, "Diag 5d: nach erstem Polygon");
+    else if (mark == 5)
+        DiagMark(55, "Diag 5e: vor erstem Text");
+    else if (mark == 6)
+        DiagMark(56, "Diag 5f: Zeichnen fertig");
+}
+#endif
 
 /* Menues, Knoepfe und Statuszeile an den Enginezustand
  * angleichen: Loesen nur, wenn das Spiel einen Loeser hat,
@@ -732,26 +1237,82 @@ static void _pascal RefreshControls(void)
             @send RedoButton::MSG_GEN_SET_NOT_ENABLED(VUM_NOW);
         }
     }
+#ifdef PUZZLE_DIAGNOSE
+    /* Diagnose-Marke stehen lassen, bis der Spieler wieder
+     * eingreift (Key() loescht diagActive). */
+    if (!diagActive &&
+        (!controlsKnown || strcmp(lastStatus, fe.draw.status))) {
+#else
     if (!controlsKnown || strcmp(lastStatus, fe.draw.status)) {
+#endif
+        fe.draw.status[sizeof(fe.draw.status) - 1] = 0;
         @call Status::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(fe.draw.status, VUM_NOW);
-        strcpy(lastStatus, fe.draw.status);
+        strncpy(lastStatus, fe.draw.status, sizeof(lastStatus) - 1);
+        lastStatus[sizeof(lastStatus) - 1] = 0;
     }
     controlsKnown = TRUE; lastUndo = canUndo; lastRedo = canRedo;
 }
 
+/* ------------------------------------------------------------------
+ * Flackerfreier Bildaufbau (0.10, Johannes' Befund vom
+ * 20. Dezember 2026: "Alles wird mehrfach aufgebaut und
+ * flackert etwas.").
+ *
+ * Bis 0.9 wurde bei jedem Einpassen erst die ganze Ansicht
+ * grau geloescht und dann das Spielfeld neu aufgebaut,
+ * beim Start und bei "Neu" gleich mehrfach (Fenster
+ * oeffnen, Groessenmeldung, verspaetetes Einpassen,
+ * Expose mit grauem Loeschen). Jetzt:
+ * - Kein Loeschen der ganzen Ansicht mehr: Die Engines
+ *   zeichnen den Spielfeld-Hintergrund selbst, nur die
+ *   Raender um das zentrierte Feld werden grau gefuellt.
+ * - Einpassen mit unveraenderter Fenstergroesse wird
+ *   uebersprungen (FitPuzzle unten).
+ * - Expose zeichnet ohne vorheriges Loeschen, von der
+ *   Oberflaeche auf die aufgedeckte Flaeche begrenzt.
+ * - Eingaben und Timer zeichnen wie bisher nur die von
+ *   der Engine gemeldeten Kacheln (sie begrenzt jeden
+ *   Zeichenlauf per Clip auf die geaenderte Kachel und
+ *   meldet den Ausschnitt ueber draw_update, siehe
+ *   geos/draw.c).
+ * Ein HugeBitmap-Puffer wurde hier geprueft, aber sein
+ * Blit blieb in Basebox weiss (Inhalt nachweislich im
+ * Puffer, Ausgabe weiss), darum bewusst der direkte
+ * Dirty-Rect-Weg statt eines unbewiesenen Puffers.
+ * ------------------------------------------------------------------ */
+static Boolean fitDone;
+static int fitViewW, fitViewH;
+
+/* Nur die Raender um das zentrierte Spielfeld grau
+ * fuellen, nicht die ganze Ansicht. */
+static void _pascal FillMargins(GStateHandle gs)
+{
+    int l, t, r, b;
+    l = fe.draw.ox; t = fe.draw.oy;
+    r = l + fe.draw.width; b = t + fe.draw.height;
+    GrSetAreaColor(gs, CF_INDEX, C_LIGHT_GRAY, 0, 0);
+    if (t > 0) GrFillRect(gs, 0, 0, fe.width, t);
+    if (b < (int)fe.height) GrFillRect(gs, 0, b, fe.width, fe.height);
+    if (l > 0) GrFillRect(gs, 0, t, l, b);
+    if (r < (int)fe.width) GrFillRect(gs, r, t, fe.width, b);
+}
+
 /* Spielfeld zeichnen. Der Grafikzustand (GState) wird je
  * Lauf neu erzeugt und danach zerstoert; draw.gs ist nur
- * waehrend des Laufs gueltig. force loescht zuerst die
- * ganze Flaeche hellgrau und laesst die Engine alles neu
- * zeichnen, sonst zeichnet sie nur ihre Aenderungen. */
+ * waehrend des Laufs gueltig. force fuellt nur die Raender
+ * hellgrau (0.10, kein Loeschen der ganzen Ansicht) und
+ * laesst die Engine alles neu zeichnen, sonst zeichnet
+ * sie nur ihre Aenderungen. */
 static void _pascal Repaint(Boolean force)
 {
-    if (!fe.me || !engineReady || !fe.window) return;
+    /* 0.6: Kein verschachteltes Zeichnen auf demselben
+     * GState (Timer/Expose waehrend eines Zeichenlaufs). */
+    if (!fe.me || !engineReady || !fe.window || fe.draw.gs) return;
     fe.draw.gs = GrCreateState(fe.window);
+    if (!fe.draw.gs) return;    /* Fenster schon zu: nichts zeichnen */
     PuzzleDrawReset(&fe.draw, fe.draw.gs);
     if (force) {
-        GrSetAreaColor(fe.draw.gs, CF_INDEX, C_LIGHT_GRAY, 0, 0);
-        GrFillRect(fe.draw.gs, 0, 0, fe.width, fe.height);
+        FillMargins(fe.draw.gs);
         midend_force_redraw(fe.me);
     } else {
         midend_redraw(fe.me);
@@ -767,21 +1328,55 @@ static void _pascal Repaint(Boolean force)
  * 1.0), das Ergebnis wird zentriert (ox/oy). Danach die
  * Farbpalette der Engine neu holen und fuer draw.c
  * vorbereiten, dann vollstaendig neu zeichnen. Laeuft bei
- * jedem Fensteroeffnen und jeder Groessenaenderung, also
- * auch beim Vollbild-Umschalten. */
-static void _pascal FitPuzzle(void)
+ * Fensteroeffnen und Groessenaenderung (auch Vollbild);
+ * ohne Groessenaenderung und ohne force wird es seit 0.10
+ * uebersprungen (siehe innen). */
+static void _pascal FitPuzzle(Boolean force)
 {
     int w, h;
     if (!fe.me || !engineReady || !fe.width || !fe.height) return;
+    /* 0.10: Einpassen mit unveraenderter Fenstergroesse
+     * ueberspringen (Fenster-oeffnen- plus Groessenmeldung
+     * beim Start zeichneten sonst mehrfach dasselbe Bild).
+     * Nach "Neu"/Oeffnen erzwingt das verspaetete Einpassen
+     * den Neuaufbau mit force. */
+    if (!force && fitDone && fitViewW == (int)fe.width &&
+        fitViewH == (int)fe.height)
+        return;
+    /* 0.6: Fensterbreite/-hoehe klemmen, damit midend_size
+     * bei absurden Werten nicht in 16-Bit ueberlaeuft. */
+    if (fe.width > 2000) fe.width = 2000;
+    if (fe.height > 2000) fe.height = 2000;
     w = fe.width > 8 ? fe.width - 8 : 1;
     h = fe.height > 8 ? fe.height - 8 : 1;
+#ifdef PUZZLE_DIAGNOSE
+    /* Marke 5a nur im laufenden "Neu"-Pfad (Marke 5 war
+     * zuletzt dran), nicht bei jedem Fenstergroessen-Wechsel:
+     * Sie steht unmittelbar vor dem Einpassen, das die
+     * Kachelgroesse sucht und den Drawstate neu anlegt. */
+    if (diagStage == 5)
+        DiagMark(51, "Diag 5a: vor Einpassen");
+#endif
     midend_size(fe.me, &w, &h, true, 1.0);
+#ifdef PUZZLE_DIAGNOSE
+    /* Marke 5b danach, mit der gewaehlten Kachelgroesse und
+     * der Spielfeldgroesse: Damit ist auf einem Screenshot
+     * zu sehen, mit welcher Kachel das erste Zeichnen
+     * laeuft (Schriftgroesse haengt daran). */
+    if (diagStage == 51) {
+        char diagBuf[64];
+        sprintf(diagBuf, "Diag 5b: Kachel %d, Feld %dx%d",
+                midend_tilesize(fe.me), w, h);
+        DiagMark(52, diagBuf);
+    }
+#endif
     fe.draw.width = w; fe.draw.height = h;
     fe.draw.ox = ((int)fe.width - w) / 2;
     fe.draw.oy = ((int)fe.height - h) / 2;
     if (fe.draw.colours) sfree(fe.draw.colours);
     fe.draw.colours = midend_colours(fe.me, &fe.draw.ncolours);
     PuzzleDrawPrepareColours(&fe.draw);
+    fitDone = TRUE; fitViewW = fe.width; fitViewH = fe.height;
     Repaint(TRUE);
 }
 
@@ -848,6 +1443,7 @@ static void _pascal StartEngine(void)
     if (fe.draw.colours) sfree(fe.draw.colours);
     fe.draw.colours = (float *)0;
     fe.draw.status[0] = 0;
+    fitDone = FALSE;
     fe.me = midend_new(&fe, &thegame, &geosDrawing, &fe.draw);
     LoadPrefs();
 }
@@ -861,8 +1457,16 @@ static void _pascal StartEngine(void)
 static void _pascal Key(int x, int y, int button)
 {
     int effect;
-    if (!fe.me || !engineReady || !currentFile || !fe.window) return;
+#ifdef PUZZLE_DIAGNOSE
+    /* Erster Klick/Tastendruck nach "Neu": Diagnose-Marke
+     * freigeben, die normale Statuszeile uebernimmt wieder. */
+    diagActive = FALSE;
+#endif
+    if (!fe.me || !engineReady || !currentFile || !fe.window || fe.draw.gs) return;
+    /* Die Engine begrenzt den Zeichenlauf per Clip auf die
+     * geaenderte Kachel; hier wird nichts geloescht. */
     fe.draw.gs = GrCreateState(fe.window);
+    if (!fe.draw.gs) return;
     PuzzleDrawReset(&fe.draw, fe.draw.gs);
     effect = midend_process_key(fe.me, x-fe.draw.ox, y-fe.draw.oy, button);
     GrDestroyState(fe.draw.gs); fe.draw.gs = 0;
@@ -889,7 +1493,9 @@ static void _pascal CancelDrag(void)
     midend_process_key(fe.me, -8192, -8192,
         button == LEFT_BUTTON ? LEFT_RELEASE : RIGHT_RELEASE);
     fe.draw.gs = savedState;
-    @send PuzzleView::MSG_GEN_VIEW_REDRAW_CONTENT();
+    /* 0.10: Nur den vom Ziehen betroffenen Ausschnitt neu
+     * ausgeben statt die ganze Ansicht neu zu zeichnen. */
+    if (!savedState) Repaint(FALSE);
 }
 
 /* Fenster der Spielflaeche geoeffnet oder vergroessert:
@@ -899,16 +1505,20 @@ static void _pascal CancelDrag(void)
 @method PuzzleProcessClass, MSG_META_CONTENT_VIEW_WIN_OPENED
 {
     fe.window = viewWindow; fe.width = viewWidth; fe.height = viewHeight;
-    FitPuzzle();
+    FitPuzzle(FALSE);
 }
 @method PuzzleProcessClass, MSG_META_CONTENT_VIEW_SIZE_CHANGED
 {
     fe.window = viewWindow; fe.width = viewWidth; fe.height = viewHeight;
-    FitPuzzle();
+    FitPuzzle(FALSE);
 }
 @method PuzzleProcessClass, MSG_META_CONTENT_VIEW_WIN_CLOSED
 {
     fe.window = 0;
+    /* Kein Animations-Timer mehr auf ein geschlossenes Fenster;
+     * eine schon wartende Tick-Nachricht laeuft ins Leere, weil
+     * fe.window oben genullt ist und der Tick das prueft. */
+    deactivate_timer(&fe);
     CancelDrag();
 }
 @method PuzzleProcessClass, MSG_META_CONTENT_VIEW_LOST_GADGET_EXCL
@@ -916,17 +1526,37 @@ static void _pascal CancelDrag(void)
     if (viewWindow == fe.window) CancelDrag();
 }
 /* Neuzeichnen nach Verdeckung: innerhalb von
- * GrBeginUpdate/GrEndUpdate die ganze Flaeche hellgrau
- * fuellen und die Engine vollstaendig zeichnen lassen.
+ * GrBeginUpdate/GrEndUpdate nur die Raender hellgrau
+ * fuellen (0.10, kein Loeschen) und die Engine
+ * vollstaendig zeichnen lassen.
  * updateActive merkt sich den offenen Update-Lauf, damit
  * der Fehlerweg (PuzzleFatalPrepare) ihn schliessen kann. */
 @method PuzzleProcessClass, MSG_META_EXPOSED
 {
     GStateHandle gs;
-    gs = GrCreateState(win); GrBeginUpdate(gs); updateActive = TRUE;
-    GrSetAreaColor(gs, CF_INDEX, C_LIGHT_GRAY, 0, 0);
-    GrFillRect(gs, 0, 0, fe.width, fe.height);
+    /* Haertung 0.5: Eine nachtraegliche Expose-Nachricht fuer ein
+     * schon geschlossenes Fenster darf nicht auf ein ungueltiges
+     * Fenster-Handle zeichnen (KR-09-Verdacht). */
+    if (!win || win != fe.window) return;
+    /* Haertung 0.8: Derselbe Guard wie in Repaint. Laeuft
+     * gerade ein Zeichenlauf (fe.draw.gs gesetzt), darf ein
+     * Expose nicht dazwischenfahren: Es wuerde fe.draw.gs
+     * ueberschreiben und danach auf 0 setzen, waehrend der
+     * aeussere Lauf noch zeichnet - danach waere der Guard
+     * offen und verschachteltes Zeichnen auf demselben
+     * GState moeglich. Das Expose wird verworfen; der
+     * laufende Zeichenlauf malt das Feld ohnehin vollstaendig
+     * neu, und ein spaeteres Expose kommt, wenn wieder
+     * aufgedeckt wird. */
+    if (fe.draw.gs) return;
+    /* 0.10: Ohne vorheriges Loeschen neu zeichnen; die
+     * Oberflaeche begrenzt den Lauf per Update-Region auf
+     * die aufgedeckte Flaeche. */
+    gs = GrCreateState(win);
+    if (!gs) return;
+    GrBeginUpdate(gs); updateActive = TRUE;
     if (fe.me && engineReady) {
+        FillMargins(gs);
         fe.draw.gs = gs; PuzzleDrawReset(&fe.draw, gs);
         midend_force_redraw(fe.me); fe.draw.gs = 0;
     }
@@ -939,10 +1569,25 @@ static void _pascal CancelDrag(void)
 {
     dword now;
     float elapsed;
-    if (!fe.me || !engineReady || !fe.window) return;
+    if (!fe.me || !engineReady || !fe.window || fe.draw.gs) return;
+    /* 0.10: Waehrend eines modalen Dialogs (Info, Hilfe,
+     * Einstellungen, Spiel-ID) keine Animation zeichnen;
+     * Black Box bekam sonst KR-09 in der Infobox, wenn sie
+     * kurz nach einem Zug geoeffnet wurde. Die Zeit wird
+     * trotzdem fortgeschrieben, damit die Animation danach
+     * nicht springt. */
+    if ((@call AboutDialog::MSG_VIS_GET_ATTRS() & VA_VISIBLE) ||
+        (@call ConfigDialog::MSG_VIS_GET_ATTRS() & VA_VISIBLE) ||
+        (@call QuickDialog::MSG_VIS_GET_ATTRS() & VA_VISIBLE) ||
+        (@call IDDialog::MSG_VIS_GET_ATTRS() & VA_VISIBLE)) {
+        fe.lastTick = TimerGetCount();
+        return;
+    }
     now = TimerGetCount(); elapsed = (float)(now-fe.lastTick) / 60.0F;
     fe.lastTick = now;
-    fe.draw.gs = GrCreateState(fe.window); PuzzleDrawReset(&fe.draw, fe.draw.gs);
+    fe.draw.gs = GrCreateState(fe.window);
+    if (!fe.draw.gs) return;
+    PuzzleDrawReset(&fe.draw, fe.draw.gs);
     midend_timer(fe.me, elapsed);
     GrDestroyState(fe.draw.gs); fe.draw.gs = 0;
     RefreshControls();
@@ -1011,7 +1656,44 @@ static void _pascal CancelNewRequest(void)
     if (newRequested && currentDoc == newClosingDoc) CancelNewRequest();
     @callsuper();
 }
-/* Neues Dokument aus dem Datei-Menue, waehrend schon
+/* Neu/Oeffnen-Box (0.12, Johannes am 22. Dezember 2026:
+ * "Bei Solo ist nur in der neu/Oeffnen-Box am Anfang mal
+ * ein Fragezeichen da. Und dadurch brueuchten alle Spiele
+ * eine Hilfe. Das ist nicht noetig. Diese Boxen koennten
+ * aus allen Programmen entfernt werden. Die sieben oben
+ * genannten Programme koennten ja die Neu/Oeffnen-Box
+ * behalten, wenn sie eine echte Hilfe bekommen sollen.").
+ * Herkunft der Box: Die Dokumentsteuerung der Oberflaeche
+ * zeigt beim Leerstart (kein Dokument offen, keine
+ * Bypass-Einstellung in der GEOS.INI) ihren "big dialog"
+ * mit Neu/Oeffnen; er uebernimmt die Hilfe-Datei der
+ * Anwendung (ATTR_GEN_HELP_FILE) und zeigt deshalb ein
+ * Fragezeichen. Bei den sieben Spielen mit vorgesehener
+ * GeoWrite-Hilfe bleibt die Box wie bisher. Alle anderen
+ * 33 Spiele zeigen sie nicht mehr: Statt der Box wird
+ * direkt ein neues Raetsel erzeugt (derselbe Weg wie der
+ * Neu-Knopf), Oeffnen/Speichern bleibt im Spiel-Menue.
+ * Beim Beenden verlangt die Oberflaeche die Box nicht
+ * (sie prueft AS_QUITTING vorher); hier zusaetzlich
+ * abgesichert, damit kein Raetsel mehr erzeugt wird,
+ * wenn das Programm schon geht. */
+@method PuzzleDocumentControlClass,
+    MSG_GEN_DOCUMENT_CONTROL_DISPLAY_DIALOG
+{
+    ApplicationStates state;
+    if (PUZZLE_NEEDS_HELP) {
+        @callsuper();
+        return;
+    }
+    if (currentDoc || newRequested || autoNewTried ||
+        docEverAttached) return;
+    state = @call PuzzleApp::MSG_GEN_APPLICATION_GET_STATE();
+    if (state & (AS_QUITTING | AS_QUIT_DETACHING | AS_DETACHING))
+        return;
+    autoNewTried = TRUE;
+    @send process::MSG_PZ_NEW();
+}
+/* Neues Dokument aus dem Spiel-Menue, waehrend schon
  * eines offen ist: nicht direkt erzeugen, sondern denselben
  * Weg wie der Neu-Knopf nehmen, damit das alte Dokument
  * erst ordentlich (mit Speicherfrage) geschlossen wird. */
@@ -1021,8 +1703,7 @@ static void _pascal CancelNewRequest(void)
     if (currentDoc) {
         @send process::MSG_PZ_NEW();
         return (optr)0;
-    }
-    created = @callsuper();
+    } created = @callsuper();
     if (!created) CancelNewRequest();
     return created;
 }
@@ -1090,14 +1771,20 @@ static void _pascal RequestDocument(Boolean opening)
         DispatchDocumentRequest();
         return;
     }
-    /* Native Close owns save/discard/cancel, including delayed Save As. */
-    result = @call newClosingDoc::MSG_GEN_DOCUMENT_CLOSE(0);
+    /* Native Close owns save/discard/cancel, including delayed Save As. */ result = @call newClosingDoc::MSG_GEN_DOCUMENT_CLOSE(0);
     if (result == DQS_CANCEL || result == DQS_SAVE_ERROR) CancelNewRequest();
     else if (result == DQS_DELAYED && newRequested && newClosingDoc)
         WatchDelayedClose();
 }
 @method PuzzleProcessClass, MSG_PZ_NEW
 {
+#ifdef PUZZLE_DIAGNOSE
+    /* Marke 1: "Neu" ist gedrueckt, jetzt wird das alte
+     * Dokument geschlossen und ein neues angelegt. Beim
+     * "New" im Startdialog beginnt es erst mit Marke 2,
+     * weil der Dialog das Dokument direkt anlegt. */
+    DiagMark(1, "Diag 1: Neu gedrueckt");
+#endif
     RequestDocument(FALSE);
 }
 @method PuzzleProcessClass, MSG_PZ_OPEN
@@ -1228,44 +1915,120 @@ void frontend_request_quit(frontend *unused)
     if (error) Notice(error); else MarkChanged();
     Repaint(TRUE);
 }
-/* Infobox fuellen: Spielname, Herkunft (Simon Tatham,
- * PC/GEOS-Fassung 0.3 von Daniel Nesbitt, diese Fassung
- * 0.4) und Lizenz stehen fest im Text, nur der Spielname
- * kommt je Programm aus gamecfg.h. */
+/* Infobox fuellen: Spielname und der vollstaendige Text
+ * mit Herkunft (Simon Tatham, PC/GEOS-Fassung 0.3 von
+ * Daniel Nesbitt, diese Fassung 0.14) und Lizenz kommen je
+ * Programm und Sprache aus gamecfg.h/gametext.goh. */
 @method PuzzleProcessClass, MSG_PZ_ABOUT
 {
-    @call AboutText::MSG_VIS_TEXT_REPLACE_ALL_PTR(
-        PUZZLE_TITLE "\nSimon Tatham's Portable Puzzle Collection\n"
-        "Native PC/GEOS edition, 0.4\nUpstream 20260923.616da16\n"
-        "Original puzzles by Simon Tatham and contributors.\n"
-        "PC/GEOS edition 0.3 by Daniel Nesbitt; 0.4 adds full\n"
-        "screen (F11) and protection against oversized puzzles.\n"
-        "MIT licence. Use Type to choose a preset or customise\n"
-        "the puzzle, View for full screen.", 0);
+    /* Infobox (0.10): Spielname in die Titelzeile, der
+     * vollstaendige Infotext (PUZZLE_ABOUT_TEXT aus
+     * gamecfg.h, je Sprache vom Bauskript erzeugt) in das
+     * Textobjekt mit Rollbalken, dann den Dialog oeffnen.
+     * Dialogtitel und Menuepunkt "Info ueber <Spiel>" stehen
+     * fest in den Monikern aus gametext.goh. */
+#ifdef PUZZLE_DIAGNOSE
+    /* Diagnose-Fassung muss von der normalen Fassung klar zu
+     * unterscheiden sein: Titel und Version sagen es. */
+    @call AboutTitle::MSG_GEN_REPLACE_VIS_MONIKER_TEXT("Fifteen Diagnose", VUM_NOW);
+    @call AboutVersion::MSG_GEN_REPLACE_VIS_MONIKER_TEXT("Version 0.14 Diagnose", VUM_NOW);
+#else
+    @call AboutTitle::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(PUZZLE_TITLE, VUM_NOW);
+#endif
+    @call AboutText::MSG_VIS_TEXT_REPLACE_ALL_PTR(PUZZLE_ABOUT_TEXT, 0);
+    @call AboutText::MSG_VIS_TEXT_SELECT_START();
     @send AboutDialog::MSG_GEN_INTERACTION_INITIATE();
 }
-/* Hilfe fuellen und oeffnen; dieselbe Nachricht kommt
- * vom Menue, von F1 und vom Hilfesystem des GEOS
- * (BRING_UP_HELP an Anwendung, Hauptfenster und Dialogen),
- * damit F1 ueberall dasselbe Fenster zeigt. */
+/* Kurzanleitung oeffnen (0.11): Text einsetzen, Haekchen
+ * auf den gespeicherten Stand bringen, Dialog zeigen.
+ * Aufruf aus dem Spiel-Menue und beim Start. */
+static Boolean quickStartShow = TRUE;
+static void _pascal SyncQuickToggles(void)
+{
+    @send QuickToggleGroup::MSG_GEN_BOOLEAN_GROUP_SET_BOOLEAN_STATE(1, quickStartShow);
+    @send QuickShowGroup::MSG_GEN_BOOLEAN_GROUP_SET_BOOLEAN_STATE(1, quickStartShow);
+}
+@method PuzzleProcessClass, MSG_PZ_QUICK
+{
+    @call QuickText::MSG_VIS_TEXT_REPLACE_ALL_PTR(PUZZLE_QUICK, 0);
+    @call QuickText::MSG_VIS_TEXT_SELECT_START();
+    SyncQuickToggles();
+    @send QuickDialog::MSG_GEN_INTERACTION_INITIATE();
+}
+/* Haekchen umgeschaltet (im Dialog oder in Optionen):
+ * neuen Stand aus der ausloesenden Gruppe lesen, in der
+ * INI des Spiels speichern und beide Haekchen gleich
+ * ziehen, damit Menue und Dialog nie widersprechen. */
+@method PuzzleProcessClass, MSG_PZ_QUICK_TOGGLE
+{
+    Boolean inDialog, inMenu;
+    inDialog = @call QuickShowGroup::MSG_GEN_BOOLEAN_GROUP_IS_BOOLEAN_SELECTED(1);
+    inMenu = @call QuickToggleGroup::MSG_GEN_BOOLEAN_GROUP_IS_BOOLEAN_SELECTED(1);
+    /* Die Gruppe, die vom gespeicherten Stand abweicht, war
+     * die ausloesende; ihr Wert gilt. */
+    if (inDialog != quickStartShow) quickStartShow = inDialog;
+    else if (inMenu != quickStartShow) quickStartShow = inMenu;
+    InitFileWriteBoolean(PUZZLE_CATEGORY, "showTips", quickStartShow);
+    InitFileCommit();
+    SyncQuickToggles();
+}
+/* Startbildschirm (0.11): Beim Programmstart die
+ * Kurzanleitung zeigen, wenn sie nicht abgeschaltet ist.
+ * Der INI-Schluessel steht in der Kategorie des Spiels;
+ * fehlt er (erster Start), gilt Anzeigen. Das Oeffnen
+ * laeuft verzoegert ueber einen Timer, damit das
+ * Hauptfenster und ein etwaiger Neu/Oeffnen-Dialog zuerst
+ * stehen und der modale Dialog nicht in den Startablauf
+ * faellt. */
+static TimerHandle quickTimerH;
+static word quickTimerID;
+@method PuzzleProcessClass, MSG_GEN_PROCESS_OPEN_APPLICATION
+{
+    Boolean show;
+    @callsuper();
+    if (InitFileReadBoolean(PUZZLE_CATEGORY, "showTips", &show))
+        show = TRUE;
+    quickStartShow = show;
+    SyncQuickToggles();
+    if (!PUZZLE_NEEDS_HELP)
+        @send HelpTrigger::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+    if (show)
+        quickTimerH = TimerStart(TIMER_EVENT_ONE_SHOT,
+            ConstructOptr(GeodeGetProcessHandle(), 0), 90,
+            MSG_PZ_QUICK_STARTUP, 0, &quickTimerID);
+}
+@method PuzzleProcessClass, MSG_PZ_QUICK_STARTUP
+{
+    quickTimerH = 0;
+    if (quickStartShow)
+        @send process::MSG_PZ_QUICK();
+}
+/* Hilfe (0.11): Nur Spiele mit groesseren Erklaerungen
+ * (PUZZLE_NEEDS_HELP) haben einen Hilfe-Punkt; er oeffnet
+ * Johannes' in GeoWrite gebaute Hilfedatei ueber das
+ * System (ATTR_GEN_HELP_FILE). Fehlt die Datei noch, meldet
+ * das System das; zusaetzlich steht hier der ehrliche
+ * Hinweis statt einer nachgebauten Hilfe. Bei allen
+ * anderen Spielen ersetzt die Kurzanleitung die Hilfe,
+ * F1 oeffnet sie. */
 @method PuzzleProcessClass, MSG_PZ_HELP
 {
-    @call HelpText::MSG_VIS_TEXT_REPLACE_ALL_PTR(PUZZLE_HELP, 0);
-    @call HelpText::MSG_VIS_TEXT_SELECT_START();
-    @send HelpDialog::MSG_GEN_INTERACTION_INITIATE();
+    if (PUZZLE_NEEDS_HELP) {
+        @send PuzzlePrimary::MSG_META_BRING_UP_HELP();
+    } else {
+        @send process::MSG_PZ_QUICK();
+    }
 }
 @method PuzzleApplicationClass, MSG_GEN_APPLICATION_BRING_UP_HELP,
     MSG_META_BRING_UP_HELP
 {
-    @send process::MSG_PZ_HELP();
-}
-@method PuzzlePrimaryClass, MSG_META_BRING_UP_HELP
-{
-    @send process::MSG_PZ_HELP();
+    if (!PUZZLE_NEEDS_HELP) @send process::MSG_PZ_QUICK();
+    else @callsuper();
 }
 @method PuzzleDialogClass, MSG_META_BRING_UP_HELP
 {
-    @send process::MSG_PZ_HELP();
+    if (!PUZZLE_NEEDS_HELP) @send process::MSG_PZ_QUICK();
+    else @callsuper();
 }
 
 /* Vorgabenbaum der Engine flach ausbreiten: Untermenues
@@ -1284,11 +2047,13 @@ static void _pascal AddPresets(struct preset_menu *menu)
         }
     }
 }
-/* Vorgaben-Dialog oeffnen: Liste frisch von der Engine
- * holen, flach ausbreiten, die aktuell gueltige Vorgabe
- * vorauswaehlen und die Liste als geaendert markieren,
- * damit auch die Vorauswahl per Anwenden gilt. */
-@method PuzzleProcessClass, MSG_PZ_TYPE
+/* Vorgaben-Liste im Typ-Menue fuellen (0.10): Alle Vorgaben
+ * des Spiels (Untermenues wie Loopys "Mehr" flach dahinter)
+ * in die Auswahl-Liste des Untermenues schreiben und die
+ * aktuelle Vorgabe markieren. Laeuft nach jedem neuen oder
+ * geoeffneten Spiel (MSG_PZ_DEFERRED_FIT), damit das Menue
+ * beim Oeffnen schon steht und kein Dialog mehr noetig ist. */
+static void _pascal RefreshPresets(void)
 {
     int i, selected, current;
     if (!fe.me || !engineReady || !currentFile) return;
@@ -1300,8 +2065,11 @@ static void _pascal AddPresets(struct preset_menu *menu)
         if (presetIDs[i] == current) selected = i;
     @call TypeList::MSG_GEN_ITEM_GROUP_SET_SINGLE_SELECTION(selected, FALSE);
     @call TypeList::MSG_GEN_ITEM_GROUP_SET_MODIFIED_STATE(TRUE);
-    @send TypeDialog::MSG_GEN_INTERACTION_INITIATE();
 }
+/* Vorgaben-Liste: GEOS fragt jeden sichtbaren Eintrag
+ * per MSG_PZ_TYPE_QUERY ab, statt alle Texte zu
+ * speichern; Anwenden meldet die Auswahl per
+ * MSG_PZ_TYPE_APPLY. */
 @method PuzzleProcessClass, MSG_PZ_TYPE_QUERY
 {
     if (item < presetCount)
@@ -1322,7 +2090,6 @@ static void _pascal AddPresets(struct preset_menu *menu)
         if (pendingID) { sfree(pendingID); pendingID = (char *)0; }
         if (pendingParams) GAMECALL_free_params(&thegame, pendingParams);
         pendingParams = GAMECALL_dup_params(&thegame, p);
-        @send TypeDialog::MSG_GEN_GUP_INTERACTION_COMMAND(IC_DISMISS);
         @send process::MSG_PZ_NEW();
     }
 }
@@ -1338,55 +2105,285 @@ static int _pascal ChoiceCount(const char *s)
     while (*s) if (*s++ == sep) n++;
     return n;
 }
-/* Gezeigten Eintrag in die Konfiguration zurueckschreiben:
- * Textfeld als neue Zeichenkette (alte freigeben),
- * Auswahl als Nummer, Ja/Nein als Wahrheitswert. Ohne
- * Auswahl gilt der erste Eintrag. */
-static void _pascal SaveConfigField(void)
+/* Zeilen des Einstellungs-Dialogs (0.11): Die acht Zeilen
+ * sind feste Objekte; diese Helfer sprechen sie ueber ihre
+ * Nummer an, damit OpenConfig/SaveConfig alle Eintraege
+ * gleichzeitig zeigen und lesen koennen. */
+static void _pascal ConfigRowUsable(int row, Boolean usable)
 {
-    int selected;
-    config_item *c;
-    if (!config || configIndex < 0) return;
-    c = config + configIndex;
-    if (c->type == C_STRING) {
-        @call ConfigValue::MSG_VIS_TEXT_GET_ALL_PTR(editBuffer);
-        sfree(c->u.string.sval); c->u.string.sval = dupstr(editBuffer);
-    } else {
-        selected = @call ConfigChoices::MSG_GEN_ITEM_GROUP_GET_SELECTION();
-        if (selected < 0) selected = 0;
-        if (c->type == C_BOOLEAN) c->u.boolean.bval = selected != 0;
-        else c->u.choices.selected = selected;
+    switch (row) {
+    case 0: @send ConfigRow0::MSG_GEN_SET_USABLE(VUM_NOW); if (!usable) @send ConfigRow0::MSG_GEN_SET_NOT_USABLE(VUM_NOW); break;
+    case 1: @send ConfigRow1::MSG_GEN_SET_USABLE(VUM_NOW); if (!usable) @send ConfigRow1::MSG_GEN_SET_NOT_USABLE(VUM_NOW); break;
+    case 2: @send ConfigRow2::MSG_GEN_SET_USABLE(VUM_NOW); if (!usable) @send ConfigRow2::MSG_GEN_SET_NOT_USABLE(VUM_NOW); break;
+    case 3: @send ConfigRow3::MSG_GEN_SET_USABLE(VUM_NOW); if (!usable) @send ConfigRow3::MSG_GEN_SET_NOT_USABLE(VUM_NOW); break;
+    case 4: @send ConfigRow4::MSG_GEN_SET_USABLE(VUM_NOW); if (!usable) @send ConfigRow4::MSG_GEN_SET_NOT_USABLE(VUM_NOW); break;
+    case 5: @send ConfigRow5::MSG_GEN_SET_USABLE(VUM_NOW); if (!usable) @send ConfigRow5::MSG_GEN_SET_NOT_USABLE(VUM_NOW); break;
+    case 6: @send ConfigRow6::MSG_GEN_SET_USABLE(VUM_NOW); if (!usable) @send ConfigRow6::MSG_GEN_SET_NOT_USABLE(VUM_NOW); break;
+    case 7: @send ConfigRow7::MSG_GEN_SET_USABLE(VUM_NOW); if (!usable) @send ConfigRow7::MSG_GEN_SET_NOT_USABLE(VUM_NOW); break;
     }
 }
-/* Einen Eintrag zeigen: Textfeld oder Auswahl-Liste
- * sichtbar schalten, das andere verstecken, Wert
- * einsetzen beziehungsweise Auswahl vorbelegen. */
-static void _pascal ShowConfigField(int index)
+static void _pascal ConfigRowLabel(int row, char *text)
 {
+    switch (row) {
+    case 0: @call ConfigLabel0::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(text, VUM_NOW); break;
+    case 1: @call ConfigLabel1::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(text, VUM_NOW); break;
+    case 2: @call ConfigLabel2::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(text, VUM_NOW); break;
+    case 3: @call ConfigLabel3::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(text, VUM_NOW); break;
+    case 4: @call ConfigLabel4::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(text, VUM_NOW); break;
+    case 5: @call ConfigLabel5::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(text, VUM_NOW); break;
+    case 6: @call ConfigLabel6::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(text, VUM_NOW); break;
+    case 7: @call ConfigLabel7::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(text, VUM_NOW); break;
+    }
+}
+static void _pascal ConfigRowShow(int row, int type, char *value, int selected, int count)
+{
+    switch (row) {
+    case 0:
+        if (type == C_STRING) {
+            @send ConfigBoolGroup0::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices0::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigValue0::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigValue0::MSG_VIS_TEXT_REPLACE_ALL_PTR(value, 0);
+        } else if (type == C_BOOLEAN) {
+            @send ConfigValue0::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices0::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup0::MSG_GEN_SET_USABLE(VUM_NOW);
+            @send ConfigBoolGroup0::MSG_GEN_BOOLEAN_GROUP_SET_BOOLEAN_STATE(1, selected);
+        } else {
+            @send ConfigValue0::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup0::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices0::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigChoices0::MSG_GEN_DYNAMIC_LIST_INITIALIZE(count);
+            @call ConfigChoices0::MSG_GEN_ITEM_GROUP_SET_SINGLE_SELECTION(selected, FALSE);
+        }
+        break;
+    case 1:
+        if (type == C_STRING) {
+            @send ConfigBoolGroup1::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices1::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigValue1::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigValue1::MSG_VIS_TEXT_REPLACE_ALL_PTR(value, 0);
+        } else if (type == C_BOOLEAN) {
+            @send ConfigValue1::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices1::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup1::MSG_GEN_SET_USABLE(VUM_NOW);
+            @send ConfigBoolGroup1::MSG_GEN_BOOLEAN_GROUP_SET_BOOLEAN_STATE(1, selected);
+        } else {
+            @send ConfigValue1::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup1::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices1::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigChoices1::MSG_GEN_DYNAMIC_LIST_INITIALIZE(count);
+            @call ConfigChoices1::MSG_GEN_ITEM_GROUP_SET_SINGLE_SELECTION(selected, FALSE);
+        }
+        break;
+    case 2:
+        if (type == C_STRING) {
+            @send ConfigBoolGroup2::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices2::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigValue2::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigValue2::MSG_VIS_TEXT_REPLACE_ALL_PTR(value, 0);
+        } else if (type == C_BOOLEAN) {
+            @send ConfigValue2::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices2::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup2::MSG_GEN_SET_USABLE(VUM_NOW);
+            @send ConfigBoolGroup2::MSG_GEN_BOOLEAN_GROUP_SET_BOOLEAN_STATE(1, selected);
+        } else {
+            @send ConfigValue2::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup2::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices2::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigChoices2::MSG_GEN_DYNAMIC_LIST_INITIALIZE(count);
+            @call ConfigChoices2::MSG_GEN_ITEM_GROUP_SET_SINGLE_SELECTION(selected, FALSE);
+        }
+        break;
+    case 3:
+        if (type == C_STRING) {
+            @send ConfigBoolGroup3::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices3::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigValue3::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigValue3::MSG_VIS_TEXT_REPLACE_ALL_PTR(value, 0);
+        } else if (type == C_BOOLEAN) {
+            @send ConfigValue3::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices3::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup3::MSG_GEN_SET_USABLE(VUM_NOW);
+            @send ConfigBoolGroup3::MSG_GEN_BOOLEAN_GROUP_SET_BOOLEAN_STATE(1, selected);
+        } else {
+            @send ConfigValue3::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup3::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices3::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigChoices3::MSG_GEN_DYNAMIC_LIST_INITIALIZE(count);
+            @call ConfigChoices3::MSG_GEN_ITEM_GROUP_SET_SINGLE_SELECTION(selected, FALSE);
+        }
+        break;
+    case 4:
+        if (type == C_STRING) {
+            @send ConfigBoolGroup4::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices4::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigValue4::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigValue4::MSG_VIS_TEXT_REPLACE_ALL_PTR(value, 0);
+        } else if (type == C_BOOLEAN) {
+            @send ConfigValue4::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices4::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup4::MSG_GEN_SET_USABLE(VUM_NOW);
+            @send ConfigBoolGroup4::MSG_GEN_BOOLEAN_GROUP_SET_BOOLEAN_STATE(1, selected);
+        } else {
+            @send ConfigValue4::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup4::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices4::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigChoices4::MSG_GEN_DYNAMIC_LIST_INITIALIZE(count);
+            @call ConfigChoices4::MSG_GEN_ITEM_GROUP_SET_SINGLE_SELECTION(selected, FALSE);
+        }
+        break;
+    case 5:
+        if (type == C_STRING) {
+            @send ConfigBoolGroup5::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices5::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigValue5::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigValue5::MSG_VIS_TEXT_REPLACE_ALL_PTR(value, 0);
+        } else if (type == C_BOOLEAN) {
+            @send ConfigValue5::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices5::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup5::MSG_GEN_SET_USABLE(VUM_NOW);
+            @send ConfigBoolGroup5::MSG_GEN_BOOLEAN_GROUP_SET_BOOLEAN_STATE(1, selected);
+        } else {
+            @send ConfigValue5::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup5::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices5::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigChoices5::MSG_GEN_DYNAMIC_LIST_INITIALIZE(count);
+            @call ConfigChoices5::MSG_GEN_ITEM_GROUP_SET_SINGLE_SELECTION(selected, FALSE);
+        }
+        break;
+    case 6:
+        if (type == C_STRING) {
+            @send ConfigBoolGroup6::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices6::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigValue6::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigValue6::MSG_VIS_TEXT_REPLACE_ALL_PTR(value, 0);
+        } else if (type == C_BOOLEAN) {
+            @send ConfigValue6::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices6::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup6::MSG_GEN_SET_USABLE(VUM_NOW);
+            @send ConfigBoolGroup6::MSG_GEN_BOOLEAN_GROUP_SET_BOOLEAN_STATE(1, selected);
+        } else {
+            @send ConfigValue6::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup6::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices6::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigChoices6::MSG_GEN_DYNAMIC_LIST_INITIALIZE(count);
+            @call ConfigChoices6::MSG_GEN_ITEM_GROUP_SET_SINGLE_SELECTION(selected, FALSE);
+        }
+        break;
+    case 7:
+        if (type == C_STRING) {
+            @send ConfigBoolGroup7::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices7::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigValue7::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigValue7::MSG_VIS_TEXT_REPLACE_ALL_PTR(value, 0);
+        } else if (type == C_BOOLEAN) {
+            @send ConfigValue7::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices7::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup7::MSG_GEN_SET_USABLE(VUM_NOW);
+            @send ConfigBoolGroup7::MSG_GEN_BOOLEAN_GROUP_SET_BOOLEAN_STATE(1, selected);
+        } else {
+            @send ConfigValue7::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigBoolGroup7::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
+            @send ConfigChoices7::MSG_GEN_SET_USABLE(VUM_NOW);
+            @call ConfigChoices7::MSG_GEN_DYNAMIC_LIST_INITIALIZE(count);
+            @call ConfigChoices7::MSG_GEN_ITEM_GROUP_SET_SINGLE_SELECTION(selected, FALSE);
+        }
+        break;
+    }
+}
+static int _pascal ConfigRowChoice(int row)
+{
+    switch (row) {
+    case 0: return @call ConfigChoices0::MSG_GEN_ITEM_GROUP_GET_SELECTION();
+    case 1: return @call ConfigChoices1::MSG_GEN_ITEM_GROUP_GET_SELECTION();
+    case 2: return @call ConfigChoices2::MSG_GEN_ITEM_GROUP_GET_SELECTION();
+    case 3: return @call ConfigChoices3::MSG_GEN_ITEM_GROUP_GET_SELECTION();
+    case 4: return @call ConfigChoices4::MSG_GEN_ITEM_GROUP_GET_SELECTION();
+    case 5: return @call ConfigChoices5::MSG_GEN_ITEM_GROUP_GET_SELECTION();
+    case 6: return @call ConfigChoices6::MSG_GEN_ITEM_GROUP_GET_SELECTION();
+    case 7: return @call ConfigChoices7::MSG_GEN_ITEM_GROUP_GET_SELECTION();
+    }
+    return 0;
+}
+static Boolean _pascal ConfigRowBoolean(int row)
+{
+    switch (row) {
+    case 0: return @call ConfigBoolGroup0::MSG_GEN_BOOLEAN_GROUP_IS_BOOLEAN_SELECTED(1);
+    case 1: return @call ConfigBoolGroup1::MSG_GEN_BOOLEAN_GROUP_IS_BOOLEAN_SELECTED(1);
+    case 2: return @call ConfigBoolGroup2::MSG_GEN_BOOLEAN_GROUP_IS_BOOLEAN_SELECTED(1);
+    case 3: return @call ConfigBoolGroup3::MSG_GEN_BOOLEAN_GROUP_IS_BOOLEAN_SELECTED(1);
+    case 4: return @call ConfigBoolGroup4::MSG_GEN_BOOLEAN_GROUP_IS_BOOLEAN_SELECTED(1);
+    case 5: return @call ConfigBoolGroup5::MSG_GEN_BOOLEAN_GROUP_IS_BOOLEAN_SELECTED(1);
+    case 6: return @call ConfigBoolGroup6::MSG_GEN_BOOLEAN_GROUP_IS_BOOLEAN_SELECTED(1);
+    case 7: return @call ConfigBoolGroup7::MSG_GEN_BOOLEAN_GROUP_IS_BOOLEAN_SELECTED(1);
+    }
+    return FALSE;
+}
+static void _pascal ConfigRowText(int row, char *buffer)
+{
+    switch (row) {
+    case 0: @call ConfigValue0::MSG_VIS_TEXT_GET_ALL_PTR(buffer); break;
+    case 1: @call ConfigValue1::MSG_VIS_TEXT_GET_ALL_PTR(buffer); break;
+    case 2: @call ConfigValue2::MSG_VIS_TEXT_GET_ALL_PTR(buffer); break;
+    case 3: @call ConfigValue3::MSG_VIS_TEXT_GET_ALL_PTR(buffer); break;
+    case 4: @call ConfigValue4::MSG_VIS_TEXT_GET_ALL_PTR(buffer); break;
+    case 5: @call ConfigValue5::MSG_VIS_TEXT_GET_ALL_PTR(buffer); break;
+    case 6: @call ConfigValue6::MSG_VIS_TEXT_GET_ALL_PTR(buffer); break;
+    case 7: @call ConfigValue7::MSG_VIS_TEXT_GET_ALL_PTR(buffer); break;
+    }
+}
+static int _pascal ConfigRowOfList(optr list)
+{
+    /* Auswahl-Liste einer Zeile erkennen: Die Abfrage
+     * (MSG_PZ_CHOICE_QUERY) bekommt die Liste als optr;
+     * verglichen wird die Chunk-Nummer. */
+    word chunk;
+    chunk = OptrToChunk(list);
+    if (chunk == OptrToChunk(@ConfigChoices0)) return 0;
+    if (chunk == OptrToChunk(@ConfigChoices1)) return 1;
+    if (chunk == OptrToChunk(@ConfigChoices2)) return 2;
+    if (chunk == OptrToChunk(@ConfigChoices3)) return 3;
+    if (chunk == OptrToChunk(@ConfigChoices4)) return 4;
+    if (chunk == OptrToChunk(@ConfigChoices5)) return 5;
+    if (chunk == OptrToChunk(@ConfigChoices6)) return 6;
+    if (chunk == OptrToChunk(@ConfigChoices7)) return 7;
+    return -1;
+}
+
+/* Alle Zeilen aus dem Dialog in die Konfiguration
+ * zuruecklesen (0.11): Textfelder, Haekchen und
+ * Auswahl-Listen stehen gleichzeitig im Dialog. */
+static void _pascal SaveConfigField(void)
+{
+    int i, selected;
     config_item *c;
-    configIndex = index; c = config + index;
-    if (c->type == C_STRING) {
-        @call ConfigChoices::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
-        @call ConfigValue::MSG_GEN_SET_USABLE(VUM_NOW);
-        @call ConfigValue::MSG_VIS_TEXT_REPLACE_ALL_PTR(c->u.string.sval, 0);
-    } else {
-        @call ConfigValue::MSG_GEN_SET_NOT_USABLE(VUM_NOW);
-        @call ConfigChoices::MSG_GEN_SET_USABLE(VUM_NOW);
-        @call ConfigChoices::MSG_GEN_DYNAMIC_LIST_INITIALIZE(c->type == C_BOOLEAN ?
-            2 : ChoiceCount(c->u.choices.choicenames));
-        @call ConfigChoices::MSG_GEN_ITEM_GROUP_SET_SINGLE_SELECTION(
-            c->type == C_BOOLEAN ? c->u.boolean.bval : c->u.choices.selected, FALSE);
+    if (!config) return;
+    for (i = 0; i < configCount && i < 8; i++) {
+        c = config + i;
+        if (c->type == C_STRING) {
+            ConfigRowText(i, editBuffer);
+            sfree(c->u.string.sval); c->u.string.sval = dupstr(editBuffer);
+        } else if (c->type == C_BOOLEAN) {
+            c->u.boolean.bval = ConfigRowBoolean(i);
+        } else {
+            selected = ConfigRowChoice(i);
+            if (selected < 0) selected = 0;
+            c->u.choices.selected = selected;
+        }
     }
 }
 /* Dialog fuer Benutzerdefiniert (CFG_SETTINGS) oder
  * Einstellungen (CFG_PREFS) oeffnen: Konfiguration von der
- * Engine holen, Eintraege bis C_END zaehlen, ersten zeigen.
- * Eine alte Konfiguration wird vorher freigegeben; ohne
+ * Engine holen, Eintraege bis C_END zaehlen und alle
+ * Zeilen fuellen (hoechstens acht, 0.11). Eine alte
+ * Konfiguration wird vorher freigegeben; ohne
  * Eintraege gibt es nur eine Meldung statt eines leeren
  * Dialogs. Der Titel kommt von der Engine. */
 static void _pascal OpenConfig(int kind)
 {
     char *title;
+    int i;
     if (!fe.me || !engineReady || !currentFile) return;
     if (kind == CFG_SETTINGS && !thegame.can_configure) return;
     if (config) free_cfg(config);
@@ -1398,46 +2395,48 @@ static void _pascal OpenConfig(int kind)
     while (config[configCount].type != C_END) configCount++;
     if (!configCount) { free_cfg(config); config=(config_item *)0;
         Notice("This game has no additional preferences."); return; }
-    @call ConfigList::MSG_GEN_DYNAMIC_LIST_INITIALIZE(configCount);
-    @call ConfigList::MSG_GEN_ITEM_GROUP_SET_SINGLE_SELECTION(0, FALSE);
-    ShowConfigField(0);
+    if (configCount > 8) configCount = 8;
+    for (i = 0; i < 8; i++) {
+        if (i < configCount) {
+            config_item *c = config + i;
+            ConfigRowUsable(i, TRUE);
+            ConfigRowLabel(i, (char *)c->name);
+            if (c->type == C_STRING)
+                ConfigRowShow(i, c->type, c->u.string.sval, 0, 0);
+            else if (c->type == C_BOOLEAN)
+                ConfigRowShow(i, c->type, (char *)0, c->u.boolean.bval, 0);
+            else
+                ConfigRowShow(i, c->type, (char *)0, c->u.choices.selected,
+                    ChoiceCount(c->u.choices.choicenames));
+        } else {
+            ConfigRowUsable(i, FALSE);
+        }
+    }
     @send ConfigDialog::MSG_GEN_INTERACTION_INITIATE();
 }
 @method PuzzleProcessClass, MSG_PZ_CUSTOM { OpenConfig(CFG_SETTINGS); }
 @method PuzzleProcessClass, MSG_PZ_PREFS { OpenConfig(CFG_PREFS); }
-/* Listenfragen beantworten: Eintragsnamen beziehungsweise
- * Auswahltexte. Bei Auswahlwerten wird der gefragte Teil
- * aus der Trennzeichen-Kette herausgeschnitten (hoechstens
- * 255 Zeichen in den Puffer); Ja/Nein heisst hier fest
- * Yes/No. */
-@method PuzzleProcessClass, MSG_PZ_CFG_QUERY
-{
-    if (config && item < configCount)
-        @call list::MSG_GEN_DYNAMIC_LIST_REPLACE_ITEM_TEXT(item, (char *)config[item].name);
-}
-@method PuzzleProcessClass, MSG_PZ_CFG_SELECT
-{
-    if (!config || selection >= configCount) return;
-    SaveConfigField(); ShowConfigField(selection);
-}
+/* Auswahltexte beantworten: Der gefragte Teil wird aus
+ * der Trennzeichen-Kette der Engine herausgeschnitten
+ * (hoechstens 255 Zeichen in den Puffer). Ja/Nein ist
+ * seit 0.11 ein Haekchen-Knopf, keine Liste mehr. */
 @method PuzzleProcessClass, MSG_PZ_CHOICE_QUERY
 {
     char *p;
     char sep;
-    int i, n;
-    if (!config) return;
-    if (config[configIndex].type == C_BOOLEAN) {
-        @call list::MSG_GEN_DYNAMIC_LIST_REPLACE_ITEM_TEXT(item, item ? "Yes" : "No");
-    } else {
-        p = (char *)config[configIndex].u.choices.choicenames;
-        sep = *p++;
-        for (i=0; i<item && *p; p++) if (*p == sep) i++;
-        n=0; while (*p && *p != sep && n<255) editBuffer[n++]=*p++;
-        editBuffer[n]=0;
-        @call list::MSG_GEN_DYNAMIC_LIST_REPLACE_ITEM_TEXT(item, editBuffer);
-    }
+    int i, n, row;
+    row = ConfigRowOfList(list);
+    if (!config || row < 0 || row >= configCount) return;
+    if (item > 1000) return;
+    if (config[row].type != C_CHOICES) return;
+    p = (char *)config[row].u.choices.choicenames;
+    sep = *p++;
+    for (i=0; i<item && *p; p++) if (*p == sep) i++;
+    n=0; while (*p && *p != sep && n<255) editBuffer[n++]=*p++;
+    editBuffer[n]=0;
+    @call list::MSG_GEN_DYNAMIC_LIST_REPLACE_ITEM_TEXT(item, editBuffer);
 }
-/* Anwenden: erst den gezeigten Eintrag zurueckschreiben.
+/* Anwenden: erst alle Zeilen zurueckschreiben.
  * Benutzerdefiniert wird von der Engine in Parameter
  * verwandelt, geprueft und durch die Groessenwache
  * geschickt; dann als vorgemerkte Parameter in den
@@ -1468,7 +2467,7 @@ static void _pascal OpenConfig(int kind)
     } else {
         error = midend_set_config(fe.me, configKind, config);
         if (error) { Notice(error); return; }
-        SavePrefs(); FitPuzzle();
+        SavePrefs(); FitPuzzle(TRUE);
     }
     @send ConfigDialog::MSG_GEN_GUP_INTERACTION_COMMAND(IC_DISMISS);
     free_cfg(config); config=(config_item *)0;
@@ -1564,16 +2563,19 @@ static void _pascal OpenID(int kind)
 static void _pascal ReadGame(FileHandle file)
 {
     const char *error;
+    initializedFile = 0;
     StartEngine();
-    error = (const char *)0;
-    saveResult = PuzzleLoadGame(file, fe.me, &error);
+    error = (const char *)0; saveResult = PuzzleLoadGame(file, fe.me, &error);
     if (saveResult != PUZZLE_SAVE_OK) {
         Notice(error ? error : PuzzleSaveMessage(saveResult));
         @call Status::MSG_GEN_REPLACE_VIS_MONIKER_TEXT("Unable to open game. Choose File > New or Open.", VUM_NOW);
         return;
     }
     engineReady = TRUE;
-    FitPuzzle();
+    /* 0.6: Nicht synchron im Dokument-Attach zeichnen (der
+     * New/Open-Dialog kann noch modal offen sein); das
+     * Einpassen laeuft als eigene Nachricht danach. */
+    @send process::MSG_PZ_DEFERRED_FIT();
 }
 /* Neues Dokument anlegen: Engine starten, vorgemerkte
  * Parameter oder Spiel-ID anwenden, Spiel erzeugen und
@@ -1583,7 +2585,18 @@ static void _pascal ReadGame(FileHandle file)
 {
     const char *error;
     if (PuzzleHasFailed()) return TRUE;
+#ifdef PUZZLE_DIAGNOSE
+    /* Marke 2: Das neue Dokument ist angelegt, jetzt wird
+     * die Spiel-Engine erzeugt (StartEngine/midend_new). */
+    DiagMark(2, "Diag 2: Dokument erzeugt");
+#endif
     StartEngine();
+#ifdef PUZZLE_DIAGNOSE
+    /* Marke 3: Engine steht, jetzt werden Vorgaben
+     * uebernommen und das Raetsel generiert
+     * (midend_new_game). */
+    DiagMark(3, "Diag 3: Engine erzeugt");
+#endif
     if (pendingParams) {
         midend_set_params(fe.me, pendingParams);
         GAMECALL_free_params(&thegame, pendingParams);
@@ -1595,23 +2608,75 @@ static void _pascal ReadGame(FileHandle file)
         if (error) { CancelNewRequest(); Notice(error); return TRUE; }
     }
     midend_new_game(fe.me); engineReady = TRUE;
+#ifdef PUZZLE_DIAGNOSE
+    /* Marke 4: Raetsel ist generiert, jetzt wird es in die
+     * Dokumentdatei gespeichert und das Dokument an die
+     * Oberflaeche gehaengt (ATTACH). */
+    DiagMark(4, "Diag 4: Raetsel generiert");
+#endif
     saveResult = PuzzleSaveGame(file, fe.me);
     if (saveResult != PUZZLE_SAVE_OK) {
         CancelNewRequest(); Notice(PuzzleSaveMessage(saveResult));
+        initializedFile = 0;
+    } else {
+        /* Engine bleibt fuer ATTACH erhalten (siehe oben). */
+        initializedFile = file;
     }
     return saveResult != PUZZLE_SAVE_OK;
 }
 /* Dokument wird sichtbar: Merker setzen, einen
  * laufenden Neu-Wunsch als erledigt abhaken und den
- * Spielstand laden. */
+ * Spielstand laden; ein frisch erzeugtes Raetsel wird
+ * nicht noch einmal geladen (0.6, siehe innen). */
 @method PuzzleProcessClass, MSG_META_DOC_OUTPUT_ATTACH_UI_TO_DOCUMENT
 {
     if (PuzzleHasFailed()) return;
     currentDoc = document; currentFile = file;
+    /* 0.12: Ab jetzt kein automatisches Raetsel mehr statt
+     * der Neu/Oeffnen-Box (siehe autoNewTried oben). */
+    docEverAttached = TRUE;
     if (newTimerH) TimerStop(newTimerH, newTimerID);
     newTimerH = 0;
     newRequested = FALSE; newClosingDoc = (optr)0;
-    ReadGame(file);
+    deactivate_timer(&fe);
+    if (initializedFile == file && fe.me && engineReady) {
+        /* 0.6: Frisch erzeugtes Raetsel nicht noch einmal
+         * zerstoeren und aus der Datei laden; nur einpassen,
+         * und das erst nach dem Attach (Dialog kann noch
+         * modal sein). */
+        initializedFile = 0;
+        @send process::MSG_PZ_DEFERRED_FIT();
+    } else {
+        ReadGame(file);
+    }
+}
+@method PuzzleProcessClass, MSG_PZ_DEFERRED_FIT
+{
+#ifdef PUZZLE_DIAGNOSE
+    /* Marken 5 und 6 nur im laufenden "Neu"-Pfad (Marke 4
+     * war zuletzt dran), nicht beim Oeffnen eines
+     * gespeicherten Spiels: Marke 5 steht vor dem ersten
+     * Einpassen und Zeichnen, Marke 6 danach. */
+    if (diagStage == 4 && fe.me && engineReady && currentFile) {
+        DiagMark(5, "Diag 5: erstes Zeichnen");
+        /* Marken 5c bis 5f in der Zeichenroutine scharf
+         * schalten (siehe DiagDrawMark oben und draw.c).
+         * Nach dem Einpassen wieder abschalten, damit
+         * spaeteres Neuzeichnen (Fensterziehen, Klicks)
+         * keine Marken mehr setzt. */
+        PuzzleDrawDiagArm(&fe.draw, (void *)DiagDrawMark);
+        FitPuzzle(TRUE);
+        PuzzleDrawDiagDisarm(&fe.draw);
+        DiagMark(6, "Diag 6: fertig");
+        return;
+    }
+#endif
+    /* Nach "Neu"/Oeffnen: einmal einpassen und aufbauen,
+     * Vorgaben-Liste im Typ-Menue auf den Stand bringen. */
+    if (fe.me && engineReady && currentFile) {
+        FitPuzzle(TRUE);
+        RefreshPresets();
+    } else @send PuzzleView::MSG_GEN_VIEW_REDRAW_CONTENT();
 }
 /* Speichern, erster Schritt: Spielstand in die
  * VM-Datei schreiben (save.c), noch nicht physisch auf
@@ -1625,7 +2690,7 @@ static void _pascal ReadGame(FileHandle file)
     else saveResult = PUZZLE_SAVE_READ_ERROR;
 }
 /* Speichern, zweiter Schritt: VM-Datei physisch
- * schreiben (VMSave beziehungsweise VMUpdate). Ein Fehler
+ * schreiben (hier VMSave, darunter VMUpdate). Ein Fehler
  * aus dem ersten Schritt wird hier als Dateifehler
  * gemeldet; VM_UPDATE_NOTHING_DIRTY ist kein Fehler,
  * sondern "nichts zu tun". Rueckgabe TRUE heisst Fehler. */
@@ -1669,7 +2734,8 @@ static void _pascal ReadGame(FileHandle file)
 @method PuzzleProcessClass, MSG_META_DOC_OUTPUT_DETACH_UI_FROM_DOCUMENT
 {
     if (document != currentDoc) return;
-    currentFile = 0; currentDoc = 0; engineReady = FALSE; deactivate_timer(&fe);
+    currentFile = 0; currentDoc = 0; initializedFile = 0;
+    engineReady = FALSE; deactivate_timer(&fe);
     if (fe.me) midend_free(fe.me);
     fe.me = (midend *)0;
     if (fe.draw.colours) sfree(fe.draw.colours);
@@ -1678,9 +2744,18 @@ static void _pascal ReadGame(FileHandle file)
     config = (config_item *)0;
     presetCount = 0; pzPresets = (struct preset_menu *)0;
     controlsKnown = FALSE; dragButton = 0;
+    fitDone = FALSE;
     fe.draw.status[0] = 0; lastStatus[0] = 0;
+#ifdef PUZZLE_DIAGNOSE
+    /* Beim Schliessen des alten Dokuments im "Neu"-Pfad
+     * Marke 1 stehen lassen, sonst zeigt ein Screenshot
+     * nach einem Absturz in diesem Schritt nur den
+     * Leerstart-Text statt der Marke. */
+    if (!(diagActive && diagStage == 1))
+#endif
     @call Status::MSG_GEN_REPLACE_VIS_MONIKER_TEXT("Choose New to start a puzzle.", VUM_NOW);
-    @send PuzzleView::MSG_GEN_VIEW_REDRAW_CONTENT();
+    /* Neuzeichnen erst nach dem Detach, nicht darin. */
+    @send process::MSG_PZ_DEFERRED_FIT();
     if (newRequested && newClosingDoc == document)
         @send process::MSG_PZ_FINISH_NEW(document);
 }
@@ -1747,28 +2822,28 @@ void _pascal PuzzleFatalPrepare(void)
     fe.draw.colours=(float *)0;
     if (fe.draw.gs) {
         if (updateActive) GrEndUpdate(fe.draw.gs);
-        updateActive=FALSE; GrDestroyState(fe.draw.gs); fe.draw.gs=0;
+        updateActive=FALSE; GrDestroyState(fe.draw.gs);
     }
+    fe.draw.gs=0;
     @call PuzzleApp::MSG_GEN_APPLICATION_SET_STATE(AS_QUITTING | AS_QUIT_DETACHING, 0);
     @send process::MSG_META_DETACH(0, (optr)0);
 }
 
 /* Programm schliesst ordentlich: Timer aus, Neu-Wunsch
- * verwerfen und alles freigeben. Nach einem fatalen Fehler
- * wird nichts mehr freigegeben (siehe oben), nur die
- * Zeiger werden geleert. */
+ * verwerfen. Freigegeben wird seit der Haertung 0.5 hier
+ * nichts mehr (siehe innen), nur die Zeiger werden
+ * geleert; der Kern raeumt beim Prozessende ab. */
 @method PuzzleProcessClass, MSG_GEN_PROCESS_CLOSE_APPLICATION
 {
     deactivate_timer(&fe);
     if (newTimerH) TimerStop(newTimerH, newTimerID);
     newTimerH = 0; newRequested = newOpening = FALSE; newClosingDoc = (optr)0;
-    if (!PuzzleHasFailed()) {
-        if (fe.me) midend_free(fe.me);
-        if (fe.draw.colours) sfree(fe.draw.colours);
-        if (pendingID) sfree(pendingID);
-        if (pendingParams) GAMECALL_free_params(&thegame, pendingParams);
-        if (config) free_cfg(config);
-    }
+    /* Haertung 0.5: Beim Programmende wird nichts mehr
+     * freigegeben. Noch wartende Dokument-/Timer-Nachrichten
+     * koennten sonst auf freigegebene Bloecke zugreifen
+     * (KR-09-Muster, wie bei Notensatz 1.4 behoben); der Kern
+     * raeumt die Arenen beim Prozessende selbst ab. */
+    (void)0;
     fe.me=(midend *)0; fe.draw.colours=(float *)0; config=(config_item *)0;
     return 0;
 }

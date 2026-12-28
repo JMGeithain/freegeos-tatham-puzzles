@@ -2,9 +2,9 @@
  * Lesehilfe: Ersatz fuer C-Library-Teile, die die Engine
  * erwartet, die es unter GEOS so nicht gibt oder die hier nicht
  * benutzt werden duerfen. compat.h biegt die Namen per Makro um
- * (ceil, round, strtol, qsort ...), Engine-Code bleibt
- * unberuehrt. floor selbst bleibt Library-Funktion;
- * ceil und round werden unten daraus abgeleitet.
+ * (floor, strtol, qsort ...), Engine-Code bleibt unberuehrt.
+ * Grundsatz: selbst rechnen statt Library-Pfade, die auf
+ * Johannes' System einfrieren (siehe floor unten).
  */
 #include <geos.h>
 #include <string.h>
@@ -20,19 +20,43 @@ char *puzzles_getenv(const char *nameP)
     return (char *)0;
 }
 
-/* Aufrunden und kaufmaennisch runden aus floor abgeleitet,
- * damit nur eine Library-Funktion gebraucht wird: ceil ist
- * das gespiegelte Abrunden, round addiert eine halbe
- * Einheit vor dem Abrunden (bei negativen Zahlen
- * gespiegelt, also weg von der Null). */
+/* 0.10: floor/ceil/round/fabs ohne Mathe-Library-Aufruf.
+ * Begruendung: floor() ist wie sqrt/sin ein Aufruf in die
+ * GEOS-math-Library; genau dieser Pfad friert auf Johannes'
+ * System ein (Signpost/Fifteen-Befund). Erreichbar waren
+ * floor/ceil noch in Guess (Erstbild), Rect/Galaxies
+ * (Klick), Mines (round) und Grid/Penrose. Die Umwandlung
+ * double -> long schneidet in C gegen Null ab; fuer
+ * negative Werte mit Bruchteil liegt floor eine Stufe
+ * tiefer. Alle hier vorkommenden Werte sind klein
+ * (Fenster-/Kachelmasse), long reicht weit. */
+double puzzles_floor(double value)
+{
+    long ganz = (long)value;
+    if (value < 0 && (double)ganz != value)
+        ganz--;
+    return (double)ganz;
+}
+
+/* Betrag, ceil und round aus puzzles_floor abgeleitet, damit es
+ * nur eine Stelle mit der Abschneide-Logik gibt. round rundet
+ * die Haelfte vom Nullpunkt weg (2.5 wird 3, -2.5 wird -3).
+ * NaN/Unendlich werden nicht behandelt; vorkommen duerfen nur
+ * die kleinen Masse aus dem Kommentar oben. */
+double puzzles_fabs(double value)
+{
+    return value < 0 ? -value : value;
+}
+
 double puzzles_ceil(double value)
 {
-    return -floor(-value);
+    return -puzzles_floor(-value);
 }
 
 double puzzles_round(double value)
 {
-    return value < 0 ? -floor(-value + 0.5) : floor(value + 0.5);
+    return value < 0 ? -puzzles_floor(-value + 0.5)
+                     : puzzles_floor(value + 0.5);
 }
 
 /* Zahl aus Text, von Hand (Grund nicht dokumentiert, nur das
