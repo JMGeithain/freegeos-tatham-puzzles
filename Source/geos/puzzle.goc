@@ -147,16 +147,16 @@ static FileHandle initializedFile;
 static config_item *config;
 static int configKind, configIndex, configCount, idKind;
 static struct preset_menu *pzPresets;
-/* Vorgabenliste: hoechstens 160 Eintraege. Woher die Zahl
- * kommt, ist nicht dokumentiert; AddPresets hoert dort
- * einfach auf, statt zu ueberlaufen. */
-static int presetIDs[160], presetCount;
-static char *presetNames[160];
-/* 4096 Zeichen plus Schlussnull, passend zur
- * Hoechstlaenge der Textfelder in den Dialogen. Derselbe
- * Puffer traegt auch die Einstellungen (LoadPrefs/SavePrefs);
- * beides laeuft nie gleichzeitig. */
-static char editBuffer[4097];
+/* 0.14.5 (KR-16 beim vierten Spiel gleichzeitig,
+ * Johannes 31.12.2026): Preset-Arrays auf 64 begrenzt
+ * (groesste Vorgabe-Liste ist Loopy mit 45) und kein
+ * dauerhafter 4-KB-editBuffer mehr in der DGROUP. Der
+ * Puffer wird nur noch fuer die kurze Benutzung
+ * (Einstellungen, Spiel-ID, Preferences) angefordert
+ * und gleich wieder freigegeben; das spart je offenem
+ * Spiel ueber 4 KB Hauptspeicher. */
+static int presetIDs[64], presetCount;
+static char *presetNames[64];
 static word dragButton;
 static Boolean engineReady;
 static PuzzleSaveResult saveResult;
@@ -881,45 +881,45 @@ static void _pascal SavePrefs(void);
  * Hoehe: Titel, Version, 72 Pixel Logo, 185 Pixel Text und
  * OK bleiben auch auf 640 x 480 vollstaendig sichtbar; was
  * vom Text nicht passt, ist ueber den Rollbalken erreichbar. */
+/* 0.14.4: Info-Fenster wie Skat (Johannes, 30.12.2026:
+ * "Das Info-Fenster sollte aussehen wie in meinen anderen
+ * Apps z.B. im Skat, nicht mit diesen Scrollbalken am
+ * Rand!"). Darum kein Textfeld mit Rollbalken mehr,
+ * sondern zentrierte Textzeilen (GenGlyph) wie bei Skat:
+ * Spielname, Version, JME-Logo, darunter Sammlung,
+ * Herkunft, PC/GEOS-Fassung, MIT-Lizenz und die KI-Zeile.
+ * Die Zeilen erzeugt das Bauskript je Sprache als Moniker
+ * in gametext.goh. Fensterhoehe folgt dem Inhalt und
+ * bleibt bei 640 x 480 vollstaendig sichtbar. */
 @object PuzzleDialogClass AboutDialog = {
     GI_visMoniker = list { @PuzzleAboutTitleMoniker };
     GI_attrs = @default | GA_KBD_SEARCH_PATH;
     GII_visibility = GIV_DIALOG;
     GII_attrs = @default | GIA_MODAL | GIA_NOT_USER_INITIATABLE;
     GI_comp = @AboutTitle, @AboutVersion, @AboutLogoGlyph,
-        @AboutText, @AboutOK;
+        @AboutLine1, @AboutLine2, @AboutLine3, @AboutLine4,
+        @AboutLine5, @AboutOK;
     HINT_CENTER_CHILDREN_HORIZONTALLY;
 }
 @object GenGlyphClass AboutTitle = { GI_visMoniker = list { @PuzzleTextMoniker }; }
-@object GenGlyphClass AboutVersion = { GI_visMoniker = "Version 0.14"; }
+@object GenGlyphClass AboutVersion = { GI_visMoniker = "Version 0.14.5"; }
 @object GenGlyphClass AboutLogoGlyph = {
     GI_visMoniker = list { @PuzzleAboutLogo };
 }
-/* Der eigentliche Infotext (Herkunft, Lizenz, Kurzanleitung)
- * steht als PUZZLE_ABOUT_TEXT in gamecfg.h und wird beim
- * Oeffnen eingesetzt (MSG_PZ_ABOUT unten), wie der Hilfetext
- * im Hilfefenster. Nur lesen, mit echtem Rollbalken. */
-@object GenTextClass AboutText = {
-    GI_attrs = @default | GA_READ_ONLY;
-    GTXI_attrs = @default | GTA_INIT_SCROLLING;
-    ATTR_GEN_TEXT_DEFAULT_CHAR_ATTR =
-        ((VTDS_12 << VTDCA_SIZE_OFFSET) |
-         (VTDF_BERKELEY << VTDCA_FONT_OFFSET));
-    /* Kein EXPAND_WIDTH: Damit blieb der Dialogkopf beim
-     * ersten Oeffnen in Basebox schwarz (Geometrie lief
-     * dem Malen davon); feste Breite malt sofort. */
-    HINT_INITIAL_SIZE = {400, 100, 0};
-}
-/* OK schliesst den Dialog und ist zugleich der ESC-Weg:
- * Tastatur-Suchpfad plus ESC-Kuerzel wie bei GeoLemminge,
- * damit ESC auch dann ankommt, wenn der Tastaturfokus noch
- * im Spielfenster steht. Zusaetzlich schliesst das
- * PuzzleDialogClass-Kuerzel oben jeden unserer Dialoge. */
+@object GenGlyphClass AboutLine1 = { GI_visMoniker = list { @PuzzleAboutLine1Moniker }; }
+@object GenGlyphClass AboutLine2 = { GI_visMoniker = list { @PuzzleAboutLine2Moniker }; }
+@object GenGlyphClass AboutLine3 = { GI_visMoniker = list { @PuzzleAboutLine3Moniker }; }
+@object GenGlyphClass AboutLine4 = { GI_visMoniker = list { @PuzzleAboutLine4Moniker }; }
+@object GenGlyphClass AboutLine5 = { GI_visMoniker = list { @PuzzleAboutLine5Moniker }; }
+/* OK schliesst den Dialog; @VMO_CANCEL macht ihn zugleich
+ * zum ESC-Weg wie bei Skat. Kein zusaetzliches ESC-Kuerzel:
+ * Zwei Mechanismen schlossen sonst Info und Spiel
+ * zusammen. Das PuzzleDialogClass-Kuerzel unten faengt
+ * ESC im Dialog selbst ab. */
 @object GenTriggerClass AboutOK = {
-    GI_visMoniker = "OK";
+    GI_visMoniker = @VMO_CANCEL, "OK";
     GI_attrs = @default | GA_SIGNAL_INTERACTION_COMPLETE
                         | GA_KBD_SEARCH_PATH;
-    GI_kbdAccelerator = @specificUI ESCAPE;
     ATTR_GEN_TRIGGER_INTERACTION_COMMAND = {IC_OK};
     HINT_SEEK_REPLY_BAR;
     HINT_DEFAULT_DEFAULT_ACTION;
@@ -1117,7 +1117,6 @@ static void _pascal ToggleFullscreen(void)
 static void _pascal ClearDialogTexts(void)
 {
     @call QuickText::MSG_VIS_TEXT_REPLACE_ALL_PTR("", 0);
-    @call AboutText::MSG_VIS_TEXT_REPLACE_ALL_PTR("", 0);
 }
 
 /* OK- und ESC-Schliessen laufen ueber den Interaction-
@@ -1931,12 +1930,10 @@ void frontend_request_quit(frontend *unused)
     /* Diagnose-Fassung muss von der normalen Fassung klar zu
      * unterscheiden sein: Titel und Version sagen es. */
     @call AboutTitle::MSG_GEN_REPLACE_VIS_MONIKER_TEXT("Fifteen Diagnose", VUM_NOW);
-    @call AboutVersion::MSG_GEN_REPLACE_VIS_MONIKER_TEXT("Version 0.14 Diagnose", VUM_NOW);
+    @call AboutVersion::MSG_GEN_REPLACE_VIS_MONIKER_TEXT("Version 0.14.5 Diagnose", VUM_NOW);
 #else
     @call AboutTitle::MSG_GEN_REPLACE_VIS_MONIKER_TEXT(PUZZLE_TITLE, VUM_NOW);
 #endif
-    @call AboutText::MSG_VIS_TEXT_REPLACE_ALL_PTR(PUZZLE_ABOUT_TEXT, 0);
-    @call AboutText::MSG_VIS_TEXT_SELECT_START();
     @send AboutDialog::MSG_GEN_INTERACTION_INITIATE();
 }
 /* Kurzanleitung oeffnen (0.11): Text einsetzen, Haekchen
@@ -2039,7 +2036,7 @@ static word quickTimerID;
 static void _pascal AddPresets(struct preset_menu *menu)
 {
     int i;
-    for (i=0; i<menu->n_entries && presetCount<160; i++) {
+    for (i=0; i<menu->n_entries && presetCount<64; i++) {
         if (menu->entries[i].submenu) AddPresets(menu->entries[i].submenu);
         else {
             presetIDs[presetCount] = menu->entries[i].id;
@@ -2358,7 +2355,9 @@ static void _pascal SaveConfigField(void)
 {
     int i, selected;
     config_item *c;
+    char *editBuffer;
     if (!config) return;
+    editBuffer = smalloc(4097);
     for (i = 0; i < configCount && i < 8; i++) {
         c = config + i;
         if (c->type == C_STRING) {
@@ -2372,6 +2371,7 @@ static void _pascal SaveConfigField(void)
             c->u.choices.selected = selected;
         }
     }
+    sfree(editBuffer);
 }
 /* Dialog fuer Benutzerdefiniert (CFG_SETTINGS) oder
  * Einstellungen (CFG_PREFS) oeffnen: Konfiguration von der
@@ -2424,6 +2424,7 @@ static void _pascal OpenConfig(int kind)
 {
     char *p;
     char sep;
+    char editBuffer[256];
     int i, n, row;
     row = ConfigRowOfList(list);
     if (!config || row < 0 || row >= configCount) return;
@@ -2515,9 +2516,10 @@ static void _pascal OpenID(int kind)
     const char *error;
     midend *check;
     game_params *params;
-    char *encoded, *id;
+    char *encoded, *id, *editBuffer;
     word length;
     if (!fe.me || !engineReady) return;
+    editBuffer = smalloc(4097);
     @call IDValue::MSG_VIS_TEXT_GET_ALL_PTR(editBuffer);
     if (strchr(editBuffer, ':') || strchr(editBuffer, '#')) {
         id = dupstr(editBuffer);
@@ -2530,6 +2532,7 @@ static void _pascal OpenID(int kind)
         strcpy(id, encoded); strcat(id, idKind == CFG_SEED ? "#" : ":");
         strcat(id, editBuffer); sfree(encoded);
     }
+    sfree(editBuffer);
     /* Groessenwache auch fuer Spiel-IDs: Der Parameterteil vor
      * ':' beziehungsweise '#' beschreibt die Feldgroesse.
      * Eine ID mit riesigem Feld wird abgelehnt, bevor sie das
@@ -2761,25 +2764,20 @@ static void _pascal ReadGame(FileHandle file)
 }
 
 /* Preferences use each game's own INI category and upstream's stable format. */
-/* Einstellungen als Byte-Strom in editBuffer: Die Engine
- * schreibt und liest ueber Rueckrufe, hier wird nur
- * begrenzt kopiert. Mehr als 4096 Byte werden als Fehler
- * gemerkt statt abgeschnitten, damit keine halben
- * Einstellungen gespeichert werden. */
-typedef struct { word length, offset; Boolean failed; } PrefStream;
+typedef struct { word length, offset; Boolean failed; char *buffer; } PrefStream;
 static void PrefWrite(void *ctx, const void *data, int length)
 {
     PrefStream *s;
     s = ctx;
     if (length < 0 || (word)length > 4096 - s->length) { s->failed=TRUE; return; }
-    memcpy(editBuffer+s->length, data, length); s->length+=length;
+    memcpy(s->buffer+s->length, data, length); s->length+=length;
 }
 static bool PrefRead(void *ctx, void *data, int length)
 {
     PrefStream *s;
     s = ctx;
     if (length < 0 || (word)length > s->length-s->offset) return false;
-    memcpy(data, editBuffer+s->offset, length); s->offset+=length;
+    memcpy(data, s->buffer+s->offset, length); s->offset+=length;
     return true;
 }
 /* Einstellungen aus der INI-Datei des Spiels laden,
@@ -2790,15 +2788,20 @@ static void _pascal LoadPrefs(void)
 {
     PrefStream s;
     memset(&s, 0, sizeof(s));
-    if (!InitFileReadDataBuffer(PUZZLE_CATEGORY, "preferences", editBuffer, 4096, &s.length))
+    s.buffer = smalloc(4096);
+    if (!InitFileReadDataBuffer(PUZZLE_CATEGORY, "preferences", s.buffer, 4096, &s.length))
         midend_load_prefs(fe.me, PrefRead, &s);
+    sfree(s.buffer);
 }
 static void _pascal SavePrefs(void)
 {
     PrefStream s;
-    memset(&s, 0, sizeof(s)); midend_save_prefs(fe.me, PrefWrite, &s);
-    if (s.failed) { Notice("The preferences are too large to save."); return; }
-    InitFileWriteData(PUZZLE_CATEGORY, "preferences", editBuffer, s.length);
+    memset(&s, 0, sizeof(s));
+    s.buffer = smalloc(4096);
+    midend_save_prefs(fe.me, PrefWrite, &s);
+    if (s.failed) { sfree(s.buffer); Notice("The preferences are too large to save."); return; }
+    InitFileWriteData(PUZZLE_CATEGORY, "preferences", s.buffer, s.length);
+    sfree(s.buffer);
     InitFileCommit();
 }
 

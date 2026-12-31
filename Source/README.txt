@@ -1,5 +1,33 @@
 Simon Tatham's Portable Puzzle Collection for PC/GEOS
-Version 0.14
+Version 0.14.5
+
+New in 0.14.5: less memory per game (KR-16 with the
+fourth game open at once fixed); smaller stack and
+buffers, move history keeps 24 full states.
+
+New in 0.14.4: help context of the New/Open box
+(dbDCBig) and all other document-control dialog
+contexts added to the seven help files (HP-02 in
+Unequal fixed, reported by Johannes 2026-12-30).
+
+New in 0.14.3: genuine PC/GEOS help for Solo, Bridges,
+Black Box, Mines, Undead, Unequal and Loopy (F1,
+question-mark button, Game > Help). Install one
+language only: English/WORLD/PUZZLES to WORLD\PUZZLES
+and English/USERDATA/HELP to USERDATA\HELP; delete
+older help files with the same long names first.
+Info window like Skat, without a scrolling text field.
+
+New in 0.14.2: fixed KR-16 when saving a large solved
+Net board. The move history now keeps only the last 64
+game states fully in memory; older ones are reconstructed
+from the move list on undo/redo. Saved games stay valid.
+Test package, nothing uploaded.
+
+New in 0.14.1: the About box of all 40 games additionally
+says "Programmed with the help of AI (Muse, ChatGPT and
+Claude)". Credit for Simon Tatham/Daniel Nesbitt and the
+MIT licence unchanged; no functional change from 0.14.
 
 Original puzzles by Simon Tatham and contributors (MIT licence).
 PC/GEOS edition 0.3 by Daniel Nesbitt; version 0.4 added full screen

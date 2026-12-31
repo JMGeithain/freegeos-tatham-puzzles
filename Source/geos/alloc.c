@@ -27,11 +27,15 @@
 #include <string.h>
 #include "../upstream/puzzles.h"
 
-/* Arena-Mindestgroesse 8 KB, groesster Einzelblock knapp
- * 32 KB: Ein Segment fasst 32768 Byte, Arena- und
- * Blockkopf brauchen zusammen 16 Byte, darum 32752. Woher
- * die 8 KB stammen, ist nicht dokumentiert. */
-#define ARENA_BYTES 8192
+/* 0.14.2: 2048 statt 8192. Arenen bleiben gesperrt im
+ * Hauptspeicher; kleinere Arenen lassen weniger ungenutzten
+ * Rest am Ende jeder Arena liegen (KR-16 beim Speichern
+ * eines geloesten grossen Net-Feldes). */
+/* 0.14.5: 1024 statt 2048 - weniger Verschnitt in den
+ * gesperrten Arenen je offenem Spiel (KR-16 beim vierten
+ * Spiel gleichzeitig, Johannes 31.12.2026). Groessere
+ * Anforderungen bekommen wie bisher eine eigene Arena. */
+#define ARENA_BYTES 1024
 #define MAX_BLOCK_BYTES 32752
 
 /* Arena-Kopf am Anfang jedes GEOS-Blocks: naechste Arena,

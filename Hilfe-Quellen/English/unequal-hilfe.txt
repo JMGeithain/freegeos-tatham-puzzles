@@ -1,0 +1,149 @@
+Hilfe-Quelle Unequal (English), erzeugt aus Hilfe-Texte/English/unequal.txt. Ändern und mit hilfe_erzeugen.py neu erzeugen; die .000 nicht direkt ändern.
+
+--- Kontext: TOC ---
+
+Unequal - Help
+
+Choose a topic:
+
+- Goal: Goal and rules
+- Controls: Controls
+- Parameters: Parameters
+- Interface: PC/GEOS controls
+
+--- Kontext: Goal ---
+
+Goal and rules
+
+You have a square grid; each square may contain a digit from 1 to the size of the grid, and some squares have clue signs between them. Your aim is to fully populate the grid with numbers such that:
+
+Each row contains only one occurrence of each digit
+
+Each column contains only one occurrence of each digit
+
+All the clue signs are satisfied.
+There are two modes for this game, Unequal and Adjacent.
+In Unequal mode, the clue signs are greater-than symbols indicating one square's value is greater than its neighbour's. In this mode not all clues may be visible, particularly at higher difficulty levels.
+In Adjacent mode, the clue signs are bars indicating one square's value is numerically adjacent (i.e. one higher or one lower) than its neighbour. In this mode all clues are always visible: absence of a bar thus means that a square's value is definitely not numerically adjacent to that neighbour's.
+In Trivial difficulty level (available via the Custom game type selector), there are no greater-than signs in Unequal mode; the puzzle is to solve the Latin square only.
+At the time of writing, the Unequal mode of this puzzle is appearing in the Guardian weekly under the name Futoshiki.
+Unequal was contributed to this collection by James Harvey.
+
+--- Kontext: Controls ---
+
+Controls
+
+Unequal shares much of its control system with Solo.
+To play Unequal, simply click the mouse in any empty square and then type a digit or letter on the keyboard to fill that square. If you make a mistake, click the mouse in the incorrect square and press Space to clear it again (or use the Undo feature).
+If you right-click in a square and then type a number, that number will be entered in the square as a pencil mark. You can have pencil marks for multiple numbers in the same square. Squares containing filled-in numbers cannot also contain pencil marks.
+The game pays no attention to pencil marks, so exactly what you use them for is up to you: you can use them as reminders that a particular square needs to be re-examined once you know more about a particular number, or you can use them as lists of the possible numbers in a given square, or anything else you feel like.
+To erase a single pencil mark, right-click in the square and type the same number again.
+All pencil marks in a square are erased when you left-click and type a number, or when you left-click and press space. Right-clicking and pressing space will also erase pencil marks.
+As for Solo, the cursor keys can be used in conjunction with the digit keys to set numbers or pencil marks. You can also use the M key to auto-fill every numeric hint, ready for removal as required, or the H key to do the same but also to remove all obvious hints.
+Alternatively, use the cursor keys to move the mark around the grid. Pressing the return key toggles the mark (from a normal mark to a pencil mark), and typing a number in is entered in the square in the appropriate way; typing in a 0 or using the space bar will clear a filled square.
+Left-clicking a clue will mark it as done (grey it out), or unmark it if it is already marked. Holding Control or Shift and pressing an arrow key likewise marks any clue adjacent to the cursor in the given direction.
+(All the actions described in common-actions are also available.)
+
+--- Kontext: Parameters ---
+
+Parameters
+
+These parameters are available from the Custom... option on the Type menu.
+
+Mode
+
+Mode of the puzzle (Unequal or Adjacent)
+
+Size (s*s)
+
+Size of grid.
+
+Difficulty
+
+Controls the difficulty of the generated puzzle. At Trivial level, there are no greater-than signs; the puzzle is to solve the Latin square only. At Recursive level (only available via the Custom game type selector) backtracking will be required, but the solution should still be unique. The levels in between require increasingly complex reasoning to avoid having to backtrack.
+
+--- Kontext: Interface ---
+
+PC/GEOS controls
+
+The board grows with the window and fits its available area. The Quick Start appears on startup; it can be switched off there or under Options and is also in the Game menu. Game contains New, Open, Save, Save As, Restart, Game ID, Random Seed, Quick Start and About. Edit contains Undo, Redo and Solve. Type contains Presets and Custom. Options contains Preferences, Full Screen (F11 switches between normal size and full screen, and Esc leaves full screen and closes dialogs) and the Quick Start on startup check box. The keyboard controls described above also work in the puzzle view. F3 exits; F1, the question-mark button at the top right and Game > Help open this help. Very large custom puzzles that this system cannot generate safely are refused with a message instead of ending the game.
+
+Copyright Simon Tatham and contributors. Distributed under the MIT licence.
+
+--- Kontext: dbDCBig ---
+
+New or Open
+
+This box appears when the game starts. Choose New to start a new puzzle, or Open to load a saved game. Cancel closes the box without starting a puzzle; you can start a new puzzle or open a saved game at any time from the Game menu.
+
+--- Kontext: dbDCNew ---
+
+Name the new puzzle
+
+Enter a name for the new saved game and confirm. The game is saved under this name and can be loaded again later with Open.
+
+--- Kontext: dbDCOpen ---
+
+Open a saved game
+
+Select a saved game in the list and open it. Cancel returns without loading anything. An unsaved puzzle is lost unless you save it first.
+
+--- Kontext: dbDCSaveAs ---
+
+Save As
+
+Enter a name for the saved game and choose the folder it is saved in. Save creates the file; an existing saved game with the same name is replaced after confirmation.
+
+--- Kontext: dbDCTemp ---
+
+Use a template
+
+Select a template. A copy of the template is opened as a new, still unnamed puzzle; the template itself stays unchanged.
+
+--- Kontext: dbDCSaveAT ---
+
+Save as template
+
+The current game is saved as a template. From a template you can start new puzzles as often as you like without changing the template.
+
+--- Kontext: dbDCCopy ---
+
+Copy saved game
+
+Choose the destination folder and name for the copy of the saved game. The original stays unchanged.
+
+--- Kontext: dbDCMove ---
+
+Move saved game
+
+Choose the destination folder. The saved game is moved there and afterwards exists only in the new folder.
+
+--- Kontext: dbDCRen ---
+
+Rename saved game
+
+Enter the new name of the saved game and confirm. Its contents stay unchanged.
+
+--- Kontext: dbDCNote ---
+
+Notes on the saved game
+
+Here you can enter or read a short note on the saved game, for example its difficulty or how far the solution has progressed.
+
+--- Kontext: dbDCType ---
+
+Type of the saved game
+
+Here you can see and change the type of the saved game. For puzzles the preset type is normally correct; change it only if you know what you are doing.
+
+--- Kontext: dbDCSetPass ---
+
+Set password
+
+Set a password for the saved game. Without this password the saved game cannot be opened later. Remember the password well.
+
+--- Kontext: dbDCGetPass ---
+
+Enter password
+
+This saved game is protected by a password. Enter the password to open it.

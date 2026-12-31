@@ -1,5 +1,35 @@
 Simon Tathams Rätselsammlung für PC/GEOS
-Version 0.14
+Version 0.14.5
+
+Neu in 0.14.5: Weniger Speicherverbrauch je Spiel
+(KR-16 beim vierten Spiel gleichzeitig behoben);
+kleinerer Stapel und Puffer, Zugverlauf haelt 24
+volle Zustaende.
+
+Neu in 0.14.4: Hilfe-Kontext der Neu/Öffnen-Box
+(dbDCBig) und alle weiteren Dialog-Kontexte der
+Dokumentsteuerung in den sieben Hilfen ergänzt
+(HP-02 bei Unequal behoben, Johannes 30.12.2026).
+
+Neu in 0.14.3: Echte PC/GEOS-Hilfe für Solo, Bridges,
+Black Box, Mines, Undead, Unequal und Loopy (F1,
+Fragezeichen-Knopf, Spiel > Hilfe). Installation: nur
+eine Sprache, Deutsch/WORLD/PUZZLES nach WORLD\PUZZLES
+und Deutsch/USERDATA/HELP nach USERDATA\HELP; alte
+Hilfedateien mit denselben Langnamen vorher löschen.
+Info-Fenster wie Skat, ohne Scrollbalken-Textfeld.
+
+Neu in 0.14.2: KR-16 beim Speichern eines großen, gelösten
+Net-Feldes behoben. Der Zugverlauf hält nur noch die
+letzten 64 Spielzustände voll im Speicher; ältere werden
+bei Rückgängig/Wiederholen aus der Zugliste rekonstruiert.
+Speicherdateien bleiben gültig. Testpaket, nichts
+hochgeladen.
+
+Neu in 0.14.1: Die Infobox aller 40 Spiele sagt zusätzlich
+„Programmiert mit Hilfe von KI (Muse, ChatGPT und
+Claude)“. Credit für Simon Tatham/Daniel Nesbitt und
+MIT-Lizenz unverändert; keine Funktionsänderung zu 0.14.
 
 Originalrätsel von Simon Tatham und Mitwirkenden (MIT-Lizenz).
 PC/GEOS-Fassung 0.3 von Daniel Nesbitt; Version 0.4 brachte Vollbild

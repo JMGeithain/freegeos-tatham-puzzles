@@ -107,11 +107,84 @@ struct midend {
 
 #define ensure(me) do { \
     if ((me)->nstates >= (me)->statesize) { \
-	(me)->statesize = (me)->nstates + 128; \
+	(me)->statesize = (me)->nstates + 32; /* 0.14.2: kleiner wachsen, Heap schonen */ \
 	(me)->states = sresize((me)->states, (me)->statesize, \
                                struct midend_state_entry); \
     } \
 } while (0)
+
+/*
+ * 0.14.2 (KR-16 beim Speichern eines geloesten grossen
+ * Net-Feldes, Johannes 30.12.2026): Jeder Zug hielt bisher
+ * eine volle Kopie des Spielzustands im gesperrten Heap.
+ * Bei hunderten Drehungen waechst das auf zig Kilobyte und
+ * der Speichern-Dialog findet keinen Platz mehr.
+ * Jetzt bleiben nur die letzten MIDEND_KEEP_STATES Zustaende
+ * rund um die aktuelle Position voll im Speicher (plus der
+ * Anfangszustand). Aeltere Eintraege behalten nur ihren
+ * Zugtext (movestr, wenige Byte); ihr Zustand wird bei
+ * Rueckgaengig/Wiederholen aus dem Anfangszustand durch
+ * Wiedergabe der Zugtexte rekonstruiert - genau wie beim
+ * Laden einer gespeicherten Datei. Die Speicherdatei
+ * bleibt dadurch unveraendert gueltig.
+ */
+/* 0.14.5: 24 statt 64 volle Zustaende - aeltere werden
+ * per Zug-Wiedergabe rekonstruiert, Rueckgaengig bleibt
+ * bis zum Anfang moeglich, aber je offenem Spiel liegen
+ * deutlich weniger Zustandskopien in gesperrten Arenen
+ * (KR-16 beim vierten Spiel, Johannes 31.12.2026). */
+#define MIDEND_KEEP_STATES 24
+
+static void midend_prune_states(midend *me)
+{
+    int i, lo, hi;
+    lo = me->statepos - 1 - MIDEND_KEEP_STATES;
+    hi = me->statepos - 1 + MIDEND_KEEP_STATES;
+    for (i = 1; i < me->nstates; i++) {
+        if ((i < lo || i > hi) && me->states[i].state) {
+            GAMECALL_free_game(me->ourgame, me->states[i].state);
+            me->states[i].state = NULL;
+        }
+    }
+}
+
+/* Zustand Nr. index bereitstellen, notfalls rekonstruieren. */
+static game_state *midend_ensure_state(midend *me, int index)
+{
+    int i, start;
+    game_state *s;
+    if (me->states[index].state)
+        return me->states[index].state;
+    /* Naechsten vorhandenen Zustand davor suchen (0 ist immer da). */
+    start = index;
+    while (start > 0 && !me->states[start].state)
+        start--;
+    s = me->states[start].state;
+    for (i = start + 1; i <= index; i++) {
+        game_state *next;
+        if (me->states[i].movetype == RESTART) {
+            next = GAMECALL_new_game(me->ourgame, me, me->params,
+                                     me->states[i].movestr);
+        } else {
+            next = GAMECALL_execute_move(me->ourgame, s,
+                                         me->states[i].movestr);
+        }
+        if (!next)
+            return s; /* sollte nicht vorkommen; alter Zustand bleibt */
+        if (i > start + 1 || start == 0) {
+            /* Zwischenzustaende nicht alle behalten: nur den
+             * gesuchten eintragen, Rest gleich wieder freigeben,
+             * ausser er ist der Anfangszustand. */
+        }
+        if (i == index) {
+            me->states[i].state = next;
+        } else if (s != me->states[start].state) {
+            GAMECALL_free_game(me->ourgame, s);
+        }
+        s = next;
+    }
+    return me->states[index].state;
+}
 
 /*
  * Structure storing all the decoded data from reading a serialised
@@ -261,7 +334,9 @@ const game *midend_which_game(midend *me)
 static void midend_purge_states(midend *me)
 {
     while (me->nstates > me->statepos) {
-        GAMECALL_free_game(me->ourgame, me->states[--me->nstates].state);
+        --me->nstates;
+        if (me->states[me->nstates].state)
+            GAMECALL_free_game(me->ourgame, me->states[me->nstates].state);
         if (me->states[me->nstates].movestr)
             sfree(me->states[me->nstates].movestr);
     }
@@ -272,7 +347,8 @@ static void midend_free_game(midend *me)
 {
     while (me->nstates > 0) {
         me->nstates--;
-	GAMECALL_free_game(me->ourgame, me->states[me->nstates].state);
+        if (me->states[me->nstates].state)
+	    GAMECALL_free_game(me->ourgame, me->states[me->nstates].state);
 	sfree(me->states[me->nstates].movestr);
     }
 
@@ -762,11 +838,13 @@ static bool midend_undo(midend *me)
     const char *deserialise_error;
 
     if (me->statepos > 1) {
+        midend_ensure_state(me, me->statepos - 2);
         if (me->ui)
             GAMECALL_changed_state(me->ourgame, me->ui,
                                        me->states[me->statepos-1].state,
                                        me->states[me->statepos-2].state);
 	me->statepos--;
+        midend_prune_states(me);
         me->dir = -1;
         return true;
     } else if (me->newgame_undo.len) {
@@ -836,11 +914,13 @@ static bool midend_redo(midend *me)
     const char *deserialise_error;
 
     if (me->statepos < me->nstates) {
+        midend_ensure_state(me, me->statepos);
         if (me->ui)
             GAMECALL_changed_state(me->ourgame, me->ui,
                                        me->states[me->statepos-1].state,
                                        me->states[me->statepos].state);
 	me->statepos++;
+        midend_prune_states(me);
         me->dir = +1;
         return true;
     } else if (me->newgame_redo.len) {
@@ -973,6 +1053,7 @@ void midend_restart_game(midend *me)
     me->states[me->nstates].movestr = dupstr(me->desc);
     me->states[me->nstates].movetype = RESTART;
     me->statepos = ++me->nstates;
+            midend_prune_states(me); /* 0.14.2 */
     if (me->ui)
         GAMECALL_changed_state(me->ourgame, me->ui,
                                    me->states[me->statepos-2].state,
@@ -1093,6 +1174,7 @@ static int midend_really_process_key(midend *me, int x, int y, int button)
             me->states[me->nstates].movestr = movestr;
             me->states[me->nstates].movetype = MOVE;
             me->statepos = ++me->nstates;
+            midend_prune_states(me); /* 0.14.2 */
             me->dir = +1;
 	    if (me->ui)
 		GAMECALL_changed_state(me->ourgame, me->ui,
@@ -2125,6 +2207,7 @@ const char *midend_solve(midend *me)
     me->states[me->nstates].movestr = movestr;
     me->states[me->nstates].movetype = SOLVE;
     me->statepos = ++me->nstates;
+            midend_prune_states(me); /* 0.14.2 */
     if (me->ui)
         GAMECALL_changed_state(me->ourgame, me->ui,
                                    me->states[me->statepos-2].state,
@@ -2718,6 +2801,7 @@ static const char *midend_deserialise_internal(
         data.states = tmp;
     }
     me->statepos = data.statepos;
+    midend_prune_states(me); /* 0.14.2: auch nach Laden kuerzen */
 
     /*
      * Don't save the "new game undo/redo" state.  So "new game" twice or

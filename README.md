@@ -83,6 +83,18 @@ native PC/GEOS-Programme, deutsch und englisch.
   Nichts hochgeladen; Retest steht aus.
   Einzelheiten in `CHANGELOG.md`, Testergebnisse in
   `TESTBERICHT-0.14.md`.
+- Version 0.14.5 (31. Dezember 2026): KI-Zeile in
+  allen Infoboxen (0.14.1), KR-16 beim Speichern
+  eines grossen geloesten Net-Feldes behoben
+  (0.14.2), echte PC/GEOS-Hilfe fuer Solo, Bridges,
+  Black Box, Mines, Undead, Unequal und Loopy nach
+  USERDATA\HELP und Info-Fenster wie Skat ohne
+  Scrollbalken-Textfeld (0.14.3), alle Dialog-
+  Hilfe-Kontexte der Neu/Oeffnen-Box ergaenzt,
+  HP-02 behoben (0.14.4), weniger Speicher je Spiel,
+  mehrere Spiele gleichzeitig ohne KR-16 (0.14.5).
+  Einzelheiten in `CHANGELOG.md`, Testergebnisse in
+  `TESTBERICHT-0.14.5.md`.
 
 ## Installation
 
@@ -93,11 +105,14 @@ native PC/GEOS-Programme, deutsch und englisch.
    `WORLD`-Ordner der GEOS-Installation kopieren, sodass die 40
    `.GEO`-Dateien in `WORLD\PUZZLES` liegen. Eine ältere Installation
    wird damit ersetzt; alte und neue Dateien nicht mischen.
-4. GEOS starten, World → Puzzles öffnen, Spiel doppelklicken,
+4. Die sieben Hilfedateien aus `fertig/Deutsch/USERDATA/HELP`
+   (oder `fertig/English/...`) nach `USERDATA\HELP` kopieren;
+   ältere Hilfedateien mit denselben Langnamen vorher löschen.
+5. GEOS starten, World → Puzzles öffnen, Spiel doppelklicken,
    mit **Neu** ein Rätsel beginnen.
 
 Alternativ enthält das Release-Paket
-`freegeos-tatham-puzzles-0.14.zip` dieselben Dateien mit
+`freegeos-tatham-puzzles-0.14.5.zip` dieselben Dateien mit
 `LIESMICH.TXT`, Handbüchern und `SHA256SUMS`. Das ursprüngliche
 0.3-Archiv von Daniel Nesbitt liegt als Release-Asset bei.
 
@@ -118,6 +133,9 @@ Regeln aller 40 Spiele: Hilfe im Spiel und `Handbuecher/`.
 ## Inhalt dieses Repositorys
 
 - `fertig/` – die 40 `.geo` je Sprache unter `WORLD/PUZZLES`
+  und die sieben Hilfedateien je Sprache unter `USERDATA/HELP`
+- `Hilfe-Quellen/` – änderbare Quellen der sieben Hilfen DE/EN
+- `Hilfe-Texte/` – Anleitungen aller 40 Spiele als Textdateien
 - `Handbuecher/` – Spielanleitungen DE/EN (CP850, CR+LF, 8.3)
 - `Source/` – Quellcode: `upstream/` Original-Engines,
   `geos/` gemeinsame PC/GEOS-Oberfläche, `localization/`,

@@ -1,5 +1,82 @@
 # Änderungen / Changelog
 
+## 0.14.5 (31. Dezember 2026)
+
+- KR-16 beim vierten Spiel gleichzeitig (Johannes:
+  Solo, Bridges, Black Box und Mines offen, dann
+  „Hauptspeicher (unterhalb 640 K) ist voll“).
+  Speicherverbrauch je Spiel gesenkt: Stapel 12000
+  statt 16000 Byte (Filling/Range weiter 20000),
+  kein dauerhafter 4-KB-editBuffer mehr in der
+  DGROUP (wird nur bei Benutzung angefordert),
+  Preset-Arrays kleiner, Arenen 1024 statt 2048
+  Byte, Zugverlauf hält 24 statt 64 volle
+  Zustände (ältere per Wiedergabe rekonstruiert,
+  Rückgängig weiter bis zum Anfang). Uninitialisierte
+  DGROUP je Spiel von 22214 auf 13540 Byte.
+  Heapspace-Anmeldung bleibt 64k/96k (48k/72k
+  endete in Basebox mit KR-05). Hilfe-Kontexte
+  (dbDCBig u. a.), Info wie Skat, KI-Zeile und
+  Credits Simon Tatham/Daniel Nesbitt unverändert.
+  Nichts hochgeladen, Testpaket.
+
+## 0.14.4 (30. Dezember 2026)
+
+- HP-02 behoben (Johannes: Unequal, Hilfe-Fehler
+  „Konnte den Abschnitt dbDCBig in der Hilfe-Datei
+  Unequal nicht finden“, alles andere ging). Die
+  Neu/Öffnen-Box fordert den Kontext dbDCBig an,
+  nicht TOC. Alle Dialog-Kontexte der
+  Dokumentsteuerung (dbDCBig, dbDCNew, dbDCOpen,
+  dbDCSaveAs, dbDCTemp, dbDCSaveAT, dbDCCopy,
+  dbDCMove, dbDCRen, dbDCNote, dbDCType,
+  dbDCSetPass, dbDCGetPass; Systemquelle
+  cmainUIDocumentControl.ui) in allen sieben
+  Hilfen DE+EN ergänzt, Quellen geändert und .000
+  neu erzeugt. Info-Fenster wie Skat und
+  KR-16-Korrektur aus 0.14.2/0.14.3 enthalten.
+  Nichts hochgeladen, Testpaket.
+
+## 0.14.3 (30. Dezember 2026)
+
+- Echte PC/GEOS-Hilfedateien für die sieben Spiele mit
+  Hilfe-Fragezeichen-Knopf (Solo, Bridges, Black Box,
+  Mines, Undead, Unequal, Loopy), Deutsch und Englisch,
+  nach USERDATA\HELP. F1, ?-Knopf, Neu/Öffnen-Box und
+  Spiel > Hilfe öffnen die Themenliste mit blauen
+  Grafik-Dreiecken; kein HP-01 mehr. Nur eine Sprache
+  installieren, alte gleichnamige Hilfen vorher löschen.
+- Info-Fenster aller 40 Spiele wie Skat (Johannes:
+  "nicht mit diesen Scrollbalken am Rand"): zentrierte
+  Textzeilen statt Textfeld mit Rollbalken, Spielname,
+  Version, JME-Logo, Sammlung, Simon Tatham, Daniel
+  Nesbitt, MIT-Lizenz, KI-Zeile, OK/ESC schließen nur
+  die Info. Logo-GString mit GSEndString() geschlossen.
+- KR-16-Korrektur aus 0.14.2 enthalten. Nichts
+  hochgeladen, Testpaket.
+
+## 0.14.2 (30. Dezember 2026)
+
+- KR-16 beim Speichern behoben (Johannes: großes Net-Feld
+  gelöst, Speichern-Dialog, „Hauptspeicher ist voll“).
+  Der Zugverlauf hält jetzt nur noch die letzten 64
+  Spielzustände voll im Speicher; ältere Zustände werden
+  bei Rückgängig/Wiederholen aus der Zugliste
+  rekonstruiert, wie beim Laden. Speicherdateien bleiben
+  gültig. Arenen kleiner (2048 statt 8192 Byte).
+- KI-Zeile und Credits (Simon Tatham, Daniel Nesbitt)
+  wie 0.14.1. Nichts hochgeladen, Testpaket.
+
+## 0.14.1 (28. Dezember 2026)
+
+- Infobox aller 40 Spiele: zusätzlich „Programmiert mit
+  Hilfe von KI (Muse, ChatGPT und Claude)“ (englisch
+  „Programmed with the help of AI (Muse, ChatGPT and
+  Claude)“), eine gemeinsame Quelle in `tools/build.pl`.
+  Credit für Simon Tatham/Daniel Nesbitt und MIT-Lizenz
+  unverändert, Infobox bleibt entschlackt.
+  Keine Funktionsänderung gegenüber 0.14.
+
 ## 0.14 (22. Dezember 2026)
 
 Johannes meldete zu 0.13 KR-16 „Hauptspeicher

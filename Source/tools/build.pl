@@ -234,15 +234,25 @@ for my $game (@games) {
     # Originalversionsnummer, Vollbild-/Groessenwache-
     # Hinweise und der Kurzanleitungstext. Spielname,
     # Version und JME-Logo stehen schon ueber dem Text.
-    my $about_text = $language eq 'de'
-        ? "Simon Tathams Portable Puzzle Collection\r\r"
-        . "Originalr\x{e4}tsel von Simon Tatham und Mitwirkenden.\r"
-        . "PC/GEOS-Fassung von Daniel Nesbitt.\r"
-        . "MIT-Lizenz."
-        : "Simon Tatham's Portable Puzzle Collection\r\r"
-        . "Original puzzles by Simon Tatham and contributors.\r"
-        . "PC/GEOS edition by Daniel Nesbitt.\r"
-        . "MIT licence.";
+    # 0.14.1: Johannes' einheitliche KI-Zeile aller Apps
+    # (28.12.2026) als eigener Absatz am Ende; Herkunfts- und
+    # Lizenz-Credit darueber unveraendert, Infobox bleibt
+    # entschlackt. Eine gemeinsame Quelle fuer alle 40 Spiele.
+    # 0.14.3: Info-Fenster wie Skat (Johannes, 30.12.2026:
+    # "nicht mit diesen Scrollbalken am Rand") - zentrierte
+    # Textzeilen als GenGlyph statt Textfeld mit Rollbalken.
+    # Die Zeilen stehen als Moniker in gametext.goh.
+    my @about_lines = $language eq 'de'
+        ? ("Simon Tathams Portable Puzzle Collection",
+           "Originalr\x{e4}tsel von Simon Tatham und Mitwirkenden",
+           "PC/GEOS-Fassung von Daniel Nesbitt",
+           "MIT-Lizenz",
+           "Programmiert mit Hilfe von KI (Muse, ChatGPT und Claude)")
+        : ("Simon Tatham's Portable Puzzle Collection",
+           "Original puzzles by Simon Tatham and contributors",
+           "PC/GEOS edition by Daniel Nesbitt",
+           "MIT licence",
+           "Programmed with the help of AI (Muse, ChatGPT and Claude)");
     write_text("$dir/gamecfg.h", $diag.
         '#define PUZZLE_TITLE '.quote_c($title)."\n".
         '#define PUZZLE_CATEGORY '.quote_c("Tatham$name")."\n".
@@ -250,7 +260,6 @@ for my $game (@games) {
         '#define PUZZLE_LANGUAGE '.quote_c($language)."\n".
         '#define PUZZLE_MAX_CELLS '.($size_caps{$name} ? $size_caps{$name}[0] : 1600)."\n".
         '#define PUZZLE_MAX_DIM '.($size_caps{$name} ? $size_caps{$name}[1] : 64)."\n".
-        '#define PUZZLE_ABOUT_TEXT '.quote_c($about_text)."\n".
         '#define PUZZLE_NEEDS_HELP '.($needs_help{$name} ? 1 : 0)."\n".
         '#define PUZZLE_HELPFILE '.quote_c($title)."\n".
         '#define PUZZLE_QUICK '.$quick_literal."\n");
@@ -262,7 +271,10 @@ for my $game (@games) {
             '@visMoniker PuzzleTextMoniker = '.quote_c($title).";\n".
             '@visMoniker PuzzleAboutTitleMoniker = '.quote_c($about_title).";\n".
             '@visMoniker PuzzleAboutMenuMoniker = \''.$about_hotkey.'\', '.
-            quote_c($about_title).";\n");
+            quote_c($about_title).";\n".
+            join('', map { '@visMoniker PuzzleAboutLine'.($_+1).
+                'Moniker = '.quote_c($about_lines[$_]).";\n" }
+                0..$#about_lines));
     copy("$root/icons/$name.goh", "$dir/gameicon.goh") or die $!;
     my $frontend = PuzzlesLocale::read_raw("$root/geos/puzzle.goc");
     $frontend = PuzzlesLocale::translate($frontend, $translations, 'puzzle') if $language eq 'de';
@@ -355,8 +367,20 @@ for my $game (@games) {
     # Range mit der tiefsten Rekursion. Der Stapel liegt in
     # der DGROUP und zaehlt zur Anmeldung dazu, 8000 Byte
     # weniger je Spiel helfen beim Mehrfachstart direkt.
+    # 0.14.5: Anmeldung bleibt 64k/96k. Ein Versuch mit
+    # 48k/72k endete in Basebox beim zweiten Spiel mit
+    # KR-05 - die Anmeldung ist offenbar keine reine
+    # Zulassungszahl, sondern wird gebraucht. Gespart
+    # wird stattdessen an DGROUP (Stapel, editBuffer),
+    # Arenen und Zugverlauf.
     my $heapspace = ($name =~ /^(?:loopy|mines|pearl)$/) ? '96k' : '64k';
-    my $stack = ($name =~ /^(?:filling|range)$/) ? 20000 : 16000;
+    # 0.14.5: Stapel 12000 statt 16000 (Johannes 31.12.2026:
+    # KR-16 beim vierten Spiel gleichzeitig). Gemessene
+    # Rekursionstiefe der meisten Spiele liegt unter 6 KB,
+    # Solo etwa 3,9 KB; 12000 laesst reichlich Reserve und
+    # spart 4000 Byte DGROUP je offenem Spiel. Filling und
+    # Range behalten 20000 (tiefste Rekursion).
+    my $stack = ($name =~ /^(?:filling|range)$/) ? 20000 : 12000;
     my $gp = "name $geode.app\nlongname \"$title\"\ntype appl, process, single\n".
         "class PuzzleProcessClass\nappobj PuzzleApp\n".
         "export PuzzleApplicationClass\nexport PuzzlePrimaryClass\nexport PuzzleDialogClass\nexport PuzzleDocumentGroupClass\nexport PuzzleDocumentControlClass\n".

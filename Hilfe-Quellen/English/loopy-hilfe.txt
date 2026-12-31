@@ -1,0 +1,147 @@
+Hilfe-Quelle Loopy (English), erzeugt aus Hilfe-Texte/English/loopy.txt. Ändern und mit hilfe_erzeugen.py neu erzeugen; die .000 nicht direkt ändern.
+
+--- Kontext: TOC ---
+
+Loopy - Help
+
+Choose a topic:
+
+- Goal: Goal and rules
+- Controls: Controls
+- Parameters: Parameters
+- Preferences: Preferences
+- Interface: PC/GEOS controls
+
+--- Kontext: Goal ---
+
+Goal and rules
+
+You are given a grid of dots, marked with yellow lines to indicate which dots you are allowed to connect directly together. Your aim is to use some subset of those yellow lines to draw a single unbroken loop from dot to dot within the grid.
+Some of the spaces between the lines contain numbers. These numbers indicate how many of the lines around that space form part of the loop. The loop you draw must correctly satisfy all of these clues to be considered a correct solution.
+In the default mode, the dots are arranged in a grid of squares; however, you can also play on triangular or hexagonal grids, or even more exotic ones.
+Credit for the basic puzzle idea goes to Nikoli nikoli-loopy.
+Loopy was originally contributed to this collection by Mike Pinna, and subsequently enhanced to handle various types of non-square grid by Lambros Lambrou.
+
+https://www.nikoli.co.jp/en/puzzles/slitherlink/ https://www.nikoli.co.jp/en/puzzles/slitherlink/
+
+--- Kontext: Controls ---
+
+Controls
+
+Click the left mouse button on a yellow line to turn it black, indicating that you think it is part of the loop. Click again to turn the line yellow again (meaning you aren't sure yet).
+If you are sure that a particular line segment is not part of the loop, you can click the right mouse button to remove it completely. Again, clicking a second time will turn the line back to yellow.
+(All the actions described in common-actions are also available.)
+
+--- Kontext: Parameters ---
+
+Parameters
+
+These parameters are available from the Custom... option on the Type menu.
+
+Width, Height
+
+Size of grid, measured in number of regions across and down. For square grids, it's clear how this is counted; for other types of grid you may have to think a bit to see how the dimensions are measured.
+
+Grid type
+
+Allows you to choose between a selection of types of tiling. Some have all the faces the same but may have multiple different types of vertex (e.g. the Cairo or Kites mode); others have all the vertices the same but may have different types of face (e.g. the Great Hexagonal). The square, triangular and honeycomb grids are fully regular, and have all their vertices and faces the same; this makes them the least confusing to play.
+
+Difficulty
+
+Controls the difficulty of the generated puzzle.
+
+--- Kontext: Preferences ---
+
+Preferences
+
+On platforms that support user preferences, the Preferences option on the Game menu will let you configure the following things:
+Draw excluded grid lines faintly. This is on by default: when a line of the grid has been explicitly excluded from the solution by right-clicking it, the line is still drawn, just in a faint grey colour. If you turn this option off, excluded lines are not drawn at all.
+Auto-follow unique paths of edges. This is off by default. When it's on, clicking to change the status of a single grid line will potentially propagate the change along multiple lines, if one or both ends of the line you clicked connect to only one other line. (The idea is that if two lines meet at a vertex and no other lines do at all, then those lines are either both part of the loop or neither, so there's no reason you should have to click separately to toggle each one.)
+In the mode Based on grid only, the effects of a click will only propagate across vertices that have degree 2 in the underlying grid. For example, in the square grid, the effect will only occur at the four grid corners.
+In the mode Based on grid and game state, the propagation will also take account of edges you've already excluded from the solution, so that it will do even more work for you.
+
+--- Kontext: Interface ---
+
+PC/GEOS controls
+
+The board grows with the window and fits its available area. The Quick Start appears on startup; it can be switched off there or under Options and is also in the Game menu. Game contains New, Open, Save, Save As, Restart, Game ID, Random Seed, Quick Start and About. Edit contains Undo, Redo and Solve. Type contains Presets and Custom. Options contains Preferences, Full Screen (F11 switches between normal size and full screen, and Esc leaves full screen and closes dialogs) and the Quick Start on startup check box. The keyboard controls described above also work in the puzzle view. F3 exits; F1, the question-mark button at the top right and Game > Help open this help. Very large custom puzzles that this system cannot generate safely are refused with a message instead of ending the game.
+
+Copyright Simon Tatham and contributors. Distributed under the MIT licence.
+
+--- Kontext: dbDCBig ---
+
+New or Open
+
+This box appears when the game starts. Choose New to start a new puzzle, or Open to load a saved game. Cancel closes the box without starting a puzzle; you can start a new puzzle or open a saved game at any time from the Game menu.
+
+--- Kontext: dbDCNew ---
+
+Name the new puzzle
+
+Enter a name for the new saved game and confirm. The game is saved under this name and can be loaded again later with Open.
+
+--- Kontext: dbDCOpen ---
+
+Open a saved game
+
+Select a saved game in the list and open it. Cancel returns without loading anything. An unsaved puzzle is lost unless you save it first.
+
+--- Kontext: dbDCSaveAs ---
+
+Save As
+
+Enter a name for the saved game and choose the folder it is saved in. Save creates the file; an existing saved game with the same name is replaced after confirmation.
+
+--- Kontext: dbDCTemp ---
+
+Use a template
+
+Select a template. A copy of the template is opened as a new, still unnamed puzzle; the template itself stays unchanged.
+
+--- Kontext: dbDCSaveAT ---
+
+Save as template
+
+The current game is saved as a template. From a template you can start new puzzles as often as you like without changing the template.
+
+--- Kontext: dbDCCopy ---
+
+Copy saved game
+
+Choose the destination folder and name for the copy of the saved game. The original stays unchanged.
+
+--- Kontext: dbDCMove ---
+
+Move saved game
+
+Choose the destination folder. The saved game is moved there and afterwards exists only in the new folder.
+
+--- Kontext: dbDCRen ---
+
+Rename saved game
+
+Enter the new name of the saved game and confirm. Its contents stay unchanged.
+
+--- Kontext: dbDCNote ---
+
+Notes on the saved game
+
+Here you can enter or read a short note on the saved game, for example its difficulty or how far the solution has progressed.
+
+--- Kontext: dbDCType ---
+
+Type of the saved game
+
+Here you can see and change the type of the saved game. For puzzles the preset type is normally correct; change it only if you know what you are doing.
+
+--- Kontext: dbDCSetPass ---
+
+Set password
+
+Set a password for the saved game. Without this password the saved game cannot be opened later. Remember the password well.
+
+--- Kontext: dbDCGetPass ---
+
+Enter password
+
+This saved game is protected by a password. Enter the password to open it.
