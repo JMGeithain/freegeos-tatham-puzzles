@@ -39,6 +39,6 @@ If you turn it off, the game generator will not try to guarantee soluble grids; 
 
 PC/GEOS controls
 
-The board grows with the window and fits its available area. File contains New, Open, Save, Save As, Restart, Game ID and Random Seed. Edit contains Undo, Redo and Solve. Type contains Presets, Custom and Preferences. View contains Full Screen: F11 switches between normal size and full screen, and Esc leaves full screen and closes dialogs. The keyboard controls described above also work in the puzzle view. F3 exits; F1 opens these instructions. Very large custom puzzles that this system cannot generate safely are refused with a message instead of ending the game.
+The board grows with the window and fits its available area. The Quick Start appears on startup; it can be switched off there or under Options and is also in the Game menu. Game contains New, Open, Save, Save As, Restart, Game ID, Random Seed, Quick Start and About. Edit contains Undo, Redo and Solve. Type contains Presets and Custom. Options contains Preferences, Full Screen (F11 switches between normal size and full screen, and Esc leaves full screen and closes dialogs) and the Quick Start on startup check box. The keyboard controls described above also work in the puzzle view. F3 exits; F1 opens the Quick Start. Very large custom puzzles that this system cannot generate safely are refused with a message instead of ending the game.
 
 Copyright Simon Tatham and contributors. Distributed under the MIT licence.
